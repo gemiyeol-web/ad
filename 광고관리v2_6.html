@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>쿠팡 재고 & 판매량 누적 분석기 v2.8</title>
+    <title>쿠팡 재고 & 판매량 누적 분석기 v2.9</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans KR -->
@@ -94,7 +94,7 @@
 
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">쿠팡 재고 & 판매량 누적 분석기</h1>
-                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-blue-600 text-white rounded-md tracking-wide shrink-0">v2.8</span>
+                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-blue-600 text-white rounded-md tracking-wide shrink-0">v2.9</span>
                 </div>
 
                 <nav class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 ml-1 shrink-0">
@@ -1838,16 +1838,40 @@
                 const lastInterval = groupIntervals.length > 0 ? groupIntervals[groupIntervals.length - 1] : null;
                 const isRestocked = lastInterval ? lastInterval.type === 'RESTOCK' : false;
 
-                const groupV3 = members.reduce((acc, m) => acc + m.v3 * m.multiplier, 0);
-                const groupV7 = members.reduce((acc, m) => acc + m.v7 * m.multiplier, 0);
-                const groupVAll = members.reduce((acc, m) => acc + m.vAll * m.multiplier, 0);
-                const groupActiveVel = members.reduce((acc, m) => acc + m.activeVelocity * m.multiplier, 0);
-                const groupBaselineVel = members.reduce((acc, m) => acc + m.baselineVelocity * m.multiplier, 0);
+                // 재고와 출고량 모두 옵션 간 공유되므로 중복 합산하지 않고 실물 재고 추이(groupIntervals)에서 단일 실물 출고속도를 직접 계산
+                const latestGrpDate = groupSeries.length > 0 ? groupSeries[groupSeries.length - 1].date : activeDate;
+                const cut3 = shiftDateStr(latestGrpDate, -3);
+                const cut7 = shiftDateStr(latestGrpDate, -7);
+                const cut10 = shiftDateStr(latestGrpDate, -10);
 
-                members.forEach(m => {
-                    const unitVel = m.activeVelocity * m.multiplier;
-                    m.physicalUnitVelocity = unitVel;
-                    m.consumptionSharePct = groupActiveVel > 0 ? Math.round((unitVel / groupActiveVel) * 100) : Math.round(100 / members.length);
+                const groupV3 = calcWindowVelocity(groupIntervals, cut3);
+                const groupV7 = calcWindowVelocity(groupIntervals, cut7);
+                const groupVAll = calcWindowVelocity(groupIntervals, null);
+
+                let groupActiveVel = groupV7;
+                if (appSettings.velocityBasis === 'VELOCITY_3D') groupActiveVel = groupV3;
+                else if (appSettings.velocityBasis === 'VELOCITY_ALL') groupActiveVel = groupVAll;
+
+                let grpBaseSold = 0;
+                let grpBaseDays = 0;
+                groupIntervals.forEach(iv => {
+                    if (iv.toDate >= cut10 && iv.toDate < cut3 && iv.type === 'SALE') {
+                        grpBaseSold += iv.qty;
+                        grpBaseDays += iv.days;
+                    }
+                });
+                const groupBaselineVel = grpBaseDays > 0 ? (grpBaseSold / grpBaseDays) : (groupV7 > 0 ? groupV7 : groupVAll);
+
+                // 옵션별 실제 판매 비중은 (전체 매출 ÷ 판매가 × 배수)로 역산
+                const memberEstUnits = members.map(m => (m.price > 0 && m.gmv > 0) ? ((m.gmv / m.price) * m.multiplier) : 0);
+                const totalEstUnits = memberEstUnits.reduce((acc, v) => acc + v, 0);
+
+                members.forEach((m, idx) => {
+                    const estU = memberEstUnits[idx];
+                    const shareRatio = totalEstUnits > 0 ? (estU / totalEstUnits) : (1 / members.length);
+                    m.consumptionSharePct = Math.round(shareRatio * 100);
+                    m.estimatedPhysicalVel = groupActiveVel * shareRatio;
+                    m.sharedPhysicalVelocity = groupActiveVel;
                 });
 
                 const groupLeadTime = Math.max(...members.map(m => m.leadTime));
@@ -2372,9 +2396,7 @@
                             ? '품절 (0개)'
                             : (m.multiplier > 1 ? `환산 ${m.stock.toLocaleString()}세트` : `${m.stock.toLocaleString()}개`);
 
-                        const optVelSub = m.multiplier > 1
-                            ? `<div class="text-[10px] text-blue-600 font-bold tabular-nums">실물 ${(m.activeVelocity * m.multiplier).toFixed(1)}개/일 (${m.consumptionSharePct || 0}%)</div>`
-                            : `<div class="text-[10px] text-slate-400 tabular-nums">비중 ${m.consumptionSharePct || 0}%</div>`;
+                        const optVelSub = `<div class="text-[10px] text-sky-700 font-bold tabular-nums" title="공유 재고이므로 전체 옵션이 실물 ${r.activeVelocity.toFixed(1)}개/일 출고 속도를 공유하며, 매출 역산 기준 이 옵션의 기여 비중은 ${m.consumptionSharePct || 0}%입니다">🔗 실물 ${r.activeVelocity.toFixed(1)}개/일 공유 (비중 ${m.consumptionSharePct || 0}%)</div>`;
 
                         const mAdColHtml = m.isAdvertised
                             ? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-2xs transition-colors cursor-pointer whitespace-nowrap"><span>📢 광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
@@ -2876,20 +2898,24 @@
                 : lastOptionRows.filter(m => m.groupKey === row.groupKey);
 
             if (groupMembers.length > 1) {
-                const totalPhysVel = groupMembers.reduce((acc, m) => acc + (m.activeVelocity * m.multiplier), 0);
+                const totalPhysVel = isGroup
+                    ? row.activeVelocity
+                    : (groupMembers[0].sharedPhysicalVelocity !== undefined
+                        ? groupMembers[0].sharedPhysicalVelocity
+                        : Math.max(...groupMembers.map(m => m.activeVelocity * m.multiplier)));
                 const barColors = ['bg-blue-600', 'bg-sky-500', 'bg-indigo-500', 'bg-emerald-500', 'bg-amber-500'];
 
-                $('detailOptionShareSummary').textContent = `실물 총 ${row.sharedPhysicalStock.toLocaleString()}개 공유 · 합산 출고 ${totalPhysVel.toFixed(1)}개/일`;
+                $('detailOptionShareSummary').textContent = `실물 총 ${row.sharedPhysicalStock.toLocaleString()}개 공유 · 통합 출고 ${totalPhysVel.toFixed(1)}개/일 (매출 역산 비중)`;
 
                 $('detailOptionShareBar').innerHTML = groupMembers.map((m, idx) => {
-                    const uVel = m.activeVelocity * m.multiplier;
-                    const pct = totalPhysVel > 0 ? Math.max(4, Math.round((uVel / totalPhysVel) * 100)) : Math.round(100 / groupMembers.length);
-                    return `<div class="${barColors[idx % barColors.length]} h-full transition-all" style="width:${pct}%" title="${m.rawPackQty}개입: 실물 ${uVel.toFixed(1)}개/일 (${pct}%)"></div>`;
+                    const uVel = m.estimatedPhysicalVel !== undefined ? m.estimatedPhysicalVel : (totalPhysVel / groupMembers.length);
+                    const pct = m.consumptionSharePct !== undefined ? Math.max(4, m.consumptionSharePct) : Math.round(100 / groupMembers.length);
+                    return `<div class="${barColors[idx % barColors.length]} h-full transition-all" style="width:${pct}%" title="${m.rawPackQty}개입: 매출역산 약 ${uVel.toFixed(1)}개/일 (${m.consumptionSharePct || 0}%)"></div>`;
                 }).join('');
 
                 $('detailOptionShareList').innerHTML = groupMembers.map((m, idx) => {
-                    const uVel = m.activeVelocity * m.multiplier;
-                    const pct = totalPhysVel > 0 ? Math.round((uVel / totalPhysVel) * 100) : 0;
+                    const uVel = m.estimatedPhysicalVel !== undefined ? m.estimatedPhysicalVel : (totalPhysVel / groupMembers.length);
+                    const pct = m.consumptionSharePct !== undefined ? m.consumptionSharePct : 0;
                     const dotColor = barColors[idx % barColors.length];
                     const convText = m.multiplier > 1 ? `환산 ${m.stock}세트 (${m.multiplier}배)` : `${m.stock}개 (기준)`;
                     return `
@@ -2903,7 +2929,7 @@
                             <div class="text-right shrink-0 tabular-nums">
                                 <span class="font-bold text-slate-700">${convText}</span>
                                 <span class="text-slate-300 mx-1">|</span>
-                                <span class="font-extrabold text-blue-700">${uVel.toFixed(1)}개/일 (${pct}%)</span>
+                                <span class="font-extrabold text-blue-700">약 ${uVel.toFixed(1)}개/일 (${pct}%)</span>
                             </div>
                         </div>
                     `;
@@ -3736,7 +3762,7 @@
 
             $('btnBackupJson').addEventListener('click', () => {
                 const payload = {
-                    version: '2.8',
+                    version: '2.9',
                     exportedAt: new Date().toISOString(),
                     historyDb,
                     productMetaDb,
