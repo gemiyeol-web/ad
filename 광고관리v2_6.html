@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>쿠팡 재고 & 판매량 누적 분석기 v2.9</title>
+    <title>쿠팡 재고 & 판매량 누적 분석기 v2.10</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans KR -->
@@ -80,7 +80,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== 상단 글로벌 헤더 ==================== -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
             <!-- 좌측: 쿠팡 로고 슬롯 + 프로그램명 + 버전 + 메인 탭 -->
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -94,18 +94,18 @@
 
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">쿠팡 재고 & 판매량 누적 분석기</h1>
-                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-blue-600 text-white rounded-md tracking-wide shrink-0">v2.9</span>
+                    <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-blue-600 text-white rounded-md tracking-wide shrink-0">v2.10</span>
                 </div>
 
                 <nav class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 ml-1 shrink-0">
-                    <button id="navTabDashboard" type="button" onclick="switchMainTab('dashboard')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-2xs transition-all cursor-pointer">
+                    <button id="navTabDashboard" type="button" onclick="switchMainTab('dashboard')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-sm transition-all cursor-pointer">
                         <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
                         <span>재고/판매 대시보드</span>
                     </button>
                     <button id="navTabProducts" type="button" onclick="switchMainTab('products')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
                         <i data-lucide="package-search" class="w-3.5 h-3.5"></i>
                         <span>제품 리스트 관리</span>
-                        <span id="masterCountPill" class="px-1.5 py-0.2 text-[10px] font-extrabold bg-slate-200 text-slate-700 rounded-full tabular-nums">0</span>
+                        <span id="masterCountPill" class="px-1.5 py-0.5 text-[10px] font-extrabold bg-slate-200 text-slate-700 rounded-full tabular-nums">0</span>
                     </button>
                 </nav>
             </div>
@@ -136,7 +136,7 @@
         <section id="viewDashboard" class="space-y-3">
 
             <!-- 1. 슬림 원라인 컨트롤 & 업로드 툴바 -->
-            <div id="dropZoneBar" class="bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 transition-all">
+            <div id="dropZoneBar" class="bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2.5 transition-all">
                 <!-- 좌측: 기준일 선택 + 컴팩트 업로드 버튼 -->
                 <div class="flex items-center gap-2 flex-wrap">
                     <div class="relative inline-flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 hover:border-blue-500 transition-colors">
@@ -145,7 +145,7 @@
                         <input type="date" id="targetDateInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" title="업로드 기준 날짜 선택">
                     </div>
 
-                    <label for="fileUploadInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-all cursor-pointer whitespace-nowrap" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
+                    <label for="fileUploadInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
                         <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
                         <span id="uploadBtnDateText">11/26(목) 파일 업로드</span>
                         <span class="text-[10px] font-medium text-blue-100 hidden xl:inline">(다중합산·드롭)</span>
@@ -184,7 +184,7 @@
             <!-- 2. 5대 핵심 KPI 요약 카드뷰 (실물 묶어보기 기준 자동 연동) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 <!-- KPI 1: 전체 분석 상품 & 품절 -->
-                <div id="kpiCardTotal" onclick="toggleKpiCardFilter('ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-slate-400 transition-all cursor-pointer select-none">
+                <div id="kpiCardTotal" onclick="toggleKpiCardFilter('ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-slate-400 transition-all cursor-pointer select-none">
                     <div class="flex items-center justify-between">
                         <span id="kpiTotalTitle" class="text-xs font-bold text-slate-500">실물 관리 품목</span>
                         <span class="p-1 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="layers" class="w-3.5 h-3.5"></i></span>
@@ -199,7 +199,7 @@
                 </div>
 
                 <!-- KPI 2: 발주 시급 (리드타임 내) -->
-                <div id="kpiCardUrgent" onclick="toggleKpiCardFilter('ORDER_URGENT')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-rose-400 transition-all cursor-pointer select-none">
+                <div id="kpiCardUrgent" onclick="toggleKpiCardFilter('ORDER_URGENT')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-rose-400 transition-all cursor-pointer select-none">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-rose-600">🚨 발주 시급 (리드타임 내)</span>
                         <span class="p-1 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i></span>
@@ -212,7 +212,7 @@
                 </div>
 
                 <!-- KPI 3: 아이템 위너 미선정 -->
-                <div id="kpiCardWinner" onclick="toggleKpiCardFilter('NOT_WINNER')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-amber-400 transition-all cursor-pointer select-none">
+                <div id="kpiCardWinner" onclick="toggleKpiCardFilter('NOT_WINNER')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-amber-400 transition-all cursor-pointer select-none">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-amber-700">⚠️ 위너 미선정</span>
                         <span class="p-1 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i></span>
@@ -224,7 +224,7 @@
                 </div>
 
                 <!-- KPI 4: 추가 입고 감지 -->
-                <div id="kpiCardRestock" onclick="toggleKpiCardFilter('RESTOCKED')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-emerald-400 transition-all cursor-pointer select-none">
+                <div id="kpiCardRestock" onclick="toggleKpiCardFilter('RESTOCKED')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-400 transition-all cursor-pointer select-none">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-700">📦 추가 입고 감지</span>
                         <span class="p-1 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="package-plus" class="w-3.5 h-3.5"></i></span>
@@ -236,7 +236,7 @@
                 </div>
 
                 <!-- KPI 5: 판매 급증·급감 (최근 3일 vs 직전 7일) -->
-                <div id="kpiCardAnomaly" onclick="toggleKpiCardFilter('ANOMALY_ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs hover:border-indigo-400 transition-all cursor-pointer select-none col-span-2 sm:col-span-1">
+                <div id="kpiCardAnomaly" onclick="toggleKpiCardFilter('ANOMALY_ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-indigo-400 transition-all cursor-pointer select-none col-span-2 sm:col-span-1">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-indigo-700">⚡ 판매 급증·급감</span>
                         <span class="p-1 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="activity" class="w-3.5 h-3.5"></i></span>
@@ -249,7 +249,7 @@
             </div>
 
             <!-- 3. 판매 이상 징후 한 줄 브리핑 배너 -->
-            <div id="anomalyBriefingBanner" class="hidden bg-gradient-to-r from-indigo-50 via-amber-50/70 to-rose-50/70 border border-indigo-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+            <div id="anomalyBriefingBanner" class="hidden bg-gradient-to-r from-indigo-50 via-amber-50/70 to-rose-50/70 border border-indigo-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
                 <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
                     <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold">📢 판매 이상 감지</span>
                     <span id="anomalyBriefingText">최근 3일 평균 판매속도가 평소(직전 7일) 대비 크게 변동된 상품이 있습니다.</span>
@@ -268,7 +268,7 @@
             </div>
 
             <!-- 4. 검색 & 필터 & 실물 묶어보기 토글 & 액션 툴바 -->
-            <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
                 <!-- 좌측: 검색창 + 실물 묶어보기 토글 + 배송구분 탭 + 원클릭 칩 + 상태 필터 + 초기화 버튼 -->
                 <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
                     <!-- 검색 입력 -->
@@ -281,14 +281,14 @@
                     </div>
 
                     <!-- 실물 재고 묶어보기 원클릭 토글 -->
-                    <button id="btnToggleGroupMode" type="button" onclick="toggleGroupByStockMode()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer" title="동일 실물 재고를 공유하는 1개입·다개입 옵션을 한 줄로 묶어 통합 출고속도와 품절 D-Day를 계산합니다">
+                    <button id="btnToggleGroupMode" type="button" onclick="toggleGroupByStockMode()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer" title="동일 실물 재고를 공유하는 1개입·다개입 옵션을 한 줄로 묶어 통합 출고속도와 품절 D-Day를 계산합니다">
                         <span>📦 실물 묶어보기</span>
-                        <span id="groupModeBadge" class="px-1 py-0.2 rounded bg-white/20 text-[10px] font-black">ON</span>
+                        <span id="groupModeBadge" class="px-1 py-0.5 rounded bg-white/20 text-[10px] font-black">ON</span>
                     </button>
 
                     <!-- 배송구분 세그먼트 탭 -->
                     <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs">
-                        <button id="shipTab_ALL" type="button" onclick="setDeliveryTypeFilter('ALL')" class="px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-2xs transition-all cursor-pointer">전체</button>
+                        <button id="shipTab_ALL" type="button" onclick="setDeliveryTypeFilter('ALL')" class="px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer">전체</button>
                         <button id="shipTab_ROCKET" type="button" onclick="setDeliveryTypeFilter('ROCKET')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">🚀 로켓</button>
                         <button id="shipTab_FRESH" type="button" onclick="setDeliveryTypeFilter('FRESH')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">🌿 프레시</button>
                     </div>
@@ -339,7 +339,7 @@
                         <span>발주목록 복사</span>
                     </button>
 
-                    <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-colors whitespace-nowrap cursor-pointer">
+                    <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors whitespace-nowrap cursor-pointer">
                         <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                         <span>엑셀(CSV)</span>
                     </button>
@@ -347,7 +347,7 @@
             </div>
 
             <!-- 5. 메인 재고 & 판매 대시보드 테이블 (가로 슬라이드 없는 고정 비율 레이아웃) -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="px-3.5 py-2 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between text-xs">
                     <div class="flex items-center gap-2 font-bold text-slate-600">
                         <span>표시 <strong id="visibleCountLabel" class="text-blue-700 font-extrabold tabular-nums">0</strong></span>
@@ -359,8 +359,8 @@
                     </div>
                 </div>
 
-                <div class="w-full overflow-x-hidden">
-                    <table class="w-full table-fixed text-left border-collapse">
+                <div class="w-full overflow-x-auto">
+                    <table class="w-full min-w-[1060px] table-fixed text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-tight select-none">
                                 <th class="py-2.5 px-1.5 text-center w-8">★</th>
@@ -408,7 +408,7 @@
                     <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
                         쿠팡 광고센터 <strong>[상품 기회 탐색]</strong> 페이지(‘광고하지 않는 상품’ 및 ‘광고 중인 상품’ 탭 모두 지원)를 웹페이지 HTML로 저장한 뒤 상단 <strong>[파일 업로드]</strong> 버튼으로 올려주세요.
                     </p>
-                    <button type="button" onclick="loadSampleDemoData()" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition-colors cursor-pointer">
+                    <button type="button" onclick="loadSampleDemoData()" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-colors cursor-pointer">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
                         <span>샘플 데이터(실물 재고 공유·급증/급감·광고중 포함) 불러오기</span>
                     </button>
@@ -418,7 +418,7 @@
 
         <!-- ==================== VIEW 2: 제품 리스트 관리 ==================== -->
         <section id="viewProducts" class="hidden space-y-3">
-            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
                         <i data-lucide="package-check" class="w-4 h-4 text-blue-600"></i>
@@ -438,7 +438,7 @@
                     </label>
                     <input type="file" id="uploadProductMasterCsvInput" accept=".csv" class="hidden">
 
-                    <button type="button" onclick="saveAllProductMasterRows()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-colors cursor-pointer">
+                    <button type="button" onclick="saveAllProductMasterRows()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors cursor-pointer">
                         <i data-lucide="save" class="w-3.5 h-3.5"></i>
                         <span>전체 수정사항 저장</span>
                     </button>
@@ -446,7 +446,7 @@
             </div>
 
             <!-- 제품 리스트 검색/필터 -->
-            <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     <div class="relative w-64">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
@@ -465,7 +465,7 @@
             </div>
 
             <!-- 제품 리스트 테이블 -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase">
@@ -492,7 +492,7 @@
     </main>
 
     <!-- ==================== MODAL 1: 상품 상세 분석 & 발주 계산기 ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-2 sm:p-4">
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
             <!-- 팝업 상단 헤더 -->
             <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
@@ -611,7 +611,7 @@
                         </div>
                         <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px]">
                             <button id="detailRange_7" type="button" onclick="setDetailRange(7)" class="px-2 py-0.5 rounded font-bold text-slate-600 cursor-pointer">최근 7일</button>
-                            <button id="detailRange_30" type="button" onclick="setDetailRange(30)" class="px-2 py-0.5 rounded font-extrabold bg-white text-blue-700 shadow-2xs cursor-pointer">최근 30일</button>
+                            <button id="detailRange_30" type="button" onclick="setDetailRange(30)" class="px-2 py-0.5 rounded font-extrabold bg-white text-blue-700 shadow-sm cursor-pointer">최근 30일</button>
                             <button id="detailRange_0" type="button" onclick="setDetailRange(0)" class="px-2 py-0.5 rounded font-bold text-slate-600 cursor-pointer">전체 기간</button>
                         </div>
                     </div>
@@ -651,7 +651,7 @@
     </div>
 
     <!-- ==================== MODAL 2: 광고 중인 상품 전용 성과 리포트 팝업 ==================== -->
-    <div id="adReportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-2 sm:p-4">
+    <div id="adReportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-2xl border border-purple-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
             <!-- 헤더 -->
             <div class="px-4 py-3 bg-gradient-to-r from-purple-50 to-indigo-50 border-b border-purple-100 flex items-center justify-between gap-3">
@@ -711,7 +711,7 @@
     </div>
 
     <!-- ==================== MODAL 3: 로고 URL 설정 모달 ==================== -->
-    <div id="logoUrlModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div id="logoUrlModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
@@ -737,7 +737,7 @@
     </div>
 
     <!-- ==================== MODAL 4: 커스텀 확인 대화상자 ==================== -->
-    <div id="customConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div id="customConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
             <div class="flex items-start gap-3">
                 <div class="p-2 rounded-xl bg-rose-50 text-rose-600 shrink-0">
@@ -785,6 +785,7 @@
         let currentSort = { key: 'dday', dir: 'asc' };
 
         let lastOptionRows = [];
+        let lastGroupedRows = [];
         let lastDisplayRows = [];
         let expandedGroupKeys = new Set();
 
@@ -802,6 +803,29 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function escJsAttr(str) {
+            if (str === null || str === undefined) return '';
+            const jsEsc = String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\r/g, '\\r')
+                .replace(/\n/g, '\\n');
+            return escHtml(jsEsc);
+        }
+
+        function sanitizeUrl(url) {
+            const s = (url || '').trim();
+            if (!s) return '';
+            return /^https?:\/\//i.test(s) ? s : '';
+        }
+
+        function safeLucideIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.safeLucideIcons();
+            }
         }
 
         function escCsv(val) {
@@ -1389,15 +1413,7 @@
             }
             const dayItems = historyDb.byDate[targetDate].items;
 
-            // 새 날짜에 광고중 파일이 포함된 경우, 해당 날짜의 기존 광고중 마크를 최신화하기 위해 초기화 후 재적용
-            if (hasAnyAdFileInBatch) {
-                Object.keys(dayItems).forEach(existingId => {
-                    if (!batchAdIds.has(existingId)) {
-                        dayItems[existingId].isAdvertised = false;
-                        dayItems[existingId].adStats = null;
-                    }
-                });
-            }
+            // 동일 날짜에 광고중 파일을 여러 페이지로 나누어 업로드해도 기존 광고 데이터가 유지되도록 병합
 
             newItemsList.forEach(item => {
                 const existing = dayItems[item.id];
@@ -1559,17 +1575,25 @@
             return { surgePct: 50, dropPct: -40, minDelta: 3 };
         }
 
-        function calcWindowVelocity(intervals, cutoffDateStr) {
+        function calcWindowStats(intervals, cutoffDateStr) {
             let totalSold = 0;
             let totalDays = 0;
             intervals.forEach(iv => {
-                if (cutoffDateStr && iv.toDate < cutoffDateStr) return;
+                if (cutoffDateStr && iv.toDate <= cutoffDateStr) return;
                 if (iv.type === 'SALE') {
                     totalSold += iv.qty;
                     totalDays += iv.days;
                 }
             });
-            return totalDays > 0 ? (totalSold / totalDays) : 0;
+            return {
+                velocity: totalDays > 0 ? (totalSold / totalDays) : 0,
+                saleDays: totalDays,
+                totalSold
+            };
+        }
+
+        function calcWindowVelocity(intervals, cutoffDateStr) {
+            return calcWindowStats(intervals, cutoffDateStr).velocity;
         }
 
         function shiftDateStr(dateStr, deltaDays) {
@@ -1626,6 +1650,8 @@
                 const diff = sCurr.stock - sPrev.stock;
                 if (diff > 0) {
                     intervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'RESTOCK', qty: diff, dailyRate: 0 });
+                } else if (sPrev.stock === 0 && sCurr.stock === 0) {
+                    intervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'SOLDOUT', qty: 0, dailyRate: 0 });
                 } else {
                     const sold = Math.abs(diff);
                     intervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'SALE', qty: sold, dailyRate: sold / days });
@@ -1639,7 +1665,8 @@
             const cut7 = shiftDateStr(latest.date, -7);
             const cut10 = shiftDateStr(latest.date, -10);
 
-            const v3 = calcWindowVelocity(intervals, cut3);
+            const v3Stats = calcWindowStats(intervals, cut3);
+            const v3 = v3Stats.velocity;
             const v7 = calcWindowVelocity(intervals, cut7);
             const vAll = calcWindowVelocity(intervals, null);
 
@@ -1651,7 +1678,7 @@
             let baseSold = 0;
             let baseDays = 0;
             intervals.forEach(iv => {
-                if (iv.toDate >= cut10 && iv.toDate < cut3 && iv.type === 'SALE') {
+                if (iv.toDate > cut10 && iv.toDate <= cut3 && iv.type === 'SALE') {
                     baseSold += iv.qty;
                     baseDays += iv.days;
                 }
@@ -1662,7 +1689,7 @@
             let anomalyPct = 0;
             const dropReasons = [];
 
-            if (intervals.length >= 2 && baselineVelocity > 0 && v3 > 0) {
+            if (intervals.length >= 2 && baselineVelocity > 0 && v3Stats.saleDays > 0) {
                 const rawPct = ((v3 - baselineVelocity) / baselineVelocity) * 100;
                 const absDiff = Math.abs(v3 - baselineVelocity);
                 const { surgePct, dropPct, minDelta } = getSensitivityThresholds();
@@ -1773,7 +1800,7 @@
                 const groupSeries = [];
                 datesUpToActive.forEach(d => {
                     let maxPhysStock = -1;
-                    let anyWinner = false;
+                    let allWinnerOnDay = true;
                     let anyAd = false;
                     let sumSearch = 0;
                     let sumClicks = 0;
@@ -1785,7 +1812,7 @@
                         if (rec) {
                             const phys = (rec.stock || 0) * m.multiplier;
                             if (phys > maxPhysStock) maxPhysStock = phys;
-                            if (rec.isWinner) anyWinner = true;
+                            if (rec.isWinner === false) allWinnerOnDay = false;
                             if (rec.isAdvertised) anyAd = true;
                             sumSearch += (rec.searchCount || 0);
                             sumClicks += (rec.clicks || 0);
@@ -1799,7 +1826,7 @@
                             date: d,
                             stock: maxPhysStock,
                             price: repPrice,
-                            isWinner: anyWinner,
+                            isWinner: allWinnerOnDay,
                             isAdvertised: anyAd,
                             searchCount: sumSearch,
                             clicks: sumClicks,
@@ -1829,6 +1856,8 @@
                     const diff = sCurr.stock - sPrev.stock;
                     if (diff > 0) {
                         groupIntervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'RESTOCK', qty: diff, dailyRate: 0 });
+                    } else if (sPrev.stock === 0 && sCurr.stock === 0) {
+                        groupIntervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'SOLDOUT', qty: 0, dailyRate: 0 });
                     } else {
                         const sold = Math.abs(diff);
                         groupIntervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'SALE', qty: sold, dailyRate: sold / days });
@@ -1844,7 +1873,8 @@
                 const cut7 = shiftDateStr(latestGrpDate, -7);
                 const cut10 = shiftDateStr(latestGrpDate, -10);
 
-                const groupV3 = calcWindowVelocity(groupIntervals, cut3);
+                const groupV3Stats = calcWindowStats(groupIntervals, cut3);
+                const groupV3 = groupV3Stats.velocity;
                 const groupV7 = calcWindowVelocity(groupIntervals, cut7);
                 const groupVAll = calcWindowVelocity(groupIntervals, null);
 
@@ -1855,7 +1885,7 @@
                 let grpBaseSold = 0;
                 let grpBaseDays = 0;
                 groupIntervals.forEach(iv => {
-                    if (iv.toDate >= cut10 && iv.toDate < cut3 && iv.type === 'SALE') {
+                    if (iv.toDate > cut10 && iv.toDate <= cut3 && iv.type === 'SALE') {
                         grpBaseSold += iv.qty;
                         grpBaseDays += iv.days;
                     }
@@ -1887,7 +1917,7 @@
                 let anomalyType = 'NONE';
                 let anomalyPct = 0;
                 let dropReasons = [];
-                if (groupBaselineVel > 0 && groupV3 > 0) {
+                if (groupIntervals.length >= 2 && groupBaselineVel > 0 && groupV3Stats.saleDays > 0) {
                     const rawPct = ((groupV3 - groupBaselineVel) / groupBaselineVel) * 100;
                     const absDiff = Math.abs(groupV3 - groupBaselineVel);
                     const { surgePct, dropPct, minDelta } = getSensitivityThresholds();
@@ -1990,7 +2020,7 @@
             const grpBadge = $('groupModeBadge');
             if (grpBtn && grpBadge) {
                 grpBtn.className = isGroupMode
-                    ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer'
+                    ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
                     : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer';
                 grpBadge.textContent = isGroupMode ? 'ON' : 'OFF';
             }
@@ -2003,7 +2033,7 @@
                 $('anomalyBriefingBanner').classList.add('hidden');
                 updateKpiCards([], []);
                 updateKpiAndChipHighlights();
-                lucide.createIcons();
+                safeLucideIcons();
                 return;
             }
 
@@ -2022,6 +2052,7 @@
             lastOptionRows = optionRows;
 
             const groupedRows = buildSharedInventoryGroups(optionRows, datesUpToActive);
+            lastGroupedRows = groupedRows;
             const baseRows = isGroupMode ? groupedRows : optionRows;
 
             updateKpiCards(baseRows, optionRows);
@@ -2104,7 +2135,7 @@
 
             renderDashboardRows(filtered);
             updateKpiAndChipHighlights();
-            lucide.createIcons();
+            safeLucideIcons();
         }
 
         function updateKpiCards(baseRows, optionRows) {
@@ -2158,7 +2189,7 @@
                 expandedGroupKeys.add(groupKey);
             }
             renderDashboardRows(lastDisplayRows);
-            lucide.createIcons();
+            safeLucideIcons();
         };
 
         function renderDashboardRows(rows) {
@@ -2194,24 +2225,25 @@
                         ? `${r.members[0].rawPackQty}~${r.members[r.members.length - 1].rawPackQty}개`
                         : r.members.map(m => `${m.rawPackQty}개`).join('·');
                     idOrGroupBadge = `
-                        <button type="button" onclick="toggleExpandGroup('${escHtml(r.groupKey)}', event)" class="inline-flex items-center gap-1 h-[22px] px-2 rounded-[5px] text-[11px] font-extrabold border transition-colors cursor-pointer whitespace-nowrap ${isExpanded ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-300'}" title="클릭하여 공유 재고 하위 옵션 펼치기/접기">
+                        <button type="button" onclick="toggleExpandGroup('${escJsAttr(r.groupKey)}', event)" class="inline-flex items-center gap-1 h-[22px] px-2 rounded-[5px] text-[11px] font-extrabold border transition-colors cursor-pointer whitespace-nowrap ${isExpanded ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-300'}" title="클릭하여 공유 재고 하위 옵션 펼치기/접기">
                             <span>옵션 ${r.members.length}종 (${packLabels})</span>
                             <span>${isExpanded ? '▴' : '▾'}</span>
                         </button>
                     `;
                 } else {
-                    idOrGroupBadge = `<button type="button" onclick="event.stopPropagation(); copyTextToClipboard('${escHtml(r.id)}', '상품 ID')" class="uniform-badge bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 tabular-nums cursor-pointer" title="클릭하여 숫자 ID 복사">${escHtml(r.id)}</button>`;
+                    idOrGroupBadge = `<button type="button" onclick="event.stopPropagation(); copyTextToClipboard('${escJsAttr(r.id)}', '상품 ID')" class="uniform-badge bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 tabular-nums cursor-pointer" title="클릭하여 숫자 ID 복사">${escHtml(r.id)}</button>`;
                 }
 
-                // 쿠팡 링크 버튼
+                // 쿠팡 링크 버튼 (프로토콜 검증)
+                const safeProdUrl = sanitizeUrl(r.productUrl);
                 let coupangBadge = '';
                 if (isGroup) {
-                    coupangBadge = r.productUrl
-                        ? `<a href="${escHtml(r.productUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="uniform-badge bg-white hover:bg-blue-50 text-blue-600 border-blue-200">대표 ↗</a>`
+                    coupangBadge = safeProdUrl
+                        ? `<a href="${escHtml(safeProdUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="uniform-badge bg-white hover:bg-blue-50 text-blue-600 border-blue-200">대표 ↗</a>`
                         : `<span class="uniform-badge bg-slate-50 text-slate-400 border-slate-200">실물통합</span>`;
                 } else {
-                    coupangBadge = r.productUrl
-                        ? `<a href="${escHtml(r.productUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="uniform-badge bg-white hover:bg-blue-50 text-blue-600 border-blue-200">쿠팡 ↗</a>`
+                    coupangBadge = safeProdUrl
+                        ? `<a href="${escHtml(safeProdUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="uniform-badge bg-white hover:bg-blue-50 text-blue-600 border-blue-200">쿠팡 ↗</a>`
                         : `<span class="uniform-badge bg-slate-50 text-slate-300 border-slate-200">링크없음</span>`;
                 }
 
@@ -2220,12 +2252,13 @@
                     ? 'bg-rose-50/40 hover:bg-rose-50/70'
                     : (r.isUrgent ? 'bg-amber-50/30 hover:bg-amber-50/60' : 'hover:bg-slate-50/90');
                 const clickAttr = isGroup
-                    ? `openGroupDetail('${escHtml(r.groupKey)}')`
-                    : `openProductDetail('${escHtml(r.id)}')`;
+                    ? `openGroupDetail('${escJsAttr(r.groupKey)}')`
+                    : `openProductDetail('${escJsAttr(r.id)}')`;
 
-                // 썸네일
-                const thumbHtml = r.imageUrl
-                    ? `<img src="${escHtml(r.imageUrl)}" alt="" class="w-11 h-11 rounded-lg object-cover border border-slate-200 bg-white shrink-0" onerror="this.style.display='none'">`
+                // 썸네일 (프로토콜 검증)
+                const safeImgUrl = sanitizeUrl(r.imageUrl);
+                const thumbHtml = safeImgUrl
+                    ? `<img src="${escHtml(safeImgUrl)}" alt="" class="w-11 h-11 rounded-lg object-cover border border-slate-200 bg-white shrink-0" onerror="this.style.display='none'">`
                     : `<div class="w-11 h-11 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-400"><i data-lucide="${isGroup ? 'boxes' : 'package'}" class="w-5 h-5"></i></div>`;
 
                 // 판매가 셀
@@ -2257,10 +2290,12 @@
 
                 let stockSubHtml = '';
                 if (!isGroup && r.sharedGroupSize > 1) {
-                    stockSubHtml = `<span class="inline-block px-1.5 py-0.2 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">🔗 실물 ${r.sharedPhysicalStock.toLocaleString()}개 공유</span>`;
+                    stockSubHtml = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">🔗 실물 ${r.sharedPhysicalStock.toLocaleString()}개 공유</span>`;
                 } else if (r.lastInterval) {
                     if (r.lastInterval.type === 'RESTOCK') {
                         stockSubHtml = `<span class="text-[11px] font-bold text-emerald-600 tabular-nums">📦 +${r.lastInterval.qty.toLocaleString()} 입고 (${r.lastInterval.days}일)</span>`;
+                    } else if (r.lastInterval.type === 'SOLDOUT') {
+                        stockSubHtml = `<span class="text-[11px] font-semibold text-rose-400 tabular-nums">품절 유지 (${r.lastInterval.days}일)</span>`;
                     } else if (r.lastInterval.qty > 0) {
                         stockSubHtml = `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">▼ ${r.lastInterval.qty.toLocaleString()} 판매 (${r.lastInterval.days}일)</span>`;
                     } else {
@@ -2273,9 +2308,9 @@
                 // 일평균 출고 속도 + 급증/급감 뱃지
                 let anomalyHtml = `<div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">3일 ${r.v3.toFixed(1)}</div>`;
                 if (r.anomalyType === 'SURGE') {
-                    anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.2 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">🔥 +${r.anomalyPct}%</span></div>`;
+                    anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">🔥 +${r.anomalyPct}%</span></div>`;
                 } else if (r.anomalyType === 'DROP') {
-                    anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">📉 ${r.anomalyPct}%</span></div>`;
+                    anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">📉 ${r.anomalyPct}%</span></div>`;
                 }
 
                 // 품절 예상 D-Day 뱃지
@@ -2306,7 +2341,7 @@
                         const hasWarn = adMembers.some(m => m.adStats && m.adStats.statusWarning);
                         const label = adMembers.length > 1 ? `📢 광고 ${adMembers.length}종` : `📢 광고중`;
                         adColHtml = `
-                            <button type="button" onclick="openAdReportModal('${escHtml(adMembers[0].id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
+                            <button type="button" onclick="openAdReportModal('${escHtml(adMembers[0].id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
                                 <span>${label}</span>
                                 ${hasWarn ? `<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>` : ''}
                             </button>
@@ -2315,7 +2350,7 @@
                 } else if (r.isAdvertised) {
                     const hasWarn = Boolean(r.adStats && r.adStats.statusWarning);
                     adColHtml = `
-                        <button type="button" onclick="openAdReportModal('${escHtml(r.id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-2xs transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
+                        <button type="button" onclick="openAdReportModal('${escHtml(r.id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
                             <span>📢 광고중</span>
                             ${hasWarn ? `<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>` : ''}
                         </button>
@@ -2325,7 +2360,7 @@
                 htmlParts.push(`
                     <tr onclick="${clickAttr}" class="${rowBg} transition-colors cursor-pointer">
                         <td class="py-2.5 px-1.5 text-center" onclick="event.stopPropagation()">
-                            <button type="button" onclick="toggleStarProduct('${escHtml(r.id)}')" class="p-1 rounded hover:bg-amber-50 transition-colors cursor-pointer" title="즐겨찾기 토글">
+                            <button type="button" onclick="${isGroup ? `toggleStarGroup('${escJsAttr(r.groupKey)}')` : `toggleStarProduct('${escJsAttr(r.id)}')`}" class="p-1 rounded hover:bg-amber-50 transition-colors cursor-pointer" title="즐겨찾기 토글">
                                 <span class="text-sm ${r.starred ? 'text-amber-400' : 'text-slate-300 hover:text-amber-300'}">★</span>
                             </button>
                         </td>
@@ -2335,7 +2370,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="font-extrabold text-slate-900 text-[13px] truncate min-w-0" title="${escHtml(r.originalName)}">${escHtml(r.name)}</span>
-                                        ${r.memo ? `<span class="px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold shrink-0 max-w-[90px] truncate" title="${escHtml(r.memo)}">📝 ${escHtml(r.memo)}</span>` : ''}
+                                        ${r.memo ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold shrink-0 max-w-[90px] truncate" title="${escHtml(r.memo)}">📝 ${escHtml(r.memo)}</span>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1 mt-1.5 flex-wrap">
                                         ${delivBadge}
@@ -2399,7 +2434,7 @@
                         const optVelSub = `<div class="text-[10px] text-sky-700 font-bold tabular-nums" title="공유 재고이므로 전체 옵션이 실물 ${r.activeVelocity.toFixed(1)}개/일 출고 속도를 공유하며, 매출 역산 기준 이 옵션의 기여 비중은 ${m.consumptionSharePct || 0}%입니다">🔗 실물 ${r.activeVelocity.toFixed(1)}개/일 공유 (비중 ${m.consumptionSharePct || 0}%)</div>`;
 
                         const mAdColHtml = m.isAdvertised
-                            ? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-2xs transition-colors cursor-pointer whitespace-nowrap"><span>📢 광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
+                            ? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"><span>📢 광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
                             : `<span class="text-[11px] text-slate-300">-</span>`;
 
                         htmlParts.push(`
@@ -2521,7 +2556,7 @@
                 const el = $(`shipTab_${k}`);
                 if (!el) return;
                 el.className = (k === type)
-                    ? 'px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-2xs transition-all cursor-pointer'
+                    ? 'px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer'
                     : 'px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
             });
             refreshAllUI();
@@ -2547,7 +2582,7 @@
                 const el = $(`shipTab_${k}`);
                 if (!el) return;
                 el.className = (k === 'ALL')
-                    ? 'px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-2xs transition-all cursor-pointer'
+                    ? 'px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer'
                     : 'px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
             });
             refreshAllUI();
@@ -2563,7 +2598,7 @@
             const isAnyActive = hasSearch || hasFilter || hasDeliv || hasAd;
 
             btn.className = isAnyActive
-                ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100 shadow-2xs transition-all whitespace-nowrap cursor-pointer'
+                ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100 shadow-sm transition-all whitespace-nowrap cursor-pointer'
                 : 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all whitespace-nowrap cursor-pointer';
         }
 
@@ -2585,21 +2620,21 @@
             const adChip = $('chipFilterAd');
             if (adChip) {
                 adChip.className = (currentAdFilter === 'AD')
-                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-purple-600 bg-purple-600 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer'
+                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-purple-600 bg-purple-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
                     : 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-purple-200 bg-purple-50/80 text-purple-700 hover:bg-purple-100 transition-all whitespace-nowrap cursor-pointer';
             }
 
             const surgeChip = $('chipFilterSurge');
             if (surgeChip) {
                 surgeChip.className = (val === 'SURGE_ONLY')
-                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-600 bg-rose-600 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer'
+                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-600 bg-rose-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
                     : 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer';
             }
 
             const dropChip = $('chipFilterDrop');
             if (dropChip) {
                 dropChip.className = (val === 'DROP_ONLY')
-                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer'
+                    ? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
                     : 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer';
             }
 
@@ -2622,9 +2657,27 @@
             refreshAllUI();
         };
 
-        window.toggleStarProduct = function(id) {
+        window.toggleStarProduct = function(id, btnEl) {
             if (!productMetaDb[id]) productMetaDb[id] = {};
             productMetaDb[id].starred = !productMetaDb[id].starred;
+            saveStateToStorage();
+            if (currentMainTab === 'products' && btnEl) {
+                const sp = btnEl.querySelector('span');
+                if (sp) sp.className = productMetaDb[id].starred ? 'text-amber-400' : 'text-slate-300';
+            } else {
+                refreshAllUI();
+                if (currentMainTab === 'products') renderProductManagerTable();
+            }
+        };
+
+        window.toggleStarGroup = function(groupKey) {
+            const grp = lastGroupedRows.find(g => g.isGroupParent && g.groupKey === groupKey);
+            if (!grp || !grp.members) return;
+            const nextState = !grp.members.some(m => productMetaDb[m.id]?.starred);
+            grp.members.forEach(m => {
+                if (!productMetaDb[m.id]) productMetaDb[m.id] = {};
+                productMetaDb[m.id].starred = nextState;
+            });
             saveStateToStorage();
             refreshAllUI();
             if (currentMainTab === 'products') renderProductManagerTable();
@@ -2730,7 +2783,7 @@
                 </div>
             `).join('');
 
-            const adDates = Object.keys(historyDb.byDate).sort().reverse();
+            const adDates = Object.keys(historyDb.byDate).filter(d => !activeDate || d <= activeDate).sort().reverse();
             const adRowsHtml = [];
             adDates.forEach(d => {
                 const it = historyDb.byDate[d]?.items?.[id];
@@ -2763,7 +2816,7 @@
                 : `<tr><td colspan="7" class="py-6 text-center text-slate-400">광고 성과 이력이 없습니다.</td></tr>`;
 
             $('adReportModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeLucideIcons();
         };
 
         window.closeAdReportModal = function() {
@@ -2776,13 +2829,16 @@
         function getActiveDetailRow() {
             if (!activeDetailTarget) return null;
             if (activeDetailTarget.isGroup) {
-                return lastDisplayRows.find(r => r.isGroupParent && r.groupKey === activeDetailTarget.key) || null;
+                return lastGroupedRows.find(r => r.isGroupParent && r.groupKey === activeDetailTarget.key)
+                    || lastDisplayRows.find(r => r.isGroupParent && r.groupKey === activeDetailTarget.key)
+                    || null;
             }
             return lastOptionRows.find(r => r.id === activeDetailTarget.id) || null;
         }
 
         window.openGroupDetail = function(groupKey) {
-            const grp = lastDisplayRows.find(r => r.isGroupParent && r.groupKey === groupKey);
+            const grp = lastGroupedRows.find(r => r.isGroupParent && r.groupKey === groupKey)
+                || lastDisplayRows.find(r => r.isGroupParent && r.groupKey === groupKey);
             if (!grp) return;
             activeDetailTarget = { isGroup: true, key: groupKey, id: grp.id };
             renderDetailModalContent(grp);
@@ -2924,7 +2980,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
                                 <span class="font-extrabold text-slate-800 shrink-0">${m.rawPackQty}개입</span>
                                 <button type="button" onclick="copyTextToClipboard('${escHtml(m.id)}', '옵션 ID')" class="text-[10px] text-slate-400 hover:text-blue-600 tabular-nums cursor-pointer">(${escHtml(m.id)})</button>
-                                ${m.isAdvertised ? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(m.id)}')" class="px-1 py-0.2 rounded bg-purple-100 text-purple-700 text-[9px] font-extrabold cursor-pointer">📢광고</button>` : ''}
+                                ${m.isAdvertised ? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(m.id)}')" class="px-1 py-0.5 rounded bg-purple-100 text-purple-700 text-[9px] font-extrabold cursor-pointer">📢광고</button>` : ''}
                             </div>
                             <div class="text-right shrink-0 tabular-nums">
                                 <span class="font-bold text-slate-700">${convText}</span>
@@ -2940,10 +2996,38 @@
                 shareBox.classList.add('hidden');
             }
 
-            const targetMetaId = row.id;
-            const meta = productMetaDb[targetMetaId] || {};
-            $('detailQuickLeadTime').value = meta.leadTime !== undefined ? meta.leadTime : '';
-            $('detailQuickMemo').value = meta.memo || '';
+            const ltInput = $('detailQuickLeadTime');
+            const memoInput = $('detailQuickMemo');
+            if (isGroup) {
+                const ltVals = new Set(row.members.map(m => String(productMetaDb[m.id]?.leadTime ?? '')));
+                const memoVals = new Set(row.members.map(m => String(productMetaDb[m.id]?.memo || '')));
+                if (ltVals.size === 1) {
+                    ltInput.value = [...ltVals][0];
+                    ltInput.placeholder = '기본';
+                    ltInput.dataset.mixed = '0';
+                } else {
+                    ltInput.value = '';
+                    ltInput.placeholder = '상이';
+                    ltInput.dataset.mixed = '1';
+                }
+                if (memoVals.size === 1) {
+                    memoInput.value = [...memoVals][0];
+                    memoInput.placeholder = '발주 주기, 최소발주수량(MOQ), 특이사항 입력...';
+                    memoInput.dataset.mixed = '0';
+                } else {
+                    memoInput.value = '';
+                    memoInput.placeholder = '옵션별 메모 상이 (입력 시 전체 일괄 적용)';
+                    memoInput.dataset.mixed = '1';
+                }
+            } else {
+                const meta = productMetaDb[row.id] || {};
+                ltInput.value = meta.leadTime !== undefined ? meta.leadTime : '';
+                ltInput.placeholder = '기본';
+                ltInput.dataset.mixed = '0';
+                memoInput.value = meta.memo || '';
+                memoInput.placeholder = '발주 주기, 최소발주수량(MOQ), 특이사항 입력...';
+                memoInput.dataset.mixed = '0';
+            }
 
             $('detailChartTitle').textContent = isGroup ? '📈 실물 보유 재고량 & 통합 출고량 추이' : '📈 재고량 & 추정 판매량 추이';
             $('detailHistoryHint').innerHTML = isGroup
@@ -2955,7 +3039,7 @@
             renderDetailHistoryTable(row);
 
             $('detailModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeLucideIcons();
         }
 
         window.closeDetailModal = function() {
@@ -2991,14 +3075,18 @@
             const row = getActiveDetailRow();
             if (!row) return;
             const targetIds = row.isGroupParent ? row.members.map(m => m.id) : [row.id];
-            const ltRaw = $('detailQuickLeadTime').value.trim();
+            const ltEl = $('detailQuickLeadTime');
+            const memoEl = $('detailQuickMemo');
+            const ltRaw = ltEl.value.trim();
             const parsedLt = ltRaw === '' ? '' : Math.max(1, parseInt(ltRaw, 10) || 7);
-            const memoVal = $('detailQuickMemo').value.trim();
+            const memoVal = memoEl.value.trim();
+            const skipLt = (ltEl.dataset.mixed === '1' && ltRaw === '');
+            const skipMemo = (memoEl.dataset.mixed === '1' && memoVal === '');
 
             targetIds.forEach(id => {
                 if (!productMetaDb[id]) productMetaDb[id] = {};
-                productMetaDb[id].leadTime = parsedLt;
-                productMetaDb[id].memo = memoVal;
+                if (!skipLt) productMetaDb[id].leadTime = parsedLt;
+                if (!skipMemo) productMetaDb[id].memo = memoVal;
             });
 
             saveStateToStorage();
@@ -3014,7 +3102,7 @@
                 const btn = $(`detailRange_${d}`);
                 if (!btn) return;
                 btn.className = (d === days)
-                    ? 'px-2 py-0.5 rounded font-extrabold bg-white text-blue-700 shadow-2xs cursor-pointer'
+                    ? 'px-2 py-0.5 rounded font-extrabold bg-white text-blue-700 shadow-sm cursor-pointer'
                     : 'px-2 py-0.5 rounded font-bold text-slate-600 cursor-pointer';
             });
             const row = getActiveDetailRow();
@@ -3073,13 +3161,18 @@
 
             const polylineStr = lineCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
 
-            const dotsSvg = lineCoords.map(c => `
+            const labelStep = lineCoords.length > 10 ? Math.ceil(lineCoords.length / 8) : 1;
+            const dotsSvg = lineCoords.map((c, idx) => {
+                const showLabel = (idx === 0 || idx === lineCoords.length - 1 || idx % labelStep === 0);
+                return `
                 <g>
+                    <title>${formatFullDate(c.p.date)} | 재고: ${c.p.stock}개${idx > 0 ? ` | 일출고: ${c.sale.toFixed(1)}개` : ''}</title>
                     <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
-                    <text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${c.p.stock}</text>
-                    <text x="${c.x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748b">${formatShortDate(c.p.date)}</text>
+                    ${showLabel ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${c.p.stock}</text>` : ''}
+                    ${showLabel ? `<text x="${c.x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748b">${formatShortDate(c.p.date)}</text>` : ''}
                 </g>
-            `).join('');
+            `;
+            }).join('');
 
             box.innerHTML = `
                 <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
@@ -3109,6 +3202,9 @@
                     if (diff > 0) {
                         deltaHtml = `<span class="font-bold text-emerald-600 tabular-nums">📦 +${diff.toLocaleString()} 입고 (${days}일)</span>`;
                         velHtml = `<span class="text-slate-400">입고구간</span>`;
+                    } else if (older.stock === 0 && p.stock === 0) {
+                        deltaHtml = `<span class="text-rose-400 font-semibold">품절 유지 (${days}일)</span>`;
+                        velHtml = `<span class="text-slate-400">산출제외</span>`;
                     } else if (diff < 0) {
                         const sold = Math.abs(diff);
                         deltaHtml = `<span class="font-semibold text-slate-700 tabular-nums">▼ ${sold.toLocaleString()}개 출고 (${days}일)</span>`;
@@ -3152,12 +3248,34 @@
             const rec = historyDb.byDate[dateStr]?.items?.[id];
             if (!rec) return;
             const td = btnEl.parentElement;
-            td.innerHTML = `
-                <input type="number" min="0" value="${rec.stock}" class="w-20 text-right bg-white border border-blue-500 rounded px-1.5 py-0.5 text-xs font-extrabold text-blue-700 tabular-nums focus:outline-none"
-                    onkeydown="if(event.key==='Enter') commitInlineStockEdit('${escHtml(id)}','${dateStr}',this.value); if(event.key==='Escape') openProductDetail('${escHtml(id)}');"
-                    onblur="commitInlineStockEdit('${escHtml(id)}','${dateStr}',this.value)">
-            `;
-            const inp = td.querySelector('input');
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.min = '0';
+            inp.value = rec.stock;
+            inp.className = 'w-20 text-right bg-white border border-blue-500 rounded px-1.5 py-0.5 text-xs font-extrabold text-blue-700 tabular-nums focus:outline-none';
+            let handled = false;
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (handled) return;
+                    handled = true;
+                    commitInlineStockEdit(id, dateStr, inp.value);
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (handled) return;
+                    handled = true;
+                    openProductDetail(id);
+                }
+            });
+            inp.addEventListener('blur', () => {
+                if (handled) return;
+                handled = true;
+                commitInlineStockEdit(id, dateStr, inp.value);
+            });
+            td.innerHTML = '';
+            td.appendChild(inp);
             inp.focus();
             inp.select();
         };
@@ -3165,15 +3283,19 @@
         window.commitInlineStockEdit = function(id, dateStr, rawVal) {
             const rec = historyDb.byDate[dateStr]?.items?.[id];
             if (!rec) return;
-            const newStock = Math.max(0, parseInt(rawVal, 10) || 0);
+            const parsed = parseInt(rawVal, 10);
+            const newStock = isNaN(parsed) ? rec.stock : Math.max(0, parsed);
+            const changed = (newStock !== rec.stock);
             rec.stock = newStock;
             rec.isSoldOut = newStock === 0;
-            saveStateToStorage();
+            if (changed) saveStateToStorage();
             refreshAllUI();
             if (activeDetailTarget && !activeDetailTarget.isGroup && activeDetailTarget.id === id) {
                 openProductDetail(id);
             }
-            showToast(`${formatShortDate(dateStr)} 재고량이 ${newStock.toLocaleString()}개로 보정되었습니다.`, 'success');
+            if (changed) {
+                showToast(`${formatShortDate(dateStr)} 재고량이 ${newStock.toLocaleString()}개로 보정되었습니다.`, 'success');
+            }
         };
 
         // ============================================================
@@ -3184,17 +3306,17 @@
             if (tabName === 'dashboard') {
                 $('viewDashboard').classList.remove('hidden');
                 $('viewProducts').classList.add('hidden');
-                $('navTabDashboard').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-2xs transition-all cursor-pointer';
+                $('navTabDashboard').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-sm transition-all cursor-pointer';
                 $('navTabProducts').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
                 refreshAllUI();
             } else {
                 $('viewDashboard').classList.add('hidden');
                 $('viewProducts').classList.remove('hidden');
-                $('navTabProducts').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-2xs transition-all cursor-pointer';
+                $('navTabProducts').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-blue-700 shadow-sm transition-all cursor-pointer';
                 $('navTabDashboard').className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
                 renderProductManagerTable();
             }
-            lucide.createIcons();
+            safeLucideIcons();
         };
 
         function getAllMasterProducts() {
@@ -3290,7 +3412,7 @@
                 return `
                     <tr data-pm-id="${escHtml(p.id)}" class="${p.hidden ? 'bg-slate-50/70 opacity-70' : 'hover:bg-slate-50'}">
                         <td class="py-2 px-2 text-center">
-                            <button type="button" onclick="toggleStarProduct('${escHtml(p.id)}')" class="p-1 text-sm cursor-pointer">
+                            <button type="button" onclick="toggleStarProduct('${escJsAttr(p.id)}', this)" class="p-1 text-sm cursor-pointer">
                                 <span class="${p.starred ? 'text-amber-400' : 'text-slate-300'}">★</span>
                             </button>
                         </td>
@@ -3362,11 +3484,10 @@
         }
 
         window.saveSingleProductMasterRow = function(id) {
-            const tr = document.querySelector(`tr[data-pm-id="${id}"]`);
+            const tr = document.querySelector(`tr[data-pm-id="${CSS.escape(id)}"]`);
             if (!tr) return;
             extractRowMetaFromTr(tr);
             saveStateToStorage();
-            renderProductManagerTable();
             showToast('상품 설정이 저장되었습니다.', 'success');
         };
 
@@ -3414,7 +3535,9 @@
                 const orderQty = Math.max(0, need30 - r.stock);
                 const delivName = r.deliveryType === 'ROCKET' ? '로켓배송' : (r.deliveryType === 'FRESH' ? '로켓프레시' : '미지정');
                 const deltaTxt = r.lastInterval
-                    ? (r.lastInterval.type === 'RESTOCK' ? `+${r.lastInterval.qty} 입고` : `-${r.lastInterval.qty} 판매`)
+                    ? (r.lastInterval.type === 'RESTOCK'
+                        ? `입고 ${r.lastInterval.qty}`
+                        : (r.lastInterval.type === 'SOLDOUT' ? '품절 유지' : `판매 ${r.lastInterval.qty}`))
                     : '0';
 
                 csvRows.push([
@@ -3470,14 +3593,16 @@
             showToast('제품 리스트 엑셀(CSV) 다운로드 완료!', 'success');
         };
 
-        function parseCsvLine(line) {
-            const res = [];
+        function parseCsvText(rawText) {
+            const text = rawText.replace(/^\uFEFF/, '');
+            const rows = [];
+            let row = [];
             let cur = '';
             let inQuotes = false;
-            for (let i = 0; i < line.length; i++) {
-                const ch = line[i];
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
                 if (inQuotes) {
-                    if (ch === '"' && line[i + 1] === '"') {
+                    if (ch === '"' && text[i + 1] === '"') {
                         cur += '"';
                         i++;
                     } else if (ch === '"') {
@@ -3486,27 +3611,41 @@
                         cur += ch;
                     }
                 } else {
-                    if (ch === '"') inQuotes = true;
-                    else if (ch === ',') { res.push(cur); cur = ''; }
-                    else cur += ch;
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(cur);
+                        cur = '';
+                    } else if (ch === '\r' || ch === '\n') {
+                        if (ch === '\r' && text[i + 1] === '\n') i++;
+                        row.push(cur);
+                        if (row.some(c => c.trim() !== '')) rows.push(row);
+                        row = [];
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
                 }
             }
-            res.push(cur);
-            return res;
+            if (cur !== '' || row.length > 0) {
+                row.push(cur);
+                if (row.some(c => c.trim() !== '')) rows.push(row);
+            }
+            return rows;
         }
 
         async function handleProductMasterCsvUpload(file) {
             if (!file) return;
             try {
                 const text = await file.text();
-                const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
-                if (lines.length < 2) {
+                const parsedRows = parseCsvText(text);
+                if (parsedRows.length < 2) {
                     showToast('CSV 파일에 유효한 데이터가 없습니다.', 'warning');
                     return;
                 }
                 let updated = 0;
-                for (let i = 1; i < lines.length; i++) {
-                    const cols = parseCsvLine(lines[i]);
+                for (let i = 1; i < parsedRows.length; i++) {
+                    const cols = parsedRows[i];
                     const id = (cols[0] || '').trim();
                     if (!id) continue;
                     if (!productMetaDb[id]) productMetaDb[id] = {};
@@ -3796,7 +3935,9 @@
                         $('leadTimeInput').value = appSettings.leadTime || 7;
                         $('velocityBasisSelect').value = appSettings.velocityBasis || 'VELOCITY_7D';
                         $('anomalySensitivitySelect').value = appSettings.anomalySensitivity || 'STANDARD';
+                        expandedGroupKeys.clear();
                         refreshAllUI();
+                        if (currentMainTab === 'products') renderProductManagerTable();
                         showToast('JSON 백업 데이터 복원이 완료되었습니다.', 'success');
                     } else {
                         showToast('올바른 백업 JSON 파일 형식이 아닙니다.', 'error');
