@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
 (function() {
@@ -81,7 +82,7 @@ setTimeout(reveal, 700);
 <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
 <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-<button id="btnLogoSlot" type="button" onclick="openLogoUrlModal()" class="group inline-flex items-center justify-center h-8 px-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50/60 transition-all shrink-0 cursor-pointer" title="클릭하여 브랜드/쿠팡 로고 이미지 URL 설정">
+<button id="btnLogoSlot" type="button" disabled aria-hidden="true" class="group inline-flex items-center justify-center h-8 px-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50/60 transition-all shrink-0 cursor-pointer" title="클릭하여 브랜드/쿠팡 로고 이미지 URL 설정">
 <img id="headerLogoImg" alt="Brand Logo" referrerpolicy="no-referrer" class="hidden max-h-6 max-w-[100px] object-contain" onerror="handleHeaderLogoError()">
 <span id="headerLogoPlaceholder" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 group-hover:text-blue-600 whitespace-nowrap">
 <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
@@ -604,30 +605,6 @@ setTimeout(reveal, 700);
 </div>
 </div>
 </div>
-<div id="logoUrlModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4">
-<div class="flex items-center justify-between">
-<h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-<i data-lucide="image" class="w-4 h-4 text-blue-600"></i>
-<span>상단 헤더 로고 이미지 URL 설정</span>
-</h3>
-<button type="button" onclick="closeLogoUrlModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer">
-<i data-lucide="x" class="w-4 h-4"></i>
-</button>
-</div>
-<p class="text-xs text-slate-500 leading-relaxed">
-프로그램명 왼쪽에 표시할 쿠팡 또는 자사 브랜드 로고 이미지의 인터넷 주소(URL)를 입력하세요.
-</p>
-<input type="url" id="logoUrlInput" placeholder="https://example.com/coupang-logo.png" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white focus:border-blue-600">
-<div class="flex items-center justify-between pt-1">
-<button type="button" onclick="saveLogoUrl('')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">로고 삭제</button>
-<div class="flex items-center gap-2">
-<button type="button" onclick="closeLogoUrlModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">취소</button>
-<button type="button" onclick="saveLogoUrl(document.getElementById('logoUrlInput').value)" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">적용하기</button>
-</div>
-</div>
-</div>
-</div>
 <div id="customConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
 <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
 <div class="flex items-start gap-3">
@@ -858,21 +835,6 @@ if (!btn || !img || !placeholder) return;
 img.classList.add('hidden');
 placeholder.classList.remove('hidden');
 btn.className = 'group inline-flex items-center justify-center h-8 px-2 rounded-lg border border-dashed border-rose-300 bg-rose-50/50 hover:border-blue-500 transition-all shrink-0 cursor-pointer';
-};
-window.openLogoUrlModal = function() {
-$('logoUrlInput').value = appSettings.logoUrl || '';
-$('logoUrlModal').classList.remove('hidden');
-setTimeout(() => $('logoUrlInput').focus(), 50);
-};
-window.closeLogoUrlModal = function() {
-$('logoUrlModal').classList.add('hidden');
-};
-window.saveLogoUrl = function(rawUrl) {
-appSettings.logoUrl = (rawUrl || '').trim();
-saveStateToStorage();
-renderHeaderLogo();
-closeLogoUrlModal();
-showToast(appSettings.logoUrl ? '상단 로고 이미지가 적용되었습니다.' : '로고가 초기화되었습니다.', 'success');
 };
 function renderDateTimeline(allDates) {
 $('dbCountBadge').textContent = `${allDates.length}일`;
@@ -3841,78 +3803,6 @@ function closeBrandLogoModal() {
 const modal = document.getElementById('zalnet-brand-logo-modal');
 if (modal) modal.style.display = 'none';
 }
-function openManagedLogoModal() {
-let modal = document.getElementById('zalnet-brand-logo-modal');
-if (!modal) {
-modal = document.createElement('div');
-modal.id = 'zalnet-brand-logo-modal';
-modal.className = 'zalnet-logo-modal-backdrop';
-modal.setAttribute('role', 'dialog');
-modal.setAttribute('aria-modal', 'true');
-modal.onclick = function(e) { if (e.target === modal) closeBrandLogoModal(); };
-modal.innerHTML =
-'<div class="zalnet-logo-modal-card">' +
-'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-'<strong style="font-size:14px;">' + APP_NAME + ' 브랜드 로고 이미지 URL 설정</strong>' +
-'<button type="button" id="z-v5-logo-close" style="background:transparent;border:0;color:var(--z-sec);padding:0 6px;width:28px;height:28px;">✕</button>' +
-'</div>' +
-'<div style="height:68px;border:1px solid var(--z-border);border-radius:8px;background:var(--z-subtle);display:flex;align-items:center;justify-content:center;padding:8px;">' +
-'<img id="z-v5-logo-preview" alt="Logo Preview" style="max-height:50px;max-width:100%;object-fit:contain;display:none;" />' +
-'<span id="z-v5-logo-preview-empty" style="font-size:12px;color:var(--z-muted);">이미지 URL을 비워두면 평상시 빈 공간으로 유지됩니다</span>' +
-'</div>' +
-'<input type="url" id="z-v5-logo-url-input" placeholder="https://... 브랜드 로고 이미지 URL 입력" style="width:100%;padding:8px 10px;border:1px solid var(--z-border);border-radius:7px;font-size:12px;background:var(--z-subtle);color:var(--z-ink);box-sizing:border-box;" />' +
-'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-'<button type="button" id="z-v5-logo-clear" style="border:1px solid var(--z-border);background:var(--z-subtle);color:var(--z-sec);">로고 비우기</button>' +
-'<div style="display:flex;gap:6px;">' +
-'<button type="button" id="z-v5-logo-cancel" style="border:1px solid var(--z-border);background:var(--z-surface);color:var(--z-ink);">취소</button>' +
-'<button type="button" id="z-v5-logo-save" style="border:0;background:var(--z-btn-solid-bg);color:var(--z-btn-solid-fg);">적용하기</button>' +
-'</div>' +
-'</div>' +
-'</div>';
-document.body.appendChild(modal);
-const inputEl = document.getElementById('z-v5-logo-url-input');
-const prevImg = document.getElementById('z-v5-logo-preview');
-const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
-const syncPrev = () => {
-const u = inputEl.value.trim();
-if (u) { prevImg.src = u; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-};
-inputEl.addEventListener('input', syncPrev);
-document.getElementById('z-v5-logo-close').onclick = closeBrandLogoModal;
-document.getElementById('z-v5-logo-cancel').onclick = closeBrandLogoModal;
-document.getElementById('z-v5-logo-clear').onclick = () => { inputEl.value = ''; syncPrev(); };
-document.getElementById('z-v5-logo-save').onclick = () => {
-const u = inputEl.value.trim();
-try {
-if (u) window.localStorage.setItem(STORAGE_KEY, u);
-else window.localStorage.removeItem(STORAGE_KEY);
-} catch (_) {}
-renderManagedBrandLogo();
-closeBrandLogoModal();
-if (typeof showToast === 'function') {
-showToast(u ? '좌측 브랜드 로고 URL이 적용되었습니다.' : '브랜드 로고를 비웠습니다. (마우스 오버 시 재입력 가능)');
-}
-};
-window.addEventListener('keydown', (e) => {
-if (e.key === 'Escape' && modal.style.display === 'flex') {
-e.preventDefault();
-e.stopPropagation();
-closeBrandLogoModal();
-}
-}, true);
-}
-const inputEl = document.getElementById('z-v5-logo-url-input');
-const prevImg = document.getElementById('z-v5-logo-preview');
-const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
-let saved = '';
-try { saved = (window.localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (_) {}
-inputEl.value = saved;
-if (saved) { prevImg.src = saved; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-modal.style.display = 'flex';
-setTimeout(() => { try { inputEl.focus(); } catch (_) {} }, 30);
-}
 function resolveLogoAnchor() {
 if (APP_ID === 'beurer') {
 const a = document.querySelector('body > header > div > div:first-child');
@@ -3960,37 +3850,9 @@ sideLogoInlineHost.insertBefore(dock, sideLogoInlineHost.firstChild);
 }
 }
 }
-function mountUniformLogoDock() {
-archiveLegacyLogoButtons();
-const { anchor, inlineHost } = resolveLogoAnchor();
-if (!anchor) return;
-sideLogoAnchor = anchor;
-sideLogoInlineHost = inlineHost || anchor;
-anchor.classList.add('zalnet-side-logo-anchor');
-const oldCoupangModal = document.getElementById('zalnet-coupang-logo-modal');
-if (oldCoupangModal) oldCoupangModal.remove();
-const oldDock = document.getElementById('zalnet-side-logo-dock');
-if (oldDock) oldDock.remove();
-const dock = document.createElement('div');
-dock.id = 'zalnet-side-logo-dock';
-dock.className = 'zalnet-side-logo-dock is-empty';
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.id = 'zalnet-brand-logo-btn';
-btn.title = '클릭하여 브랜드 로고 이미지 URL 입력/변경';
-btn.innerHTML =
-'<img id="zalnet-brand-logo-img" alt="Brand Logo" style="display:none;" />' +
-'<span id="zalnet-brand-logo-prompt" class="z-empty-prompt">+ 로고 URL</span>' +
-'<span class="z-logo-hover">로고 URL</span>';
-btn.onclick = openManagedLogoModal;
-dock.appendChild(btn);
-anchor.insertBefore(dock, anchor.firstChild);
-renderManagedBrandLogo();
-syncDockResponsivePosition();
-}
 function runV5Unify() {
 unifyVersionBadge();
-mountUniformLogoDock();
+archiveLegacyLogoButtons();
 syncDockResponsivePosition();
 window.addEventListener('resize', syncDockResponsivePosition);
 }
