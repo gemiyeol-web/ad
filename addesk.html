@@ -61,7 +61,7 @@ setTimeout(reveal, 700);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdDesk · 광고 관리 v2.14</title>
+<title>AdDesk · 광고 관리 v2.15</title>
 <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
@@ -142,7 +142,7 @@ body :is(main,.fixed) :is(.bg-slate-50,.bg-slate-100):not(button){background:var
 @media(prefers-reduced-motion:reduce){#adRail{transition:none!important}}
 
 #adRail button{cursor:pointer}
-#adShell:not([data-scope=ALL]) #btnToggleGroupMode{display:none!important}
+
 #adRail .ad-nav{font-size:14px}
 #adShell .ad-track button{display:flex;align-items:center;justify-content:center}
 #viewDashboard .ad-track,#pmScope{font-size:12px}
@@ -304,15 +304,33 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 
 #adShell #viewDashboard #adGrid :is(th,td):first-child:not([colspan]){padding-inline:1px!important}
 #adShell #viewDashboard #adGrid td:first-child button{width:28px;height:30px;padding:0!important}
+#adShell #viewDashboard #btnToggleGroupMode{display:inline-flex!important;gap:9px;align-items:center;padding:6px 10px!important;color:var(--ink)!important;background:var(--panel)!important;white-space:nowrap}
+#groupModeBadge{width:36px;height:20px;display:inline-block;border-radius:20px;background:#75839d80;box-shadow:inset 0 2px 4px #16234144;border:1px solid var(--rim);transition:background .24s}
+#groupModeBadge:after{content:"";display:block;width:20px;height:20px;margin:-1px;border:1px solid white;border-radius:50%;background:linear-gradient(150deg,white,#ffffffa8);box-shadow:0 2px 5px #13234f45,inset 0 -2px 4px #3c547c25;transition:transform .34s cubic-bezier(.22,.84,.26,1.25)}
+#btnToggleGroupMode[aria-checked=true] #groupModeBadge{background:linear-gradient(130deg,#aa89ff,#6943dd)}
+#btnToggleGroupMode[aria-checked=true] #groupModeBadge:after{transform:translateX(16px)}
+@media(prefers-reduced-motion:reduce){#groupModeBadge:after{transition:none}}
+#adShell[data-scope=NON] #viewDashboard #adGrid{min-width:1360px!important}
+#adShell[data-scope=AD] #viewDashboard #adGrid{min-width:1280px!important}
+#adShell[data-scope=NON] #adGrid :is(th,td):last-child{padding-right:18px!important}
+#adGrid .stockTrend svg{width:100%;height:auto;min-height:16px}
+#adShell #viewDashboard #adGrid td .rocket,body .detail-badge.rocket{background:#d4ebff!important;color:#0755aa!important;border-color:#88bcf3!important}
+#adShell #viewDashboard #adGrid td .fresh,body .detail-badge.fresh{background:#d2fae9!important;color:#046749!important;border-color:#75d6b8!important}
+body{--rise:#c12343;--fall:#145ac2}
+.dark body{--rise:#ff97ac;--fall:#87c4ff}
+#adShell #viewDashboard #adGrid td :is(.rise,small.rise){color:var(--rise)!important}
+#adShell #viewDashboard #adGrid td :is(.fall,small.fall){color:var(--fall)!important}
+#adHelp{white-space:normal;line-height:1.5}
+
 </style></head>
 <body class="min-h-screen flex flex-col">
 <div hidden><span id="masterCountPill"></span></div>
-<div id="adShell" data-scope="ALL">
+<div id="adShell" data-scope="AD">
 <aside id="adRail">
 <div class="ad-brand"><strong>Ad<span>Desk</span></strong><button id="adFold" aria-label="사이드바 접기" aria-expanded="true"><i data-lucide="menu"></i></button></div>
 <small>워크스페이스</small>
 <div id="adLens"></div>
-<button class="ad-nav" data-view="ALL" aria-label="전체 현황"><i data-lucide="layout-dashboard"></i><span>전체 현황</span></button>
+
 <button class="ad-nav" data-view="AD" aria-label="광고 중"><i data-lucide="megaphone"></i><span>광고 중</span><b id="adOnCount">0</b></button>
 <button class="ad-nav" data-view="NON" aria-label="미광고"><i data-lucide="package"></i><span>미광고</span><b id="adOffCount">0</b></button>
 <div class="ad-space" aria-hidden="true"></div>
@@ -353,7 +371,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 <button class="ad-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
 <div id="adTheme" class="ad-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div>
 </aside>
-<main><div class="ad-heading"><h1 id="adTitle">전체 현황</h1><span id="adHint"></span><button id="summaryToggle" aria-controls="adCards" aria-expanded="true"><i data-lucide="chart-no-axes-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
+<main><div class="ad-heading"><h1 id="adTitle">광고 중</h1><span id="adHint"></span><button id="summaryToggle" aria-controls="adCards" aria-expanded="true"><i data-lucide="chart-no-axes-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
 <section id="viewDashboard" class="space-y-3">
 <div id="adCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
 <div id="kpiCardTotal" onclick="toggleKpiCardFilter('ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-slate-400 transition-all cursor-pointer select-none">
@@ -420,9 +438,9 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
 </button>
 </div>
-<button id="btnToggleGroupMode" type="button" onclick="toggleGroupByStockMode()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer" title="동일 실물 재고를 공유하는 1개입·다개입 옵션을 한 줄로 묶어 통합 출고속도와 품절 D-Day를 계산합니다">
-<span>실물 묶어보기</span>
-<span id="groupModeBadge" class="px-1 py-0.5 rounded bg-white/20 text-[10px] font-black">ON</span>
+<button id="btnToggleGroupMode" type="button" role="switch" aria-label="모아보기" onclick="toggleGroupByStockMode()" title="같은 메뉴의 상품별로 묶고, 공유로 추정되는 재고는 한 번만 계산합니다">
+모아보기
+<span aria-hidden="true" id="groupModeBadge"></span>
 </button>
 <div id="adDelivery" class="ad-track">
 <button id="shipTab_ALL" type="button" onclick="setDeliveryTypeFilter('ALL')" class="px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer">전체</button>
@@ -460,13 +478,13 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 </div>
 </div>
 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-<div class="px-3.5 py-2 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between text-xs">
+<div class="px-3.5 py-2 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between flex-wrap gap-1 text-xs">
 <div class="flex items-center gap-2 font-bold text-slate-600">
 <span>표시 <strong id="visibleCountLabel" class="text-blue-700 font-extrabold tabular-nums">0</strong></span>
 <span class="text-slate-300">|</span>
 <span id="activeDateRangeHint" class="text-[11px] text-slate-500">데이터를 업로드해 주세요</span>
 </div>
-<div class="text-[11px] text-slate-400 hidden md:block">
+<div class="text-[11px] text-slate-400 ">
 <span id="adHelp">행을 눌러 상세 내역과 발주 계산기를 확인하세요.</span>
 </div>
 </div>
@@ -491,7 +509,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 품절 예상 <span id="sort_dday" class="text-blue-600"></span>
 </th>
 <th class="py-2.5 px-2.5 text-center w-[165px] xl:w-[215px] whitespace-nowrap">
-최근 재고 추이
+재고 추이
 </th>
 <th class="py-2.5 px-2 text-right w-[90px] xl:w-[106px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('search')">
 검색·노출 <span id="sort_search" class="text-blue-600"></span>
@@ -530,7 +548,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 <i data-lucide="package-check" class="w-4 h-4 text-blue-600"></i>
 <span>제품 마스터 리스트 관리</span>
 </h2>
-<p class="text-[11px] text-slate-500 mt-0.5">상품별 배송 구분, <strong>실물 재고 그룹명</strong>, <strong>세트 수량(배수)</strong>, 별칭, 링크 및 개별 리드타임을 설정할 수 있습니다. (비워두면 상품명 패턴으로 자동 묶음)</p>
+<p class="text-xs mt-1">입수는 옵션 1세트당 기준 상품 수입니다. 예를 들어 2개입은 2로 입력합니다. 빈칸은 상품명에서 자동으로 읽습니다. 그룹명을 다르게 입력하면 모아보기에서 분리됩니다.</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button type="button" onclick="downloadProductMasterCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
@@ -556,7 +574,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 </div>
 <select id="pmFilterSelect" onchange="renderProductManagerTable()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600">
 <option value="ALL">전체 등록 상품</option>
-<option value="GROUPED">재고 공유 그룹 상품만</option>
+<option value="GROUPED">같은 상품의 복수 옵션</option>
 <option value="STARRED">즐겨찾기 상품만</option>
 <option value="ROCKET">로켓배송 상품만</option>
 <option value="FRESH">로켓프레시 상품만</option>
@@ -839,14 +857,14 @@ let activeDate = '';
 let currentMainTab = 'dashboard';
 let currentDeliveryFilter = 'ALL';
 
-let adScope='ALL',pmStatus='ALL';
+let adScope='AD',pmStatus='ALL';
 const nonFields={SearchCount:'검색량',Clicks:'클릭수',CTR:'클릭률',SDPCVR:'상세 전환율',CVR:'전환율',TotalGMV:'전체 매출',CartCount:'장바구니'};
 function metricCell(value,stats,key){
  const delta=stats[key+'Delta']||'',trend=stats[key+'Trend']||'';
  const short=trend.replace(/평균\s*대비\s*/,'');
  const detail=[delta,trend].filter(Boolean).join(' · ');
  const line=[delta,short].filter(Boolean).join(' · ')||'—';
- return '<td class="ad-value" title="'+escHtml([value,detail].filter(Boolean).join(' · '))+'"><strong>'+value+'</strong><small>'+escHtml(line)+'</small></td>';
+ return '<td class="ad-value" title="'+escHtml([value,detail].filter(Boolean).join(' · '))+'"><strong>'+value+'</strong><small class="'+(/^[+↑▲]/.test(delta)?'rise':/^[-−↓▼]/.test(delta)?'fall':'')+'">'+escHtml(line)+'</small></td>';
 }
 function signalRank(r){return (r.adStats?.statusWarning?100:0)+(r.adStats?.signals?.length||0)}
 function signalCell(r){
@@ -873,7 +891,7 @@ function pmState(id){
  const item=historyDb.byDate[activeDate]?.items?.[id];
  return !item?'NA':item.isAdvertised?(hasNon(item)?'BOTH':'AD'):'NON';
 }
-let currentSort = { key: 'dday', dir: 'asc' };
+let currentSort={key:'velocity',dir:'desc'};
 let lastOptionRows = [];
 let lastGroupedRows = [];
 let lastDisplayRows = [];
@@ -1110,6 +1128,7 @@ return isNaN(num) ? 0 : num;
 function parseCoupangHtml(htmlText) {
 const parser = new DOMParser();
 const doc = parser.parseFromString(htmlText, 'text/html');
+const period=(doc.body.textContent.match(/(\d{4}\.\d{1,2}\.\d{1,2})\s*[~～]\s*(\d{4}\.\d{1,2}\.\d{1,2})\)?\s*기준/)||[]).slice(1).join(' ~ ');
 const selectedTab = doc.querySelector('.tabs-item--selected');
 const selected=selectedTab?.getAttribute('data-bigfoot-component');
 const isAdTab=selected==='ad'||(selected!=='non_ad'&&!!doc.querySelector('.advertised-ad-table,[col-id="vendorItem"]'));
@@ -1233,6 +1252,7 @@ signals
  nonStats.CVRTrend=getTrendLabel('CVRComparisonChart');
 }
 }
+if(adStats)adStats.period=period;if(nonStats)nonStats.period=period;
 parsedItems.push({
 id,
 name,
@@ -1325,7 +1345,7 @@ function combine(old,next){
  const normal=!next.isAdvertised?next:old&&hasNon(old)?old:null;
  const result={...(normal||ad),isAdvertised:!!ad,adStats:ad?.adStats||old?.adStats||null};
  if(normal)result.nonStats=normal.nonStats||legacyNon(normal);
- if(ad&&normal)result.adSnapshot=ad.adSnapshot||{price:ad.price,stock:ad.stock,isSoldOut:ad.isSoldOut,isWinner:ad.isWinner};
+ if(ad&&normal)result.adSnapshot=ad.adSnapshot||{searchCount:ad.searchCount,clicks:ad.clicks,ctr:ad.ctr,cvr:ad.cvr,gmv:ad.gmv,price:ad.price,stock:ad.stock,isSoldOut:ad.isSoldOut,isWinner:ad.isWinner};
  return result;
 }
 for (const file of files) {
@@ -1437,7 +1457,7 @@ const manualGroup = (meta.stockGroup || '').trim();
 const manualMult = (meta.packMultiplier !== '' && meta.packMultiplier !== undefined && !isNaN(Number(meta.packMultiplier)))
 ? Math.max(1, parseInt(meta.packMultiplier, 10))
 : null;
-const groupKey = manualGroup ? `MANUAL::${manualGroup}` : autoGroupKey;
+const groupKey = manualGroup ? `MANUAL::${deliv}::${manualGroup}` : autoGroupKey;
 const groupDisplayName = manualGroup || autoDisplayBase;
 return {
 groupKey,
@@ -1486,7 +1506,7 @@ function computeProductMetrics(id, datesUpToActive) {
 const series = [];
 datesUpToActive.forEach(d => {
 const source=historyDb.byDate[d]?.items?.[id];
-const rec=source?.adSnapshot&&adScope==='AD'?{...source,...source.adSnapshot}:source;
+const rec=source?.adSnapshot&&adScope==='AD'?{...source,...source.adSnapshot,gmv:source.adStats?.adRevenue??0,clicks:source.adStats?.clicks??0,searchCount:source.adStats?.impressions??0,ctr:source.adStats?.ctr??0,cvr:source.adStats?.cvr??0}:source;
 if (rec) {
 series.push({
 date: d,
@@ -1631,6 +1651,70 @@ series,
 intervals
 };
 }
+
+// 같은 재고의 n개입 판매 가능 수량은 floor(실물 / n)이다.
+// 서로 다른 두 날짜 이상에서 공통 실물 범위가 겹치고 수량도 함께 변해야 자동 공유한다.
+function sharesStock(a,b){
+ const recent=a.series.slice(-10), peer=new Map(b.series.slice(-10).map(p=>[p.date,p.stock]));
+ const evidence=new Set();
+ for(const p of recent){
+   if(!peer.has(p.date)) continue;
+   const lo=p.stock*a.multiplier, other=peer.get(p.date)*b.multiplier;
+   if(Math.max(lo,other)>=Math.min(lo+a.multiplier,other+b.multiplier))return false;
+   if(lo>0&&other>0)evidence.add(Math.min(p.stock,peer.get(p.date)));
+ }
+ return evidence.size>=2;
+}
+function stockPools(rows){
+ const pools=[];
+ for(const row of rows.slice().sort((a,b)=>a.multiplier-b.multiplier||a.id.localeCompare(b.id))){
+   let pool=pools.find(list=>list.every(m=>sharesStock(m,row)));
+   if(!pool)pools.push(pool=[]);
+   pool.push(row);
+ }
+ return pools;
+}
+function reportStats(rows,ad){
+ const data=rows.map(r=>ad?r.adStats:r.nonStats);
+ const result={};
+ const keys=ad?['impressions','clicks','adRevenue']:['SearchCount','Clicks','TotalGMV','CartCount'];
+ const samePeriod=new Set(data.map(d=>d?.period||'')).size===1;
+ for(const k of keys)result[k]=samePeriod&&data.every(d=>d?.[k]!=null)?data.reduce((n,d)=>n+Number(d[k]),0):null;
+ if(result[keys[0]]&&result[keys[1]]!=null)result[ad?'ctr':'CTR']=+(100*result[keys[1]]/result[keys[0]]).toFixed(2);
+ result.period=samePeriod?data[0]?.period:'기간 혼재';
+ if(ad){
+   result.statusWarning=[...new Set(data.map(d=>d?.statusWarning).filter(Boolean))].join(' · ');
+   result.signals=[...new Set(data.flatMap(d=>d?.signals||[]))];
+ }
+ return result;
+}
+function preparePools(rows){
+ const families=new Map();
+ for(const row of rows){
+   row.multiplier=row.manualMult??row.rawPackQty;
+   if(!families.has(row.groupKey))families.set(row.groupKey,[]);
+   families.get(row.groupKey).push(row);
+ }
+ for(const family of families.values()){
+   const pools=stockPools(family);
+   const total=pools.reduce((n,[m])=>n+m.activeVelocity*m.multiplier,0);
+   for(const pool of pools)for(const row of pool){
+     row.poolId=pool[0].id;
+     row.familyRate=total;
+     row.familyCount=family.length;
+     row.familyInfo=pools.map(([m,...others])=>m.id+' × '+m.multiplier+' = '+(m.activeVelocity*m.multiplier).toFixed(1)+'개/일'+(others.length?' (공유 '+others.map(o=>o.id).join(', ')+')':'')).join('\n');
+   }
+ }
+}
+function rateCell(row){
+ const combined=row.isGroupParent;
+ const other=appSettings.groupByStock!==false&&row.familyCount>(combined?row.members.length:1);
+ const hint=other?'전체 '+row.familyRate.toFixed(1)+'개/일':row.anomalyType!=='NONE'?'<span class="'+(row.anomalyPct>0?'rise':'fall')+'">'+(row.anomalyPct>0?'+':'')+row.anomalyPct+'%</span>':combined?row.poolCount+'개 재고 추정':row.multiplier>1?'× '+row.multiplier+'입':'3일 '+row.v3.toFixed(1);
+ const unit=combined||row.multiplier===1?'개':'세트';
+ const tip=(other?'전체 = 광고 중과 미광고를 합친 일평균 출고 (같은 재고 한 번만 반영)\n':'')+(combined?'독립 재고별 대표 옵션을 입수로 환산해 합산':'해당 옵션의 재고 감소 추정치')+'\n'+row.familyInfo;
+ return '<td class="ad-value" title="'+escHtml(tip)+'"><strong>'+row.activeVelocity.toFixed(1)+unit+'/일</strong><small>'+hint+'</small></td>';
+}
+
 function buildSharedInventoryGroups(optionRows, datesUpToActive) {
 const groupsMap = {};
 optionRows.forEach(opt => {
@@ -1639,23 +1723,27 @@ groupsMap[opt.groupKey].push(opt);
 });
 const resultRows = [];
 Object.entries(groupsMap).forEach(([gKey, members]) => {
-const basePackUnit = members.length > 1
-? gcdArray(members.map(m => m.rawPackQty))
-: members[0].rawPackQty;
-members.forEach(m => {
-m.basePackUnit = basePackUnit;
-if (m.manualMult !== null && m.manualMult !== undefined) {
-m.multiplier = m.manualMult;
-} else if (members.length === 1) {
-m.multiplier = 1;
-} else {
-m.multiplier = Math.max(1, Math.round(m.rawPackQty / basePackUnit));
-}
-});
+const basePackUnit=1;
+
+
+
+
+
+
+
+
+
+
+
+
 members.sort((a, b) => (a.multiplier - b.multiplier) || (a.rawPackQty - b.rawPackQty) || a.id.localeCompare(b.id));
-const groupSeries = [];
+const pools=Object.values(Object.groupBy(members,m=>m.poolId));
+const leaders=pools.map(p=>p[0]);
+const sumRate=k=>leaders.reduce((total,m)=>total+m[k]*m.multiplier,0);
+const observations=new Map(members.map(m=>[m.id,new Map(m.series.map(p=>[p.date,p]))]));
+const groupSeries=[];
 datesUpToActive.forEach(d => {
-let maxPhysStock = -1;
+let maxPhysStock=0;for(const leader of leaders){const p=observations.get(leader.id).get(d);if(!p)return;maxPhysStock+=p.stock*leader.multiplier}
 let allWinnerOnDay = true;
 let anyAd = false;
 let sumSearch = 0;
@@ -1663,10 +1751,10 @@ let sumClicks = 0;
 let sumGmv = 0;
 let repPrice = 0;
 members.forEach(m => {
-const rec = historyDb.byDate[d]?.items?.[m.id];
+const rec=observations.get(m.id).get(d);
 if (rec) {
-const phys = (rec.stock || 0) * m.multiplier;
-if (phys > maxPhysStock) maxPhysStock = phys;
+
+
 if (rec.isWinner === false) allWinnerOnDay = false;
 if (rec.isAdvertised) anyAd = true;
 sumSearch += (rec.searchCount || 0);
@@ -1693,7 +1781,7 @@ members.forEach(m => {
 m.sharedGroupSize = members.length;
 m.sharedPhysicalStock = latestPhysStock;
 });
-if (members.length === 1) {
+if(members.length===1 && (members[0].multiplier===1 || !appSettings.groupByStock)){
 resultRows.push(members[0]);
 return;
 }
@@ -1713,6 +1801,7 @@ const sold = Math.abs(diff);
 groupIntervals.push({ fromDate: sPrev.date, toDate: sCurr.date, days, type: 'SALE', qty: sold, dailyRate: sold / days });
 }
 }
+window.__addeskSanitizeIntervals?.(groupIntervals,groupSeries,primary.id);
 const lastInterval = groupIntervals.length > 0 ? groupIntervals[groupIntervals.length - 1] : null;
 const isRestocked = lastInterval ? lastInterval.type === 'RESTOCK' : false;
 const latestGrpDate = groupSeries.length > 0 ? groupSeries[groupSeries.length - 1].date : activeDate;
@@ -1720,30 +1809,36 @@ const cut3 = shiftDateStr(latestGrpDate, -3);
 const cut7 = shiftDateStr(latestGrpDate, -7);
 const cut10 = shiftDateStr(latestGrpDate, -10);
 const groupV3Stats = calcWindowStats(groupIntervals, cut3);
-const groupV3 = groupV3Stats.velocity;
-const groupV7 = calcWindowVelocity(groupIntervals, cut7);
-const groupVAll = calcWindowVelocity(groupIntervals, null);
-let groupActiveVel = groupV7;
-if (appSettings.velocityBasis === 'VELOCITY_3D') groupActiveVel = groupV3;
-else if (appSettings.velocityBasis === 'VELOCITY_ALL') groupActiveVel = groupVAll;
-let grpBaseSold = 0;
-let grpBaseDays = 0;
-groupIntervals.forEach(iv => {
-if (iv.toDate > cut10 && iv.toDate <= cut3 && iv.type === 'SALE') {
-grpBaseSold += iv.qty;
-grpBaseDays += iv.days;
+const groupV3=sumRate('v3'),groupV7=sumRate('v7'),groupVAll=sumRate('vAll');
+const groupActiveVel=sumRate('activeVelocity'),groupBaselineVel=sumRate('baselineVelocity');
+for(const m of members){
+ m.estimatedPhysicalVel=leaders.includes(m)?m.activeVelocity*m.multiplier:0;
+ m.consumptionSharePct=groupActiveVel?Math.round(m.estimatedPhysicalVel/groupActiveVel*100):0;
+ m.sharedPhysicalVelocity=groupActiveVel;
 }
-});
-const groupBaselineVel = grpBaseDays > 0 ? (grpBaseSold / grpBaseDays) : (groupV7 > 0 ? groupV7 : groupVAll);
-const memberEstUnits = members.map(m => (m.price > 0 && m.gmv > 0) ? ((m.gmv / m.price) * m.multiplier) : 0);
-const totalEstUnits = memberEstUnits.reduce((acc, v) => acc + v, 0);
-members.forEach((m, idx) => {
-const estU = memberEstUnits[idx];
-const shareRatio = totalEstUnits > 0 ? (estU / totalEstUnits) : (1 / members.length);
-m.consumptionSharePct = Math.round(shareRatio * 100);
-m.estimatedPhysicalVel = groupActiveVel * shareRatio;
-m.sharedPhysicalVelocity = groupActiveVel;
-});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const groupLeadTime = Math.max(...members.map(m => m.leadTime));
 const isSoldOut = latestPhysStock === 0;
 let groupDday = null;
@@ -1782,7 +1877,7 @@ const totalSearch = members.reduce((acc, m) => acc + m.searchCount, 0);
 const totalClicks = members.reduce((acc, m) => acc + m.clicks, 0);
 const totalGmv = members.reduce((acc, m) => acc + m.gmv, 0);
 const avgCtr = totalSearch > 0 ? Number(((totalClicks / totalSearch) * 100).toFixed(2)) : primary.ctr;
-const avgCvr = primary.cvr;
+const avgCvr=null;
 const memos = members.map(m => m.memo).filter(Boolean);
 resultRows.push({
 isGroupParent: true,
@@ -1811,7 +1906,8 @@ isSoldOut,
 isWinner: members.some(m=>m.isWinner===false)?false:allWinner?true:null,
 anyWinner,
 isAdvertised: anyAd,
-adStats: members.find(m => m.isAdvertised)?.adStats || null,
+poolCount:pools.length,familyInfo:primary.familyInfo,familyCount:primary.familyCount,familyRate:primary.familyRate,
+childIds:members.map(m=>m.id),adStats:adScope==='AD'?reportStats(members,true):null,nonStats:adScope==='NON'?reportStats(members,false):null,
 searchCount: totalSearch,
 clicks: totalClicks,
 ctr: avgCtr,
@@ -1822,7 +1918,7 @@ isRestocked,
 v3: groupV3,
 v7: groupV7,
 vAll: groupVAll,
-activeVelocity: groupActiveVel,
+activeVelocity: groupActiveVel,poolLeaderIds:leaders.map(m=>m.id),
 dday: groupDday,
 isUrgent,
 anomalyType,
@@ -1844,21 +1940,21 @@ renderDateTimeline(allDates);
 const allMasterIds = new Set(Object.keys(productMetaDb));
 allDates.forEach(d => Object.keys(historyDb.byDate[d]?.items || {}).forEach(id => allMasterIds.add(id)));
 $('masterCountPill').textContent = allMasterIds.size;
-const isGroupMode = adScope==='ALL' && appSettings.groupByStock !== false;
+const isGroupMode = appSettings.groupByStock !== false;
 const grpBtn = $('btnToggleGroupMode');
 const grpBadge = $('groupModeBadge');
 if (grpBtn && grpBadge) {
-grpBtn.className = isGroupMode
-? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
-: 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer';
-grpBadge.textContent = isGroupMode ? 'ON' : 'OFF';
+grpBtn.setAttribute('aria-checked',String(isGroupMode));
+
+
+
 }
 if (!activeDate || allDates.length === 0) {
 $('dashboardTableBody').innerHTML = '';
 lastDisplayRows=[];lastOptionRows=[];lastGroupedRows=[];$('adOnCount').textContent=$('adOffCount').textContent='0';
 $('emptyStateBox').classList.remove('hidden');
 $('visibleCountLabel').textContent = '0';
-$('activeDateRangeHint').textContent = '데이터를 업로드해 주세요';
+$('activeDateRangeHint').textContent = '데이터를 업로드해 주세요'; $('adHelp').textContent='재고 감소로 추정한 출고량입니다.';
 
 updateKpiCards([], []);
 updateKpiAndChipHighlights();
@@ -1876,11 +1972,12 @@ const metrics = computeProductMetrics(id, datesUpToActive);
 if (metrics) optionRows.push(metrics);
 });
 lastOptionRows = optionRows;
-const groupedRows = buildSharedInventoryGroups(optionRows, datesUpToActive);
-lastGroupedRows = groupedRows;
+preparePools(optionRows);
+
 const onCount=optionRows.filter(r=>r.isAdvertised).length;
 $('adOnCount').textContent=onCount;$('adOffCount').textContent=optionRows.filter(hasNon).length;
 const scoped=adScope==='ALL'?optionRows:optionRows.filter(r=>adScope==='AD'?r.isAdvertised:hasNon(r));
+const groupedRows=buildSharedInventoryGroups(scoped,datesUpToActive);lastGroupedRows=groupedRows;
 const baseRows=isGroupMode?groupedRows:scoped;
 updateKpiCards(baseRows,scoped);
 const query = ($('searchInput').value || '').trim().toLowerCase();
@@ -1959,12 +2056,14 @@ const firstDate = datesUpToActive[0];
 $('activeDateRangeHint').textContent = datesUpToActive.length > 1
 ? `${formatShortDate(firstDate)} ~ ${formatShortDate(activeDate)} (${datesUpToActive.length}일 누적 · ${isGroupMode ? '실물 재고 통합 기준' : '개별 옵션 기준'})`
 : `${formatFullDate(activeDate)} 단일 스냅샷`;
+const periods=new Set(scoped.map(m=>(adScope==='AD'?m.adStats:m.nonStats)?.period||'기간 미확인'));
+$('adHelp').textContent='재고 기준 '+activeDate+' · 출고는 재고 감소 추정치 · '+(adScope==='AD'?'광고':'매출')+' 집계 '+([...periods].join(' / ')||'자료 없음');
 renderDashboardRows(filtered);
 updateKpiAndChipHighlights();
 safeLucideIcons();
 }
 function updateKpiCards(baseRows, optionRows) {
-const isGroupMode = adScope==='ALL' && appSettings.groupByStock !== false;
+const isGroupMode = appSettings.groupByStock !== false;
 const total = baseRows.length;
 const soldOut = baseRows.filter(r => r.isSoldOut).length;
 const urgent = baseRows.filter(r => r.isUrgent).length;
@@ -1978,7 +2077,7 @@ const surgeCount = baseRows.filter(r => r.anomalyType === 'SURGE').length;
 const dropCount = baseRows.filter(r => r.anomalyType === 'DROP').length;
 const anomalyTotal = surgeCount + dropCount;
 $('kpiTotalTitle').textContent = isGroupMode ? '실물 관리 품목' : '전체 옵션 상품';
-if(adScope!=='ALL')$('kpiTotalTitle').textContent=adScope==='AD'?'광고 중 옵션':'미광고 옵션';
+$('kpiTotalTitle').textContent=(adScope==='AD'?'광고 중':'미광고')+(isGroupMode?' 품목':' 옵션');
 $('kpiTotalItems').textContent = total;
 $('kpiSoldOutCount').textContent = soldOut;
 $('kpiTotalSubText').textContent = isGroupMode
@@ -2007,7 +2106,7 @@ safeLucideIcons();
 function renderDashboardRows(rows) {
 const tbody = $('dashboardTableBody');
 if (rows.length === 0) {
-tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?13:10}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?14:12}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
 return;
 }
 const htmlParts = [];
@@ -2016,9 +2115,9 @@ const isGroup = Boolean(r.isGroupParent);
 const isExpanded = isGroup && expandedGroupKeys.has(r.groupKey);
 let delivBadge = `<span class="uniform-badge bg-slate-100 text-slate-400 border-slate-200">미지정</span>`;
 if (r.deliveryType === 'ROCKET') {
-delivBadge = `<span class="uniform-badge bg-sky-50 text-sky-700 border-sky-200">로켓</span>`;
+delivBadge = `<span class="rocket uniform-badge bg-sky-50 text-sky-700 border-sky-200">로켓</span>`;
 } else if (r.deliveryType === 'FRESH') {
-delivBadge = `<span class="uniform-badge bg-emerald-50 text-emerald-700 border-emerald-200">프레시</span>`;
+delivBadge = `<span class="fresh uniform-badge bg-emerald-50 text-emerald-700 border-emerald-200">프레시</span>`;
 }
 const winnerBadge = r.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':r.isWinner
 ? `<span class="uniform-badge bg-blue-50 text-blue-700 border-blue-200">위너 선정</span>`
@@ -2069,7 +2168,7 @@ priceCellHtml = minP > 0
 : `<span class="text-xs text-slate-400">-</span>`;
 } else {
 const pDiffHtml = r.priceDiff !== 0
-? `<div class="text-[10px] font-bold tabular-nums ${r.priceDiff > 0 ? 'text-rose-600' : 'text-blue-600'}">${r.priceDiff > 0 ? '▲ +' : '▼ '}${r.priceDiff.toLocaleString()}</div>`
+? `<div class="text-[10px] font-bold tabular-nums ${r.priceDiff > 0 ? 'rise' : 'fall'}">${r.priceDiff > 0 ? '▲ +' : '▼ '}${r.priceDiff.toLocaleString()}</div>`
 : '';
 priceCellHtml = `<div class="text-xs font-extrabold text-slate-900 tabular-nums">${r.price > 0 ? r.price.toLocaleString() + '원' : '-'}</div>${pDiffHtml}`;
 }
@@ -2083,26 +2182,26 @@ stockMainHtml = `<span class="text-sm font-extrabold text-slate-900 tabular-nums
 }
 let stockSubHtml = '';
 if (!isGroup && r.sharedGroupSize > 1) {
-stockSubHtml = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">실물 ${r.sharedPhysicalStock.toLocaleString()}개 공유</span>`;
+stockSubHtml='<span>같은 상품 '+r.sharedGroupSize+'종</span>';
 } else if (r.lastInterval) {
 if (r.lastInterval.type === 'RESTOCK') {
-stockSubHtml = `<span class="text-[11px] font-bold text-emerald-600 tabular-nums">+${r.lastInterval.qty.toLocaleString()} 입고 (${r.lastInterval.days}일)</span>`;
+stockSubHtml = `<span class="text-[11px] font-bold rise tabular-nums">+${r.lastInterval.qty.toLocaleString()} 증가 (${r.lastInterval.days}일)</span>`;
 } else if (r.lastInterval.type === 'SOLDOUT') {
 stockSubHtml = `<span class="text-[11px] font-semibold text-rose-400 tabular-nums">품절 유지 (${r.lastInterval.days}일)</span>`;
 } else if (r.lastInterval.qty > 0) {
-stockSubHtml = `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">▼ ${r.lastInterval.qty.toLocaleString()} 판매 (${r.lastInterval.days}일)</span>`;
+stockSubHtml = `<span class="text-[11px] font-semibold fall tabular-nums">−${r.lastInterval.qty.toLocaleString()} 감소 (${r.lastInterval.days}일)</span>`;
 } else {
 stockSubHtml = `<span class="text-[11px] text-slate-400 tabular-nums">- 0 변동 (${r.lastInterval.days}일)</span>`;
 }
 } else {
 stockSubHtml = `<span class="text-[10px] text-slate-400">첫 측정일</span>`;
 }
-let anomalyHtml = `<div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">3일 ${r.v3.toFixed(1)}</div>`;
-if (r.anomalyType === 'SURGE') {
-anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">+${r.anomalyPct}%</span></div>`;
-} else if (r.anomalyType === 'DROP') {
-anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">${r.anomalyPct}%</span></div>`;
-}
+
+
+
+
+
+
 let ddayBadge = '';
 if (r.isSoldOut) {
 ddayBadge = `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold">품절</span>`;
@@ -2117,30 +2216,30 @@ ddayBadge = `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text
 } else {
 ddayBadge = `<span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-400 text-[11px] font-bold">여유</span>`;
 }
-const trailStr = r.series.slice(-4).map(p => `<span class="font-bold text-slate-700">${p.stock}</span>`).join('<span class="text-slate-300 mx-0.5">→</span>');
-const sparklineSvg = buildMiniSparkline(r.series.slice(-14));
-let adColHtml = `<span class="text-[11px] text-slate-300 font-medium">-</span>`;
-if (isGroup) {
-const adMembers = r.members.filter(m => m.isAdvertised);
-if (adMembers.length > 0) {
-const hasWarn = adMembers.some(m => m.adStats && m.adStats.statusWarning);
-const label = adMembers.length > 1 ? `광고 ${adMembers.length}종` : `광고중`;
-adColHtml = `
-                            <button type="button" onclick="openAdReportModal('${escHtml(adMembers[0].id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
-                                <span>${label}</span>
-                                ${hasWarn ? `<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>` : ''}
-                            </button>
-                        `;
-}
-} else if (r.isAdvertised) {
-const hasWarn = Boolean(r.adStats && r.adStats.statusWarning);
-adColHtml = `
-                        <button type="button" onclick="openAdReportModal('${escHtml(r.id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
-                            <span>광고중</span>
-                            ${hasWarn ? `<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>` : ''}
-                        </button>
-                    `;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 htmlParts.push(`
                     <tr onclick="${clickAttr}" class="${rowBg} transition-colors cursor-pointer">
                         <td class="py-2.5 px-1.5 text-center" onclick="event.stopPropagation()">
@@ -2168,39 +2267,39 @@ htmlParts.push(`
 ${adScope==='AD'?`                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
                             <div>${stockMainHtml}</div>
                             <div class="mt-0.5">${stockSubHtml}</div>
-                        </td>                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+                        </td>${rateCell(r)}                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
                             <div>${ddayBadge}</div>
                             <div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">리드 ${r.leadTime}일</div>
-                        </td>${Object.keys(adFields).map(k=>metricCell(adValue(r,k),r.adStats||{},k)).join('')}`:`                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
+                        </td>${trendCell(r)}${Object.keys(adFields).map(k=>metricCell(adValue(r,k),r.adStats||{},k)).join('')}`:`                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
                             ${priceCellHtml}
                         </td>
                         <td class="py-2.5 px-2 text-right whitespace-nowrap">
                             <div>${stockMainHtml}</div>
                             <div class="mt-0.5">${stockSubHtml}</div>
                         </td>
-                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
-                            <div class="text-sm font-extrabold text-blue-700 tabular-nums">${r.activeVelocity.toFixed(1)}<span class="text-[11px] font-bold text-slate-500 ml-0.5">개/일</span></div>
-                            ${anomalyHtml}
-                        </td>
+${rateCell(r)}
+
+
+
                         <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
                             <div>${ddayBadge}</div>
                             <div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">리드 ${r.leadTime}일</div>
-                        </td>${adScope==='NON'?nonCells(r):`
-                        <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
-                            <div class="text-[11px] tabular-nums mb-0.5">${trailStr}</div>
-                            <div class="flex justify-center">${sparklineSvg}</div>
-                        </td>
-                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
-                            <div class="text-xs font-bold text-slate-800 tabular-nums">${r.searchCount.toLocaleString()}</div>
-                            <div class="text-[10px] text-slate-400 tabular-nums">클릭 ${r.clicks.toLocaleString()} (${r.ctr}%)</div>
-                        </td>
-                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
-                            <div class="text-xs font-extrabold text-slate-900 tabular-nums">${r.gmv > 0 ? r.gmv.toLocaleString() + '원' : '0원'}</div>
-                            <div class="text-[10px] text-slate-400 tabular-nums">전환 ${r.cvr}%</div>
-                        </td>`}`}
+</td>${trendCell(r)}${nonCells(r)}`}
+
+
+
+
+
+
+
+
+
+
+
+
 
 ${adScope==='NON'?'':`                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap" onclick="event.stopPropagation()">
-                            ${adScope==='AD'?signalCell(r):adColHtml}
+${signalCell(r)}
                         </td>`}
 
 
@@ -2220,10 +2319,10 @@ const mLinkBtn = m.productUrl
 const optStockLabel = m.isSoldOut
 ? '품절 (0개)'
 : (m.multiplier > 1 ? `환산 ${m.stock.toLocaleString()}세트` : `${m.stock.toLocaleString()}개`);
-const optVelSub = `<div class="text-[10px] text-sky-700 font-bold tabular-nums" title="공유 재고이므로 전체 옵션이 실물 ${r.activeVelocity.toFixed(1)}개/일 출고 속도를 공유하며, 매출 역산 기준 이 옵션의 기여 비중은 ${m.consumptionSharePct || 0}%입니다">실물 ${r.activeVelocity.toFixed(1)}개/일 공유 (비중 ${m.consumptionSharePct || 0}%)</div>`;
-const mAdColHtml = m.isAdvertised
-? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"><span>광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
-: `<span class="text-[11px] text-slate-300">-</span>`;
+
+
+
+
 htmlParts.push(`
                             <tr onclick="openProductDetail('${escHtml(m.id)}')" class="bg-slate-50/90 hover:bg-blue-50/50 transition-colors cursor-pointer ${isLastChild ? 'border-b-2 border-slate-200' : ''}">
                                 <td class="py-2 px-1.5 text-center text-slate-300 font-bold select-none">└</td>
@@ -2238,32 +2337,34 @@ htmlParts.push(`
                                         ${mLinkBtn}
                                     </div>
                                 </td>
-                                <td class="py-2 px-2 text-right whitespace-nowrap text-xs font-bold text-slate-700 tabular-nums">
+${adScope==='NON'?`                                <td class="py-2 px-2 text-right whitespace-nowrap text-xs font-bold text-slate-700 tabular-nums">
                                     ${m.price > 0 ? m.price.toLocaleString() + '원' : '-'}
-                                </td>
+                                </td>`:''}
                                 <td class="py-2 px-2 text-right whitespace-nowrap">
                                     <div class="text-xs font-extrabold ${m.isSoldOut ? 'text-rose-600' : 'text-slate-700'} tabular-nums">${optStockLabel}</div>
                                     <div class="text-[10px] text-slate-400 tabular-nums">기준 ${(m.stock * m.multiplier).toLocaleString()}개분</div>
                                 </td>
-                                <td class="py-2 px-2 text-right whitespace-nowrap">
-                                    <div class="text-xs font-extrabold text-slate-800 tabular-nums">${m.activeVelocity.toFixed(1)}<span class="text-[10px] font-normal text-slate-500 ml-0.5">${m.multiplier > 1 ? '세트/일' : '개/일'}</span></div>
-                                    ${optVelSub}
-                                </td>
-                                <td class="py-2 px-1.5 text-center whitespace-nowrap text-[10px] font-bold text-slate-400">
-                                    공유 재고
-                                </td>
-                                <td class="py-2 px-2 text-center whitespace-nowrap">
-                                    <div class="flex justify-center">${buildMiniSparkline(m.series.slice(-14))}</div>
-                                </td>
-                                <td class="py-2 px-2 text-right whitespace-nowrap text-[11px] text-slate-600 tabular-nums">
-                                    ${m.searchCount.toLocaleString()}
-                                </td>
-                                <td class="py-2 px-2 text-right whitespace-nowrap text-[11px] font-bold text-slate-700 tabular-nums">
-                                    ${m.gmv > 0 ? m.gmv.toLocaleString() + '원' : '0원'}
-                                </td>
-                                <td class="py-2 px-1.5 text-center whitespace-nowrap" onclick="event.stopPropagation()">
-                                    ${mAdColHtml}
-                                </td>
+${rateCell(m)}
+<td class="text-center">${m.estimatedPhysicalVel===0 && m.poolId!==m.id?"공유 추정":m.dday==null?"—":"D-"+m.dday}</td>
+${trendCell(m)}${adScope==="NON"?nonCells(m):Object.keys(adFields).map(k=>metricCell(adValue(m,k),m.adStats||{},k)).join("")+'<td onclick="event.stopPropagation()">'+signalCell(m)+"</td>"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                             </tr>
                         `);
 });
@@ -2271,6 +2372,7 @@ htmlParts.push(`
 });
 tbody.innerHTML = htmlParts.join('');
 }
+function trendCell(m){return '<td class="stockTrend" title="최근 14회 · 빨강 품절 / 파랑 감소 / 초록 증가 / 회색 유지">'+buildMiniSparkline(m.series.slice(-14))+'</td>'}
 function buildMiniSparkline(points) {
 if (!points || points.length < 2) {
 return `<span class="text-[10px] text-slate-300">-</span>`;
@@ -2289,7 +2391,7 @@ return `${x.toFixed(1)},${y.toFixed(1)}`;
 });
 const lastVal = vals[vals.length - 1];
 const firstVal = vals[0];
-const stroke = lastVal === 0 ? '#e11d48' : (lastVal < firstVal ? '#2563eb' : '#059669');
+const stroke = lastVal === 0 ? '#e11d48' : (lastVal < firstVal ? '#2563eb' : lastVal>firstVal?'#059669':'#8593a7');
 const lastCoord = coords[coords.length - 1].split(',');
 return `
                 <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible">
@@ -2426,7 +2528,7 @@ window.openAdReportModal = function(id) {
 const row = lastOptionRows.find(r => r.id === id);
 if (!row) return;
 $('adModalProductName').textContent = row.name;
-$('adModalDateBadge').textContent = `${formatFullDate(activeDate)} 기준`;
+$('adModalDateBadge').textContent='광고 집계 '+(row.adStats?.period||'기간 미확인');
 const siblingAdOpts = lastOptionRows.filter(m => m.groupKey === row.groupKey && m.isAdvertised);
 const optTabsEl = $('adModalOptionTabs');
 if (siblingAdOpts.length > 1) {
@@ -2572,9 +2674,9 @@ thumbBox.innerHTML = row.imageUrl
 ? `<img src="${escHtml(row.imageUrl)}" alt="" class="w-[52px] h-[52px] max-w-[52px] max-h-[52px] object-cover" onerror="this.style.display='none'">`
 : `<i data-lucide="${isGroup ? 'boxes' : 'package'}" class="w-6 h-6 text-slate-300"></i>`;
 const delivBadge = row.deliveryType === 'ROCKET'
-? `<span class="detail-badge bg-sky-50 text-sky-700 border-sky-200">로켓배송</span>`
+? `<span class="rocket detail-badge bg-sky-50 text-sky-700 border-sky-200">로켓배송</span>`
 : (row.deliveryType === 'FRESH'
-? `<span class="detail-badge bg-emerald-50 text-emerald-700 border-emerald-200">로켓프레시</span>`
+? `<span class="fresh detail-badge bg-emerald-50 text-emerald-700 border-emerald-200">로켓프레시</span>`
 : `<span class="detail-badge bg-slate-100 text-slate-500 border-slate-200">배송 미지정</span>`);
 const winnerBadge = row.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':row.isWinner
 ? `<span class="detail-badge bg-blue-50 text-blue-700 border-blue-200">위너 선정</span>`
@@ -2582,7 +2684,7 @@ const winnerBadge = row.isWinner===null?'<span class="uniform-badge">위너 미�
 let idOrGroupBadge = '';
 let linkBadge = '';
 if (isGroup) {
-idOrGroupBadge = `<span class="detail-badge bg-sky-600 text-white border-sky-700">실물 공유 (${row.members.length}개 옵션)</span>`;
+idOrGroupBadge = `<span class="detail-badge bg-sky-600 text-white border-sky-700">모아보기 (${row.members.length}개 옵션)</span>`;
 linkBadge = '';
 } else {
 idOrGroupBadge = `<button type="button" onclick="copyTextToClipboard('${escHtml(row.id)}', '상품 ID')" class="detail-badge bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 tabular-nums cursor-pointer" title="클릭하여 순수 숫자 ID 복사">${escHtml(row.id)}</button>`;
@@ -2636,7 +2738,7 @@ $('detailCardStockSub').textContent = row.lastInterval.type === 'RESTOCK'
 } else {
 $('detailCardStockSub').textContent = '단일 날짜 측정 데이터';
 }
-$('detailCardVelLabel').textContent = isGroup ? '통합 일평균 출고 속도' : '일평균 판매 속도';
+$('detailCardVelLabel').textContent = isGroup ? '통합 일평균 출고 속도' : '추정 일평균 출고';
 $('detailCardVelocity').textContent = `${row.activeVelocity.toFixed(1)}개/일`;
 $('detailCardVelocitySub').textContent = `3일 ${row.v3.toFixed(1)} · 7일 ${row.v7.toFixed(1)} · 전체 ${row.vAll.toFixed(1)}`;
 if (row.isSoldOut) {
@@ -2653,7 +2755,7 @@ $('detailCardDdaySub').textContent = `적용 리드타임: ${row.leadTime}일`;
 const shareBox = $('detailOptionShareBox');
 const groupMembers = isGroup
 ? row.members
-: lastOptionRows.filter(m => m.groupKey === row.groupKey);
+: (lastGroupedRows.find(g=>g.members?.includes(row))?.members||[row]);
 if (groupMembers.length > 1) {
 const totalPhysVel = isGroup
 ? row.activeVelocity
@@ -2661,11 +2763,11 @@ const totalPhysVel = isGroup
 ? groupMembers[0].sharedPhysicalVelocity
 : Math.max(...groupMembers.map(m => m.activeVelocity * m.multiplier)));
 const barColors = ['bg-blue-600', 'bg-sky-500', 'bg-indigo-500', 'bg-emerald-500', 'bg-amber-500'];
-$('detailOptionShareSummary').textContent = `실물 총 ${row.sharedPhysicalStock.toLocaleString()}개 공유 · 통합 출고 ${totalPhysVel.toFixed(1)}개/일 (매출 역산 비중)`;
+$('detailOptionShareSummary').textContent='재고별 대표 출고 합계 '+totalPhysVel.toFixed(1)+'개/일 · 공유 추정 옵션 중복 제외';
 $('detailOptionShareBar').innerHTML = groupMembers.map((m, idx) => {
 const uVel = m.estimatedPhysicalVel !== undefined ? m.estimatedPhysicalVel : (totalPhysVel / groupMembers.length);
-const pct = m.consumptionSharePct !== undefined ? Math.max(4, m.consumptionSharePct) : Math.round(100 / groupMembers.length);
-return `<div class="${barColors[idx % barColors.length]} h-full transition-all" style="width:${pct}%" title="${m.rawPackQty}개입: 매출역산 약 ${uVel.toFixed(1)}개/일 (${m.consumptionSharePct || 0}%)"></div>`;
+const pct=m.consumptionSharePct||0;
+return `<div class="${barColors[idx % barColors.length]} h-full transition-all" style="width:${pct}%" title="${m.rawPackQty}개입: 출고 기여 ${uVel.toFixed(1)}개/일 (${m.consumptionSharePct || 0}%)"></div>`;
 }).join('');
 $('detailOptionShareList').innerHTML = groupMembers.map((m, idx) => {
 const uVel = m.estimatedPhysicalVel !== undefined ? m.estimatedPhysicalVel : (totalPhysVel / groupMembers.length);
@@ -2683,7 +2785,7 @@ return `
                             <div class="text-right shrink-0 tabular-nums">
                                 <span class="font-bold text-slate-700">${convText}</span>
                                 <span class="text-slate-300 mx-1">|</span>
-                                <span class="font-extrabold text-blue-700">약 ${uVel.toFixed(1)}개/일 (${pct}%)</span>
+                                <span class="font-extrabold text-blue-700">${!(isGroup?row:lastGroupedRows.find(g=>g.members?.includes(row)))?.poolLeaderIds?.includes(m.id)?"공유 추정":uVel.toFixed(1)+"개/일 ("+pct+"%)"}</span>
                             </div>
                         </div>
                     `;
@@ -2818,7 +2920,7 @@ const plotH = H - padT - padB;
 const stocks = pts.map(p => p.stock);
 const maxStock = Math.max(...stocks, 10);
 const dailySales = pts.map((p, i) => {
-if (i === 0) return 0;
+if (i === 0) return 0; if(row.intervals?.find(iv=>iv.toDate===p.date)?.type!=='SALE')return 0;
 const d = diffDays(pts[i - 1].date, p.date);
 const diff = pts[i - 1].stock - p.stock;
 return diff > 0 ? (diff / d) : 0;
@@ -2866,7 +2968,7 @@ const isGroup = Boolean(row.isGroupParent);
 const pts = [...getFilteredDetailSeries(row)].reverse();
 const __ivMap = (typeof window.__addeskBuildHistoryIntervalMap === 'function') ? window.__addeskBuildHistoryIntervalMap(row) : {};
 const __rowIdAttr = String(row.id || row.groupKey || '').replace(/"/g, '&quot;');
-const __childCsvAttr = (Array.isArray(row.childIds) ? row.childIds : (Array.isArray(row.children) ? row.children.map(c => c.id) : [])).filter(Boolean).join(',').replace(/"/g, '&quot;');
+const __childCsvAttr=(row.poolLeaderIds||[]).join(',');
 tbody.innerHTML = pts.map((p, idx) => {
 const older = pts[idx + 1];
 let deltaHtml = `<span class="text-slate-400">-</span>`;
@@ -2929,7 +3031,7 @@ return `
 }).join('');
 }
 window.startInlineStockEdit = function(id, dateStr, btnEl) {
-const rec = historyDb.byDate[dateStr]?.items?.[id];
+const savedItem = historyDb.byDate[dateStr]?.items?.[id];const rec=adScope==='AD'&&savedItem?.adSnapshot||savedItem;
 if (!rec) return;
 const td = btnEl.parentElement;
 const inp = document.createElement('input');
@@ -2964,7 +3066,7 @@ inp.focus();
 inp.select();
 };
 window.commitInlineStockEdit = function(id, dateStr, rawVal) {
-const rec = historyDb.byDate[dateStr]?.items?.[id];
+const savedItem = historyDb.byDate[dateStr]?.items?.[id];const rec=adScope==='AD'&&savedItem?.adSnapshot||savedItem;
 if (!rec) return;
 const parsed = parseInt(rawVal, 10);
 const newStock = isNaN(parsed) ? rec.stock : Math.max(0, parsed);
@@ -3041,7 +3143,7 @@ Object.values(byGrp).forEach(members => {
 const baseUnit = members.length > 1 ? gcdArray(members.map(x => x.rawPackQty)) : members[0].rawPackQty;
 members.forEach(x => {
 x.groupMemberCount = members.length;
-x.autoMult = members.length > 1 ? Math.max(1, Math.round(x.rawPackQty / baseUnit)) : 1;
+x.autoMult=x.rawPackQty;
 });
 });
 return list;
@@ -3071,7 +3173,7 @@ return;
 }
 tbody.innerHTML = filtered.map(p => {
 const sharedBadge = p.groupMemberCount > 1
-? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold">${p.groupMemberCount}종 공유중</span>`
+? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold">${p.groupMemberCount}종 같은 상품</span>`
 : '';
 return `
                     <tr data-pm-id="${escHtml(p.id)}" class="${p.hidden ? 'bg-slate-50/70 opacity-70' : 'hover:bg-slate-50'}">
@@ -3092,7 +3194,7 @@ return `
                             <input type="text" data-field="stockGroup" value="${escHtml(p.stockGroup)}" placeholder="${escHtml(p.autoDisplayBase)}" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium text-slate-800" title="비워두면 자동 인식 그룹(${escHtml(p.autoDisplayBase)})으로 묶입니다">
                         </td>
                         <td class="py-2 px-2 text-center">
-                            <input type="number" min="1" data-field="packMultiplier" value="${escHtml(p.packMultiplier)}" placeholder="${p.autoMult}" class="w-16 text-center bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-extrabold text-slate-800 tabular-nums" title="세트 1개 판매 시 차감되는 실물 낱개 수량">
+                            <input type="number" min="1" title="옵션 1세트당 기준 상품 수 · 빈칸이면 자동" data-field="packMultiplier" value="${escHtml(p.packMultiplier)}" placeholder="${p.autoMult}" class="w-16 text-center bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-extrabold text-slate-800 tabular-nums" title="세트 1개 판매 시 차감되는 실물 낱개 수량">
                         </td>
                         <td class="py-2 px-2.5">
                             <input type="text" data-field="alias" value="${escHtml(p.alias)}" placeholder="별칭 입력" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium text-slate-800">
@@ -3185,6 +3287,7 @@ const headers = [
 ];
 if(adScope==='NON')headers.splice(14,2,...Object.values(nonFields),'클릭률 추세','전환율 추세');
 if(adScope==='AD')headers.splice(14,2,...Object.values(adFields),'클릭률 추세','전환율 추세','상태 및 추천','매출 상승 신호');
+headers.push('보고서 집계 기간');
 const csvRows = [headers.map(escCsv).join(',')];
 lastDisplayRows.forEach(r => {
 const need30 = Math.ceil(r.activeVelocity * (30 + r.leadTime));
@@ -3193,11 +3296,11 @@ const delivName = r.deliveryType === 'ROCKET' ? '로켓배송' : (r.deliveryType
 const deltaTxt = r.lastInterval
 ? (r.lastInterval.type === 'RESTOCK'
 ? `입고 ${r.lastInterval.qty}`
-: (r.lastInterval.type === 'SOLDOUT' ? '품절 유지' : `판매 ${r.lastInterval.qty}`))
+: (r.lastInterval.type === 'SOLDOUT' ? '품절 유지' : `재고 감소 ${r.lastInterval.qty}`))
 : '0';
 csvRows.push([
 activeDate,
-r.isGroupParent ? `공유그룹(${r.members.length}종)` : '단독상품',
+r.isGroupParent ? `모아보기(${r.members.length}종)` : '단독상품',
 r.name,
 r.isGroupParent ? r.members.map(m => m.id).join('/') : r.id,
 delivName,
@@ -3212,7 +3315,7 @@ r.leadTime,
 orderQty,
 ...(adScope==='AD'?[...Object.keys(adFields).map(k=>r.adStats?.[k]??''),r.adStats?.ctrTrend||'',r.adStats?.cvrTrend||'',r.adStats?.statusWarning||'',(r.adStats?.signals||[]).join(' · ')]:adScope==='NON'?[...Object.keys(nonFields).map(k=>r.nonStats?.[k]??''),r.nonStats?.CTRTrend||'',r.nonStats?.CVRTrend||'']:[r.searchCount,r.gmv]),
 
-r.memo
+r.memo, (adScope==='AD'?r.adStats:r.nonStats)?.period||'기간 미확인'
 ].map(escCsv).join(','));
 });
 triggerCsvDownload(`쿠팡_${{AD:'광고중',NON:'미광고',ALL:'재고판매분석'}[adScope]}_${activeDate}.csv`,csvRows.join('\n'));
@@ -3655,22 +3758,22 @@ function show(view,animate=true){
  $('adTitle').textContent=btn.getAttribute('aria-label');
  $('adHint').textContent=hints[view]||`광고 상태 기준일 ${activeDate||'없음'} · 제품 정보는 모든 날짜에 공통 적용`;
  if(tab==='dashboard'){
- if(adScope!==view)currentSort=view==='AD'?{key:'adRevenue',dir:'desc'}:{key:'dday',dir:'asc'};
+if(adScope!==view)currentSort={key:'velocity',dir:'desc'};
  adScope=shell.dataset.scope=view;
  const metrics=Object.entries(view==='NON'?nonFields:adFields).map(([key,label])=>{
  const th=document.createElement('th');th.className='ad-value';th.innerHTML=label+` <span id="sort_${key}"></span>`;th.onclick=()=>toggleSort(key);return th
  });
  const status=document.createElement('th');
  status.innerHTML='<button type="button" onclick="toggleSort(\'signal\')">상태 / 신호 <span id="sort_signal"></span></button>';
- const widths={AD:[32,'product',.99,.78,.86,.79,.81,.81,1.15,1.48],NON:[32,'product',.9,1.16,.9,.76,.76,.73,.87,.9,.87,1.08,.75],ALL:[32,'product',.94,1.19,1.04,.83,1.54,1,1.08,.84]}[view];
+const widths={AD:[32,'product',1.18,1,.8,1.05,.92,.86,.79,.81,1.17,1.35],NON:[32,'product',.9,1.16,1,.8,1,.84,.73,.75,.87,.78,1.12,.94]}[view];
  const total=widths.slice(2).reduce((a,b)=>a+b,0);
  $('adWidths').replaceChildren(...widths.map((n,i)=>{
  const col=document.createElement('col');
  col.style.width=i===0?'32px':i===1?'var(--product-width)':'calc((100% - 32px - var(--product-width)) * '+n/total+')';
  return col;
  }));
- $('adCols').replaceChildren(...(view==='AD'?[headers[0],headers[1],headers[3],headers[5],...metrics,status]:view==='NON'?[...headers.slice(0,6),...metrics]:headers));
- $('adHelp').textContent=view==='ALL'?'행을 눌러 상세 내역과 발주 계산기를 확인하세요.':'공유 재고는 옵션 간 중복될 수 있습니다. 발주 전 전체 현황에서 묶어 확인하세요.';
+$('adCols').replaceChildren(headers[0],headers[1],...(view==='NON'?[headers[2]]:[]),...headers.slice(3,7),...metrics,...(view==='AD'?[status]:[]));
+headers[6].title='최근 14회 · 빨강 품절 / 파랑 감소 / 초록 증가 / 회색 유지';
  }
  if(tab==='products')pmStatus=adScope;
  if(animate){switchMainTab(tab);window.scrollTo(0,0);rail.scrollTop=0}
@@ -3707,7 +3810,7 @@ const watchRail=new ResizeObserver(()=>sync());watchRail.observe(rail);watchRail
 window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
 new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
-show('ALL',false);layout()
+show('AD',false);layout()
 })();
 </script>
 <script id="zalnet-unified-theme-js">
@@ -4037,13 +4140,13 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else injectToolbarToggle();
 })();
 window.__addeskRefreshDashFn = function(){
-if (typeof renderDashboard === 'function') renderDashboard();
+refreshAllUI();
 };
 window.__addeskReopenDetailFn = function(rid){
 if (!rid) return;
 const modal = document.getElementById('detailModal') || document.getElementById('detailHistoryTableBody')?.closest('.fixed');
 if (modal && modal.classList && modal.classList.contains('hidden')) return;
-if (typeof openProductDetail === 'function') openProductDetail(rid);
+if(activeDetailTarget?.isGroup)openGroupDetail(activeDetailTarget.key);else openProductDetail(rid);
 };
 </script>
 </body>
