@@ -61,7 +61,7 @@ setTimeout(reveal, 700);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdDesk · 광고 관리 v2.11</title>
+<title>AdDesk · 광고 관리 v2.12</title>
 <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
@@ -168,7 +168,78 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 #viewDashboard .ad-track{flex-wrap:nowrap}
 </style>
 
-</head>
+<style>
+body {--accent:#6144af;--wall:linear-gradient(128deg,#e4efff,#adcdf3 56%,#a8b4e3)}
+#adRail .ad-nav{flex-shrink:0}
+#railTools{margin-top:13px;display:grid;gap:14px;flex:none;min-width:0}
+#railTools h3{font-size:12px;font-weight:670;color:var(--muted);padding-left:6px}
+#railTools #dropZoneBar,#railTools #anomalyBriefingBanner{background:none!important;box-shadow:none!important;border:none!important;padding:0!important;border-radius:0!important;display:grid;gap:7px;grid-template-columns:minmax(0,1fr);min-width:0}
+#railTools #dropZoneBar>div{width:100%;border:none;padding:0;margin:0;gap:6px}
+#railTools #dropZoneBar>div:last-child{margin-top:8px;padding-left:0}
+#railTools #dropZoneBar>div:last-child>span:first-child{padding-left:6px;font-size:12px;color:var(--muted)}
+#dbCountBadge{color:var(--muted);background:var(--panel);margin-left:auto;border-radius:20px}
+#railTools #dropZoneBar .relative,#railTools label,#railTools #anomalyBriefingBanner button,#railShortcut,#summaryToggle,dialog :is(button,label[for]){
+display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;font-size:12px;font-weight:650;color:var(--ink)!important;border:1px solid var(--rim)!important;border-radius:30px;background:var(--face)!important;box-shadow:var(--shade)!important;cursor:pointer}
+#railTools #dropZoneBar .relative,#railTools label{width:100%}
+#railTools #dropZoneBar .relative :is(span,svg){color:var(--muted)!important}
+#railTools #dropZoneBar label[for]{color:var(--accent)!important}
+#railTools #dateNavigatorContainer{display:grid;grid-template-columns:32px 1fr 32px;gap:5px;width:100%}
+#railTools #dateNavigatorContainer select,#railTools #dateNavigatorContainer>span{grid-column:1/-1;grid-row:1;width:100%;font-size:12px;text-align:center;color:var(--muted);padding:4px}
+#railTools #dateNavigatorContainer button{display:grid;place-items:center;height:30px;border-radius:20px;background:var(--panel);border-color:var(--rim)}
+#railTools #dateNavigatorContainer button:nth-of-type(2){grid-column:3}
+#railTools #dateNavigatorContainer button:last-child{grid-column:2;grid-row:2}
+#railTools #anomalyBriefingBanner>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#railTools #anomalyBriefingBanner p{font-size:11px;color:var(--muted);padding-left:6px;word-break:keep-all}
+#railTools #anomalyBriefingBanner button{min-width:0;padding:0!important;gap:3px}
+#railTools #anomalyBriefingBanner button[aria-pressed=true],#summaryToggle[aria-expanded=true]{color:var(--accent)!important;background:var(--lens)!important}
+#railShortcut{display:none}
+#summaryToggle{margin-left:auto;height:39px;border-radius:13px;padding:0 13px}
+#summaryToggle svg,dialog svg{width:16px;height:16px}
+#summaryToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#summaryToggle:hover,#railTools :is(label,button):hover,dialog button:hover{filter:brightness(1.07)}
+#viewDashboard:has(#adCards[hidden])>div:nth-child(2){margin-top:0}
+#viewDashboard #adCards>div{padding:12px 15px!important}
+#viewDashboard #adCards [class*=text-]{color:var(--muted)!important}
+#viewDashboard #adCards .text-xl,#viewDashboard #adCards .text-xl span{color:var(--ink)!important}
+#viewDashboard #adCards [class*=bg-]:not([id^=kpiCard]){background:var(--panel)!important;border-color:var(--line)!important}
+#viewDashboard #adCards .ring-2{outline:1px solid var(--accent)}
+#viewDashboard #adGrid .productChips{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:5px}
+#viewDashboard #adGrid .productChips>*{display:inline-flex;gap:3px;align-items:center;justify-content:center;height:23px!important;min-height:23px!important;min-width:58px;font:610 11px/1 Pretendard,sans-serif!important;padding:0 8px!important;box-sizing:border-box;white-space:nowrap;border:1px solid var(--rim)!important;border-radius:20px!important;background:var(--panel)!important;color:var(--muted)!important;box-shadow:none!important}
+#viewDashboard #adGrid .productChips :is(a,button):hover{background:var(--lens)!important;color:var(--accent)!important}
+#viewDashboard #adGrid .productChips svg{width:11px;height:11px}
+#viewDashboard #adGrid .ad-value small{display:block;font-size:10px;color:var(--muted);font-weight:500;white-space:normal}
+#viewDashboard #adGrid td [class*=bg-]:not(img){background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;border-radius:12px}
+#viewDashboard #adGrid td [class*=text-blue],#viewDashboard #adGrid td [class*=text-emerald]{color:var(--ink)!important}
+#adShell[data-scope=NON] #adGrid{min-width:1580px!important}
+#adShell[data-scope=NON] #adGrid th.ad-value{width:98px}
+#adShell[data-scope=NON] #adGrid th:nth-last-child(2){width:135px}
+#adShell:not([data-scope=NON]) #adGrid{min-width:1270px!important}
+body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(28px);border:1px solid var(--rim)}
+body dialog#railPopup{width:min(310px,92vw)}
+.dark body dialog:is(#adSettings,#railPopup){background:#17253dec!important}
+dialog::backdrop{background:#12203640;backdrop-filter:blur(6px)}
+.ad-dialog-title{display:flex;align-items:center;justify-content:space-between;font-size:21px;margin-bottom:18px}
+dialog :is(button,label[for]){padding:0 12px}
+dialog .ad-dialog-title button{padding:0;width:34px}
+#adSettings #btnResetAllData{color:var(--accent)!important}
+#adSettings .bg-slate-50{background:var(--panel);border-radius:14px;border-color:var(--line);padding:8px}
+#adSettings :is(span,svg){color:var(--ink)!important}
+#adShell.folded #adRail #railTools,#adShell.moving #adRail #railTools{display:none}
+#adShell.folded #railShortcut{display:grid;margin-top:14px;place-items:center}
+@media(max-width:900px){#adRail #railTools{display:none}#adRail #railShortcut{display:grid;place-items:center;margin-top:14px}}
+
+#railTools #dateNavigatorContainer button:last-child{width:32px;justify-self:center}
+#railTools #dateNavigatorContainer button:nth-of-type(2){grid-column:3;grid-row:2}
+#railTools #dropZoneBar.border-blue-500{outline:2px dashed var(--accent);outline-offset:4px}
+#railTools #dropZoneBar .relative:focus-within,#railTools button:focus-visible{outline:2px solid var(--accent)}
+#viewDashboard #adCards .text-xl{font-weight:730}
+#adGrid th{font-size:11px}
+#viewDashboard #adGrid td.ad-value{white-space:nowrap}
+#railTools #anomalyBriefingBanner button span{color:inherit!important}
+#railTools #anomalyBriefingBanner button{font-size:12px}
+#railTools #dateNavigatorContainer select{min-width:0}
+#adShell .ad-nav:focus-visible{outline:2px solid var(--accent)}
+</style></head>
 <body class="min-h-screen flex flex-col">
 <div hidden><span id="masterCountPill"></span></div>
 <div id="adShell" data-scope="ALL">
@@ -179,45 +250,9 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 <button class="ad-nav" data-view="ALL" aria-label="전체 현황"><i data-lucide="layout-dashboard"></i><span>전체 현황</span></button>
 <button class="ad-nav" data-view="AD" aria-label="광고 중"><i data-lucide="megaphone"></i><span>광고 중</span><b id="adOnCount">0</b></button>
 <button class="ad-nav" data-view="NON" aria-label="미광고"><i data-lucide="package"></i><span>미광고</span><b id="adOffCount">0</b></button>
-<div class="ad-foot"></div>
-<button class="ad-nav" data-view="products" aria-label="제품 관리"><i data-lucide="boxes"></i><span>제품 관리</span></button>
-<button class="ad-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
-<div id="adTheme" class="ad-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div>
-</aside>
-<main><div class="ad-heading"><h1 id="adTitle">전체 현황</h1><span id="adHint"></span></div>
-<section id="adSettings" class="hidden"><h2>재고 및 판매 분석</h2><div class="flex items-center gap-2 ml-auto flex-wrap">
-<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
-<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">기본 리드타임</span>
-<input type="number" id="leadTimeInput" value="7" min="1" max="90" class="w-11 text-center bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-extrabold text-slate-800 tabular-nums focus:outline-none focus:border-blue-600">
-<span class="text-[11px] font-bold text-slate-600">일</span>
-</div>
-<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1" title="최근 3일 평균 vs 직전 7일 평균 비교 민감도 설정">
-<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">급증·급감 기준</span>
-<select id="anomalySensitivitySelect" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
-<option value="SENSITIVE">민감 (±30%)</option>
-<option value="STANDARD" selected>표준 (+50% / -40%)</option>
-<option value="CONSERVATIVE">보수 (+70% / -55%)</option>
-</select>
-</div>
-</div><h2>데이터 관리</h2><div class="flex items-center gap-1.5 shrink-0">
-<button id="btnBackupJson" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="전체 누적 데이터 및 설정을 JSON 파일로 백업">
-<i data-lucide="download" class="w-3.5 h-3.5 text-slate-600"></i>
-<span class="inline">JSON 백업</span>
-</button>
-<label for="restoreJsonInput" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="백업된 JSON 파일 불러오기">
-<i data-lucide="upload" class="w-3.5 h-3.5 text-slate-600"></i>
-<span class="inline">JSON 복원</span>
-</label>
-<input type="file" id="restoreJsonInput" accept=".json" class="hidden">
-<button id="btnResetAllData" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer" title="모든 누적 데이터 초기화">
-<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-<span class="inline">초기화</span>
-</button>
-</div></section>
-
-<section id="viewDashboard" class="space-y-3">
-<div id="dropZoneBar" class="bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2.5 transition-all">
-<div class="flex items-center gap-2 flex-wrap">
+<button id="railShortcut" aria-label="업로드 및 판매 이상 감지" title="업로드 및 판매 이상 감지"><i data-lucide="cloud-upload"></i></button>
+<div id="railTools"><div id="dropZoneBar" class="bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2.5 transition-all">
+<h3>업로드 기준일</h3><div class="flex items-center gap-2 flex-wrap">
 <div class="relative inline-flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 hover:border-blue-500 transition-colors">
 <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600 mr-1.5 shrink-0"></i>
 <span id="customDateLabel" class="text-xs font-extrabold text-slate-800 tabular-nums whitespace-nowrap">2026.11.26(목)</span>
@@ -226,12 +261,12 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 <label for="fileUploadInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
 <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
 <span id="uploadBtnDateText">11/26(목) 파일 업로드</span>
-<span class="text-[10px] font-medium text-blue-100 hidden xl:inline">(다중합산·드롭)</span>
+
 </label>
 <input type="file" id="fileUploadInput" accept=".html,.htm,.pdf" multiple class="hidden">
 </div>
 <div class="flex items-center gap-1.5 border-l border-slate-200 pl-2.5">
-<span class="text-[11px] font-bold text-slate-500 shrink-0">누적</span>
+<span class="text-[11px] font-bold text-slate-500 shrink-0">저장된 자료</span>
 <span id="dbCountBadge" class="px-1.5 py-0.5 text-[10px] font-extrabold bg-slate-100 text-slate-700 rounded shrink-0 tabular-nums">0일</span>
 <div id="dateNavigatorContainer" class="flex items-center gap-1 min-w-0">
 <span class="text-xs text-slate-400">저장된 날짜 없음</span>
@@ -239,7 +274,22 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 
 </div>
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+<div id="anomalyBriefingBanner"><h3>판매 이상 감지</h3><p>최근 3일 평균 출고량 · 직전 7일 대비</p><div><button id="chipFilterSurge" type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급증한 상품">
+<span>급증</span>
+<span id="chipSurgeCount" class="tabular-nums">(0)</span>
+</button>
+<button id="chipFilterDrop" type="button" onclick="toggleKpiCardFilter('DROP_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급감한 상품">
+<span>급감</span>
+<span id="chipDropCount" class="tabular-nums">(0)</span>
+</button>
+</div></div></div><div class="ad-foot"></div>
+<button class="ad-nav" data-view="products" aria-label="제품 관리"><i data-lucide="boxes"></i><span>제품 관리</span></button>
+<button class="ad-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
+<div id="adTheme" class="ad-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div>
+</aside>
+<main><div class="ad-heading"><h1 id="adTitle">전체 현황</h1><span id="adHint"></span><button id="summaryToggle" aria-controls="adCards" aria-expanded="true"><i data-lucide="chart-no-axes-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
+<section id="viewDashboard" class="space-y-3">
+<div id="adCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
 <div id="kpiCardTotal" onclick="toggleKpiCardFilter('ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-slate-400 transition-all cursor-pointer select-none">
 <div class="flex items-center justify-between">
 <span id="kpiTotalTitle" class="text-xs font-bold text-slate-500">실물 관리 품목</span>
@@ -255,7 +305,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <div id="kpiCardUrgent" onclick="toggleKpiCardFilter('ORDER_URGENT')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-rose-400 transition-all cursor-pointer select-none">
 <div class="flex items-center justify-between">
-<span class="text-xs font-bold text-rose-600">🚨 발주 시급 (리드타임 내)</span>
+<span class="text-xs font-bold text-rose-600">발주 시급 (리드타임 내)</span>
 <span class="p-1 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i></span>
 </div>
 <div class="mt-1.5 flex items-baseline gap-1.5">
@@ -266,7 +316,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <div id="kpiCardWinner" onclick="toggleKpiCardFilter('NOT_WINNER')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-amber-400 transition-all cursor-pointer select-none">
 <div class="flex items-center justify-between">
-<span class="text-xs font-bold text-amber-700">⚠️ 위너 미선정</span>
+<span class="text-xs font-bold text-amber-700">위너 미선정</span>
 <span class="p-1 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i></span>
 </div>
 <div class="mt-1.5 flex items-baseline gap-1.5">
@@ -276,7 +326,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <div id="kpiCardRestock" onclick="toggleKpiCardFilter('RESTOCKED')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-400 transition-all cursor-pointer select-none">
 <div class="flex items-center justify-between">
-<span class="text-xs font-bold text-emerald-700">📦 추가 입고 감지</span>
+<span class="text-xs font-bold text-emerald-700">추가 입고 감지</span>
 <span class="p-1 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="package-plus" class="w-3.5 h-3.5"></i></span>
 </div>
 <div class="mt-1.5 flex items-baseline gap-1.5">
@@ -286,30 +336,13 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <div id="kpiCardAnomaly" onclick="toggleKpiCardFilter('ANOMALY_ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-indigo-400 transition-all cursor-pointer select-none col-span-2 sm:col-span-1">
 <div class="flex items-center justify-between">
-<span class="text-xs font-bold text-indigo-700">⚡ 판매 급증·급감</span>
+<span class="text-xs font-bold text-indigo-700">판매 급증·급감</span>
 <span class="p-1 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="activity" class="w-3.5 h-3.5"></i></span>
 </div>
 <div class="mt-1.5 flex items-baseline gap-1.5">
 <div class="text-xl font-extrabold text-indigo-700 tabular-nums"><span id="kpiAnomalyTotal">0</span><span class="text-xs font-bold ml-0.5">개</span></div>
 </div>
-<p id="kpiAnomalySubText" class="mt-1 text-[11px] font-semibold text-slate-500 truncate">🔥 급증 0개 · 📉 급감 0개</p>
-</div>
-</div>
-<div id="anomalyBriefingBanner" class="hidden bg-gradient-to-r from-indigo-50 via-amber-50/70 to-rose-50/70 border border-indigo-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-<div class="flex items-center gap-2 text-xs font-bold text-slate-800">
-<span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold">📢 판매 이상 감지</span>
-<span id="anomalyBriefingText">최근 3일 평균 판매속도가 평소(직전 7일) 대비 크게 변동된 상품이 있습니다.</span>
-</div>
-<div class="flex items-center gap-1.5">
-<button type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer">
-🔥 급증만 보기 (<span id="bannerSurgeCount">0</span>)
-</button>
-<button type="button" onclick="toggleKpiCardFilter('DROP_ONLY')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors cursor-pointer">
-📉 급감만 보기 (<span id="bannerDropCount">0</span>)
-</button>
-<button type="button" onclick="dismissAnomalyBriefing()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80 transition-colors cursor-pointer" title="오늘 알림 닫기">
-<i data-lucide="x" class="w-4 h-4"></i>
-</button>
+<p id="kpiAnomalySubText" class="mt-1 text-[11px] font-semibold text-slate-500 truncate">급증 0개 · 급감 0개</p>
 </div>
 </div>
 <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
@@ -322,29 +355,21 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </button>
 </div>
 <button id="btnToggleGroupMode" type="button" onclick="toggleGroupByStockMode()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold border border-blue-600 bg-blue-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer" title="동일 실물 재고를 공유하는 1개입·다개입 옵션을 한 줄로 묶어 통합 출고속도와 품절 D-Day를 계산합니다">
-<span>📦 실물 묶어보기</span>
+<span>실물 묶어보기</span>
 <span id="groupModeBadge" class="px-1 py-0.5 rounded bg-white/20 text-[10px] font-black">ON</span>
 </button>
 <div id="adDelivery" class="ad-track">
 <button id="shipTab_ALL" type="button" onclick="setDeliveryTypeFilter('ALL')" class="px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer">전체</button>
-<button id="shipTab_ROCKET" type="button" onclick="setDeliveryTypeFilter('ROCKET')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">🚀 로켓</button>
-<button id="shipTab_FRESH" type="button" onclick="setDeliveryTypeFilter('FRESH')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">🌿 프레시</button>
+<button id="shipTab_ROCKET" type="button" onclick="setDeliveryTypeFilter('ROCKET')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">로켓</button>
+<button id="shipTab_FRESH" type="button" onclick="setDeliveryTypeFilter('FRESH')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">프레시</button>
 </div>
 
-<button id="chipFilterSurge" type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급증한 상품">
-<span>🔥 급증</span>
-<span id="chipSurgeCount" class="tabular-nums">(0)</span>
-</button>
-<button id="chipFilterDrop" type="button" onclick="toggleKpiCardFilter('DROP_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급감한 상품">
-<span>📉 급감</span>
-<span id="chipDropCount" class="tabular-nums">(0)</span>
-</button>
 <select id="filterSelect" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
-<option value="ALL">📋 전체 상태</option>
-<option value="STARRED">⭐ 즐겨찾기 관심 상품</option>
-<option value="LOW_STOCK">⚡ 품절 임박 (재고 1~10개)</option>
-<option value="SOLD_OUT">❌ 현재 품절 (0개)</option>
-<option value="HIGH_VELOCITY">🚀 일평균 5개 이상 판매</option>
+<option value="ALL">전체 상태</option>
+<option value="STARRED">즐겨찾기 관심 상품</option>
+<option value="LOW_STOCK">품절 임박 (재고 1~10개)</option>
+<option value="SOLD_OUT">현재 품절 (0개)</option>
+<option value="HIGH_VELOCITY">일평균 5개 이상 판매</option>
 
 </select>
 <button id="btnResetFilters" type="button" onclick="resetAllDashboardFilters()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all whitespace-nowrap cursor-pointer" title="검색어, 배송구분, 광고중, 급증/급감, 상태 필터를 모두 초기화합니다">
@@ -423,7 +448,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <h3 class="text-sm font-extrabold text-slate-800">아직 업로드된 쿠팡 데이터가 없습니다</h3>
 <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
-쿠팡 광고센터 <strong>[상품 기회 탐색]</strong> 페이지(‘광고하지 않는 상품’ 및 ‘광고 중인 상품’ 탭 모두 지원)를 웹페이지 HTML로 저장한 뒤 상단 <strong>[파일 업로드]</strong> 버튼으로 올려주세요.
+쿠팡 광고센터 <strong>[상품 기회 탐색]</strong> 페이지(‘광고하지 않는 상품’ 및 ‘광고 중인 상품’ 탭 모두 지원)를 웹페이지 HTML로 저장한 뒤 사이드바의 <strong>[파일 업로드]</strong> 버튼으로 올려주세요.
 </p>
 <button type="button" onclick="loadSampleDemoData()" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-colors cursor-pointer">
 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
@@ -465,11 +490,11 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <select id="pmFilterSelect" onchange="renderProductManagerTable()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600">
 <option value="ALL">전체 등록 상품</option>
-<option value="GROUPED">🔗 재고 공유 그룹 상품만</option>
-<option value="STARRED">⭐ 즐겨찾기 상품만</option>
-<option value="ROCKET">🚀 로켓배송 상품만</option>
-<option value="FRESH">🌿 로켓프레시 상품만</option>
-<option value="HIDDEN">🙈 숨김 처리된 상품만</option>
+<option value="GROUPED">재고 공유 그룹 상품만</option>
+<option value="STARRED">즐겨찾기 상품만</option>
+<option value="ROCKET">로켓배송 상품만</option>
+<option value="FRESH">로켓프레시 상품만</option>
+<option value="HIDDEN">숨김 처리된 상품만</option>
 </select>
 </div>
 <span class="text-xs font-bold text-slate-500">총 <strong id="pmVisibleCount" class="text-slate-900">0</strong>개 품목</span>
@@ -497,7 +522,37 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </table>
 </div>
 </section>
-</main></div>
+</main></div><dialog id="adSettings" aria-labelledby="adPrefsTitle"><div class="ad-dialog-title"><strong id="adPrefsTitle">설정</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div><h2>재고 및 판매 분석</h2><div class="flex items-center gap-2 ml-auto flex-wrap">
+<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">기본 리드타임</span>
+<input type="number" id="leadTimeInput" value="7" min="1" max="90" class="w-11 text-center bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-extrabold text-slate-800 tabular-nums focus:outline-none focus:border-blue-600">
+<span class="text-[11px] font-bold text-slate-600">일</span>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1" title="최근 3일 평균 vs 직전 7일 평균 비교 민감도 설정">
+<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">급증·급감 기준</span>
+<select id="anomalySensitivitySelect" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
+<option value="SENSITIVE">민감 (±30%)</option>
+<option value="STANDARD" selected>표준 (+50% / -40%)</option>
+<option value="CONSERVATIVE">보수 (+70% / -55%)</option>
+</select>
+</div>
+</div><h2>데이터 관리</h2><div class="flex items-center gap-1.5 shrink-0">
+<button id="btnBackupJson" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="전체 누적 데이터 및 설정을 JSON 파일로 백업">
+<i data-lucide="download" class="w-3.5 h-3.5 text-slate-600"></i>
+<span class="inline">JSON 백업</span>
+</button>
+<label for="restoreJsonInput" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="백업된 JSON 파일 불러오기">
+<i data-lucide="upload" class="w-3.5 h-3.5 text-slate-600"></i>
+<span class="inline">JSON 복원</span>
+</label>
+<input type="file" id="restoreJsonInput" accept=".json" class="hidden">
+<button id="btnResetAllData" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer" title="모든 누적 데이터 초기화">
+<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+<span class="inline">초기화</span>
+</button>
+</div></dialog>
+
+<dialog id="railPopup" aria-label="자료와 판매 이상 감지"><div class="ad-dialog-title"><strong>자료 및 판매 현황</strong><button onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div></dialog>
 <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
 <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
 <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
@@ -587,7 +642,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 <div class="bg-white rounded-xl border border-slate-200 p-3">
 <div class="flex items-center justify-between gap-2 mb-2">
 <div class="flex items-center gap-2">
-<span id="detailChartTitle" class="text-xs font-extrabold text-slate-800">📈 재고량 & 추정 판매량 추이</span>
+<span id="detailChartTitle" class="text-xs font-extrabold text-slate-800">재고량 & 추정 판매량 추이</span>
 <span class="text-[11px] text-slate-400 hidden sm:inline">(파란선: 보유 재고 / 주황막대: 일평균 판매량)</span>
 </div>
 <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px]">
@@ -602,7 +657,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
 <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
 <span class="text-xs font-extrabold text-slate-800">🗓️ 일자별 상세 기록</span>
-<span id="detailHistoryHint" class="text-[11px] text-slate-500">💡 <strong>당시 재고량</strong> 숫자를 클릭하면 오타/누락 수량을 직접 수정할 수 있습니다.</span>
+<span id="detailHistoryHint" class="text-[11px] text-slate-500"><strong>당시 재고량</strong> 숫자를 클릭하면 오타/누락 수량을 직접 수정할 수 있습니다.</span>
 </div>
 <div class="overflow-x-auto max-h-60">
 <table class="w-full text-left border-collapse text-xs">
@@ -635,7 +690,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 </div>
 <div class="min-w-0">
 <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-<span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-[10px] font-extrabold">📢 광고 성과 리포트</span>
+<span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-[10px] font-extrabold">광고 성과 리포트</span>
 <span id="adModalDateBadge" class="px-2 py-0.5 rounded-md bg-white border border-purple-200 text-purple-700 text-[10px] font-extrabold tabular-nums">기준일</span>
 <div id="adModalOptionTabs" class="flex items-center gap-1"></div>
 </div>
@@ -657,7 +712,7 @@ body #adShell .ad-track button[aria-pressed=true]{color:var(--accent)!important}
 <div id="adModalKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
 <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
 <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-<span class="text-xs font-extrabold text-slate-800">📊 일자별 광고 성과 누적 기록</span>
+<span class="text-xs font-extrabold text-slate-800">일자별 광고 성과 누적 기록</span>
 <span class="text-[11px] text-slate-500">쿠팡 광고센터 ‘광고 중인 상품’ 탭 업로드 기준</span>
 </div>
 <div class="overflow-x-auto max-h-60">
@@ -719,6 +774,15 @@ let currentMainTab = 'dashboard';
 let currentDeliveryFilter = 'ALL';
 
 let adScope='ALL',pmStatus='ALL';
+const nonFields={SearchCount:'검색량',Clicks:'클릭수',CTR:'클릭률',SDPCVR:'상세 전환율',CVR:'전환율',TotalGMV:'전체 매출',CartCount:'장바구니'};
+function nonCells(row){
+ const stats=row.nonStats||{};
+ return Object.keys(nonFields).map(key=>{
+ const value=stats[key],suffix=['CTR','SDPCVR','CVR'].includes(key)?'%':key==='TotalGMV'?'원':'';
+ const hint=[stats[key+'Delta'],stats[key+'Trend']].filter(Boolean).join(' · ');
+ return '<td class="ad-value">'+(value==null?'—':Number(value).toLocaleString('ko-KR')+suffix)+(hint?'<small>'+escHtml(hint)+'</small>':'')+'</td>'
+ }).join('')
+}
 const adFields={impressions:'광고 노출',clicks:'광고 클릭',ctr:'클릭률',cvr:'전환율',adRevenue:'광고 전환 매출'};
 function adValue(r,key){
  const n=r.adStats?.[key];
@@ -727,7 +791,7 @@ function adValue(r,key){
 }
 function pmState(id){
  const item=historyDb.byDate[activeDate]?.items?.[id];
- return !item?'NA':item.isAdvertised?'AD':'NON';
+ return !item?'NA':item.isAdvertised?(hasNon(item)?'BOTH':'AD'):'NON';
 }
 let currentSort = { key: 'dday', dir: 'asc' };
 let lastOptionRows = [];
@@ -736,7 +800,7 @@ let lastDisplayRows = [];
 let expandedGroupKeys = new Set();
 let activeDetailTarget = null;
 let detailChartRangeDays = 30;
-let anomalyBriefingDismissedForDate = '';
+
 const $ = (id) => document.getElementById(id);
 function escHtml(str) {
 if (str === null || str === undefined) return '';
@@ -807,7 +871,7 @@ setTimeout(() => el.remove(), 250);
 function showConfirmModal(title, message, onConfirm) {
 $('confirmModalTitle').textContent = title;
 $('confirmModalMessage').textContent = message;
-const modal = $('customConfirmModal');
+$('adSettings').close();const modal = $('customConfirmModal');
 modal.classList.remove('hidden');
 const cleanup = () => {
 modal.classList.add('hidden');
@@ -909,7 +973,7 @@ const hasPrev = curIdx > 0;
 const hasNext = curIdx >= 0 && curIdx < allDates.length - 1;
 const optionsHtml = [...allDates].reverse().map(d => {
 const cnt = Object.keys(historyDb.byDate[d]?.items || {}).length;
-return `<option value="${d}" ${d === activeDate ? 'selected' : ''}>📅 ${formatFullDate(d)} (${cnt}개)</option>`;
+return `<option value="${d}" ${d === activeDate ? 'selected' : ''}>${formatFullDate(d)} (${cnt}개)</option>`;
 }).join('');
 container.innerHTML = `
                 <button type="button" onclick="stepActiveDate(-1)" ${hasPrev ? '' : 'disabled'} class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none text-slate-700 transition-colors cursor-pointer" title="이전 누적일">
@@ -966,11 +1030,8 @@ function parseCoupangHtml(htmlText) {
 const parser = new DOMParser();
 const doc = parser.parseFromString(htmlText, 'text/html');
 const selectedTab = doc.querySelector('.tabs-item--selected');
-const isAdTab = Boolean(
-(selectedTab && selectedTab.getAttribute('data-bigfoot-component') === 'ad') ||
-doc.querySelector('.advertised-ad-table') ||
-doc.querySelector('[col-id="vendorItem"]')
-);
+const selected=selectedTab?.getAttribute('data-bigfoot-component');
+const isAdTab=selected==='ad'||(selected!=='non_ad'&&!!doc.querySelector('.advertised-ad-table,[col-id="vendorItem"]'));
 const leftCells = doc.querySelectorAll('.ag-pinned-left-cols-container .ag-cell[col-id="Product"], .ag-pinned-left-cols-container .ag-cell[col-id="vendorItem"]');
 const centerRows = doc.querySelectorAll('.ag-center-cols-container [role="row"]');
 const centerMapByRowId = {};
@@ -1012,14 +1073,14 @@ stock = parseNumberSafe(stockMatch[1]);
 isSoldOut = stock === 0;
 }
 }
-const isWinner = !/아이템 위너:\s*미선정/.test(textContent);
+const isWinner = /아이템 위너:\s*확인\s*안\s*됨/.test(textContent)?null:!/아이템 위너:\s*미선정/.test(textContent);
 const cRow = (rowId && centerMapByRowId[rowId]) ? centerMapByRowId[rowId] : centerListByIdx[idx];
 let searchCount = 0;
 let clicks = 0;
 let ctr = 0;
 let cvr = 0;
 let gmv = 0;
-let adStats = null;
+let adStats = null,nonStats=null;
 if (cRow) {
 const getCellVal = (colIds) => {
 for (const cid of colIds) {
@@ -1044,7 +1105,7 @@ return '';
 const getTrendLabel = (colId) => {
 const c = cRow.querySelector(`[col-id="${colId}"]`);
 if (!c) return '';
-const sp = c.querySelector('section span');
+const sp = c.querySelector('.ag-sparkline-label-wrapper,section span')||c;
 const txt = sp ? sp.textContent.trim() : '';
 return (txt && txt !== '-') ? txt : '';
 };
@@ -1059,8 +1120,8 @@ ctr = parseNumberSafe(rawCtr);
 cvr = parseNumberSafe(rawCvr);
 gmv = parseNumberSafe(rawGmv);
 if (isAdTab) {
-const warnEl = cRow.querySelector('[col-id="StatusAndRecommendation"] .jBEASP span');
-const statusWarning = warnEl ? warnEl.textContent.trim() : '';
+const warnEl=cRow.querySelector('[col-id="StatusAndRecommendation"]');
+const statusWarning = warnEl ? warnEl.innerText.trim().replace(/\s+/g,' ') : '';
 const signalEls = cRow.querySelectorAll('[col-id="RevenueIncreaseSignal"] [type^="badge-"]');
 const signals = Array.from(signalEls).map(el => el.textContent.trim()).filter(Boolean);
 adStats = {
@@ -1079,6 +1140,16 @@ adRevenueDelta: getCellDelta(['AdConversionRevenue']),
 statusWarning,
 signals
 };
+}else{
+ const values=['SearchCount','Clicks','CTR','SDPCVR','CVR','TotalGMV','CartCount'];
+ nonStats={};
+ for(const key of values){
+ const raw=getCellVal([key]);
+ nonStats[key]=/\d/.test(raw)?parseNumberSafe(raw):null;
+ nonStats[key+'Delta']=getCellDelta([key]);
+ }
+ nonStats.CTRTrend=getTrendLabel('CTRComparisonChart');
+ nonStats.CVRTrend=getTrendLabel('CVRComparisonChart');
 }
 }
 parsedItems.push({
@@ -1096,7 +1167,7 @@ gmv,
 imageUrl,
 productUrl,
 isAdvertised: isAdTab,
-adStats
+nonStats,adStats
 });
 });
 return { isAdTab, items: parsedItems };
@@ -1165,10 +1236,17 @@ async function handleUploadedFiles(fileList) {
 const targetDate = $('targetDateInput').value || getTodayStr();
 const files = Array.from(fileList);
 if (files.length === 0) return;
-let parsedCount = 0;
-let hasAnyAdFileInBatch = false;
-const batchAdIds = new Set();
-const batchMergedItems = {};
+const batchMergedItems=Object.create(null);
+const sources={AD:new Set(),NON:new Set()};
+// Keep the two reports independently, with a single inventory observation per ID.
+function combine(old,next){
+ const ad=next.isAdvertised?next:old?.isAdvertised?old:null;
+ const normal=!next.isAdvertised?next:old&&hasNon(old)?old:null;
+ const result={...(normal||ad),isAdvertised:!!ad,adStats:ad?.adStats||old?.adStats||null};
+ if(normal)result.nonStats=normal.nonStats||legacyNon(normal);
+ if(ad&&normal)result.adSnapshot=ad.adSnapshot||{price:ad.price,stock:ad.stock,isSoldOut:ad.isSoldOut,isWinner:ad.isWinner};
+ return result;
+}
 for (const file of files) {
 try {
 const lower = file.name.toLowerCase();
@@ -1179,37 +1257,12 @@ res = parseCoupangHtml(txt);
 } else if (lower.endsWith('.pdf')) {
 res = await parseCoupangPdf(file);
 }
-if (res.isAdTab) hasAnyAdFileInBatch = true;
-res.items.forEach(item => {
-if (item.isAdvertised) batchAdIds.add(item.id);
-if (!batchMergedItems[item.id]) {
-batchMergedItems[item.id] = { ...item };
-} else {
-const prev = batchMergedItems[item.id];
-prev.name = item.name || prev.name;
-if (item.price > 0) prev.price = item.price;
-prev.stock = item.stock;
-prev.isSoldOut = item.isSoldOut;
-prev.isWinner = item.isWinner;
-if (item.imageUrl) prev.imageUrl = item.imageUrl;
-if (item.productUrl) prev.productUrl = item.productUrl;
-if (item.isAdvertised) {
-prev.isAdvertised = true;
-if (item.adStats) prev.adStats = item.adStats;
-if (!prev.searchCount) prev.searchCount = item.searchCount;
-if (!prev.clicks) prev.clicks = item.clicks;
-if (!prev.ctr) prev.ctr = item.ctr;
-if (!prev.cvr) prev.cvr = item.cvr;
-if (!prev.gmv) prev.gmv = item.gmv;
-} else {
-if (item.searchCount > 0) prev.searchCount = item.searchCount;
-if (item.clicks > 0) prev.clicks = item.clicks;
-if (item.ctr > 0) prev.ctr = item.ctr;
-if (item.cvr > 0) prev.cvr = item.cvr;
-if (item.gmv > 0) prev.gmv = item.gmv;
+for(const item of res.items){
+ if(!/^\d+$/.test(item.id))continue;
+ sources[item.isAdvertised?'AD':'NON'].add(item.id);
+ const previous=batchMergedItems[item.id]||historyDb.byDate[targetDate]?.items?.[item.id];
+ batchMergedItems[item.id]=combine(previous,item);
 }
-}
-});
 } catch (err) {
 console.error('File parse error:', file.name, err);
 }
@@ -1224,45 +1277,7 @@ historyDb.byDate[targetDate] = { items: {} };
 }
 const dayItems = historyDb.byDate[targetDate].items;
 newItemsList.forEach(item => {
-const existing = dayItems[item.id];
-if (existing) {
-existing.name = item.name || existing.name;
-if (item.price > 0) existing.price = item.price;
-existing.stock = item.stock;
-existing.isSoldOut = item.isSoldOut;
-existing.isWinner = item.isWinner;
-if (item.isAdvertised) {
-existing.isAdvertised = true;
-existing.adStats = item.adStats || existing.adStats;
-if (!existing.searchCount) existing.searchCount = item.searchCount;
-if (!existing.clicks) existing.clicks = item.clicks;
-if (!existing.ctr) existing.ctr = item.ctr;
-if (!existing.cvr) existing.cvr = item.cvr;
-if (!existing.gmv) existing.gmv = item.gmv;
-} else {
-if (item.searchCount > 0) existing.searchCount = item.searchCount;
-if (item.clicks > 0) existing.clicks = item.clicks;
-if (item.ctr > 0) existing.ctr = item.ctr;
-if (item.cvr > 0) existing.cvr = item.cvr;
-if (item.gmv > 0) existing.gmv = item.gmv;
-}
-} else {
-dayItems[item.id] = {
-id: item.id,
-name: item.name,
-price: item.price,
-stock: item.stock,
-isSoldOut: item.isSoldOut,
-isWinner: item.isWinner,
-searchCount: item.searchCount,
-clicks: item.clicks,
-ctr: item.ctr,
-cvr: item.cvr,
-gmv: item.gmv,
-isAdvertised: item.isAdvertised,
-adStats: item.adStats
-};
-}
+dayItems[item.id]=item;
 if (!productMetaDb[item.id]) {
 productMetaDb[item.id] = {
 originalName: item.name,
@@ -1286,15 +1301,15 @@ if (!productMetaDb[item.id].productUrl && item.productUrl) {
 productMetaDb[item.id].productUrl = item.productUrl;
 }
 }
-parsedCount++;
 });
 activeDate = targetDate;
 saveStateToStorage();
 refreshAllUI();
 if (currentMainTab === 'products') renderProductManagerTable();
-const adMsg = hasAnyAdFileInBatch ? ` (📢 광고중 ${batchAdIds.size}개 반영)` : '';
-showToast(`${formatFullDate(targetDate)} 기준 ${parsedCount}개 상품 취합 완료!${adMsg}`, 'success');
+showToast(formatFullDate(targetDate)+' · 광고 중 '+sources.AD.size+'개 · 미광고 '+sources.NON.size+'개 · 고유 옵션 '+newItemsList.length+'개','success');
 }
+function hasNon(item){return !!item&&(!item.isAdvertised||!!item.nonStats)}
+function legacyNon(item){return {SearchCount:item.searchCount,Clicks:item.clicks,CTR:item.ctr,CVR:item.cvr,TotalGMV:item.gmv}}
 function gcdTwo(a, b) {
 a = Math.abs(Math.round(a)) || 1;
 b = Math.abs(Math.round(b)) || 1;
@@ -1389,16 +1404,17 @@ return `${yyyy}-${mm}-${dd}`;
 function computeProductMetrics(id, datesUpToActive) {
 const series = [];
 datesUpToActive.forEach(d => {
-const rec = historyDb.byDate[d]?.items?.[id];
+const source=historyDb.byDate[d]?.items?.[id];
+const rec=source?.adSnapshot&&adScope==='AD'?{...source,...source.adSnapshot}:source;
 if (rec) {
 series.push({
 date: d,
 stock: rec.stock || 0,
 price: rec.price || 0,
 isSoldOut: Boolean(rec.isSoldOut || rec.stock === 0),
-isWinner: rec.isWinner !== false,
+isWinner: rec.isWinner===null?null:rec.isWinner!==false,
 isAdvertised: Boolean(rec.isAdvertised),
-adStats: rec.adStats || null,
+adStats: rec.adStats || null, nonStats:hasNon(rec)?rec.nonStats||legacyNon(rec):null,
 searchCount: rec.searchCount || 0,
 clicks: rec.clicks || 0,
 ctr: rec.ctr || 0,
@@ -1469,12 +1485,12 @@ anomalyPct = Math.round(rawPct);
 } else if (passesGuard && rawPct <= dropPct && latest.stock > 0) {
 anomalyType = 'DROP';
 anomalyPct = Math.round(rawPct);
-if (!latest.isWinner) dropReasons.push('⚠️ 아이템 위너 미선정');
-if (priceDiff > 0) dropReasons.push(`💰 판매가 인상 (+${priceDiff.toLocaleString()}원)`);
+if (latest.isWinner===false) dropReasons.push('아이템 위너 미선정');
+if (priceDiff > 0) dropReasons.push(`판매가 인상 (+${priceDiff.toLocaleString()}원)`);
 if (prev && prev.searchCount > 0 && latest.searchCount < prev.searchCount * 0.8) {
 dropReasons.push('👁️ 검색·노출수 감소');
 }
-if (dropReasons.length === 0) dropReasons.push('📉 최근 3일 출고량 감소');
+if (dropReasons.length === 0) dropReasons.push('최근 3일 출고량 감소');
 }
 }
 const isSoldOut = latest.stock === 0 || latest.isSoldOut;
@@ -1512,7 +1528,7 @@ stock: latest.stock,
 isSoldOut,
 isWinner: latest.isWinner,
 isAdvertised: Boolean(latest.isAdvertised),
-adStats: latest.adStats || null,
+adStats: latest.adStats || null, nonStats:latest.nonStats,
 searchCount: latest.searchCount || 0,
 clicks: latest.clicks || 0,
 ctr: latest.ctr || 0,
@@ -1670,11 +1686,11 @@ anomalyPct = Math.round(rawPct);
 } else if (passesGuard && rawPct <= dropPct && !isSoldOut) {
 anomalyType = 'DROP';
 anomalyPct = Math.round(rawPct);
-const nonWinOpts = members.filter(m => !m.isWinner).map(m => `${m.rawPackQty}개입`);
-if (nonWinOpts.length > 0) dropReasons.push(`⚠️ 위너 미선정 옵션 (${nonWinOpts.join(', ')})`);
+const nonWinOpts = members.filter(m => m.isWinner===false).map(m => `${m.rawPackQty}개입`);
+if (nonWinOpts.length > 0) dropReasons.push(`위너 미선정 옵션 (${nonWinOpts.join(', ')})`);
 const raisedOpts = members.filter(m => m.priceDiff > 0).map(m => `${m.rawPackQty}개입`);
-if (raisedOpts.length > 0) dropReasons.push(`💰 판매가 인상 (${raisedOpts.join(', ')})`);
-if (dropReasons.length === 0) dropReasons.push('📉 옵션 합산 실물 출고량 감소');
+if (raisedOpts.length > 0) dropReasons.push(`판매가 인상 (${raisedOpts.join(', ')})`);
+if (dropReasons.length === 0) dropReasons.push('옵션 합산 실물 출고량 감소');
 }
 }
 const anyWinner = members.some(m => m.isWinner);
@@ -1711,7 +1727,7 @@ price: primary.price,
 priceDiff: primary.priceDiff,
 stock: latestPhysStock,
 isSoldOut,
-isWinner: allWinner,
+isWinner: members.some(m=>m.isWinner===false)?false:allWinner?true:null,
 anyWinner,
 isAdvertised: anyAd,
 adStats: members.find(m => m.isAdvertised)?.adStats || null,
@@ -1762,7 +1778,7 @@ lastDisplayRows=[];lastOptionRows=[];lastGroupedRows=[];$('adOnCount').textConte
 $('emptyStateBox').classList.remove('hidden');
 $('visibleCountLabel').textContent = '0';
 $('activeDateRangeHint').textContent = '데이터를 업로드해 주세요';
-$('anomalyBriefingBanner').classList.add('hidden');
+
 updateKpiCards([], []);
 updateKpiAndChipHighlights();
 safeLucideIcons();
@@ -1782,8 +1798,8 @@ lastOptionRows = optionRows;
 const groupedRows = buildSharedInventoryGroups(optionRows, datesUpToActive);
 lastGroupedRows = groupedRows;
 const onCount=optionRows.filter(r=>r.isAdvertised).length;
-$('adOnCount').textContent=onCount;$('adOffCount').textContent=optionRows.length-onCount;
-const scoped=adScope==='ALL'?optionRows:optionRows.filter(r=>r.isAdvertised===(adScope==='AD'));
+$('adOnCount').textContent=onCount;$('adOffCount').textContent=optionRows.filter(hasNon).length;
+const scoped=adScope==='ALL'?optionRows:optionRows.filter(r=>adScope==='AD'?r.isAdvertised:hasNon(r));
 const baseRows=isGroupMode?groupedRows:scoped;
 updateKpiCards(baseRows,scoped);
 const query = ($('searchInput').value || '').trim().toLowerCase();
@@ -1800,7 +1816,7 @@ if (currentDeliveryFilter === 'ROCKET' && r.deliveryType !== 'ROCKET') return fa
 if (currentDeliveryFilter === 'FRESH' && r.deliveryType !== 'FRESH') return false;
 
 if (statusFilter === 'ORDER_URGENT' && !r.isUrgent) return false;
-if (statusFilter === 'NOT_WINNER' && r.isWinner) return false;
+if (statusFilter === 'NOT_WINNER' && r.isWinner!==false) return false;
 if (statusFilter === 'RESTOCKED' && !r.isRestocked) return false;
 if (statusFilter === 'ANOMALY_ALL' && r.anomalyType === 'NONE') return false;
 if (statusFilter === 'SURGE_ONLY' && r.anomalyType !== 'SURGE') return false;
@@ -1814,6 +1830,10 @@ return true;
 });
 filtered.sort((a, b) => {
 const dir = currentSort.dir === 'asc' ? 1 : -1;
+if(Object.hasOwn(nonFields,currentSort.key)){
+const x=a.nonStats?.[currentSort.key],y=b.nonStats?.[currentSort.key];
+return x==null?(y==null?0:1):y==null?-1:(x-y)*dir;
+}
 switch (currentSort.key) {
 case 'impressions': case 'clicks': case 'ctr': case 'cvr': case 'adRevenue':
 if(a.adStats?.[currentSort.key]==null)return b.adStats?.[currentSort.key]==null?0:1;
@@ -1847,7 +1867,7 @@ return b.activeVelocity - a.activeVelocity;
 }
 });
 lastDisplayRows = filtered;
-[...Object.keys(adFields),'name', 'price', 'stock', 'velocity', 'dday', 'search', 'gmv', 'ad'].forEach(k => {
+[...Object.keys(nonFields),...Object.keys(adFields),'name', 'price', 'stock', 'velocity', 'dday', 'search', 'gmv', 'ad'].forEach(k => {
 const el = $(`sort_${k}`);
 if (!el) return;
 el.textContent = currentSort.key === k ? (currentSort.dir === 'asc' ? '▲' : '▼') : '';
@@ -1866,8 +1886,9 @@ const isGroupMode = adScope==='ALL' && appSettings.groupByStock !== false;
 const total = baseRows.length;
 const soldOut = baseRows.filter(r => r.isSoldOut).length;
 const urgent = baseRows.filter(r => r.isUrgent).length;
-const nonWinner = baseRows.filter(r => !r.isWinner).length;
-const winnerCount = total - nonWinner;
+const nonWinner = baseRows.filter(r => r.isWinner===false).length;
+const winnerCount=baseRows.filter(r=>r.isWinner===true).length;
+const unknown=total-winnerCount-nonWinner;
 const winnerPct = total > 0 ? Math.round((winnerCount / total) * 100) : 0;
 const restock = baseRows.filter(r => r.isRestocked).length;
 const adCount = baseRows.filter(r => r.isAdvertised).length;
@@ -1883,22 +1904,13 @@ $('kpiTotalSubText').textContent = isGroupMode
 : '개별 옵션 ID 기준 표시 중';
 $('kpiUrgentCount').textContent = urgent;
 $('kpiNonWinnerCount').textContent = nonWinner;
-$('kpiWinnerShareText').textContent = `위너 선정: ${winnerCount}개 (점유율 ${winnerPct}%)`;
+$('kpiWinnerShareText').textContent = unknown?`선정 ${winnerCount} · 미확인 ${unknown}`:`위너 선정 ${winnerCount}개 (${winnerPct}%)`;
 $('kpiRestockCount').textContent = restock;
 $('kpiAnomalyTotal').textContent = anomalyTotal;
-$('kpiAnomalySubText').textContent = `🔥 급증 ${surgeCount}개 · 📉 급감 ${dropCount}개`;
+$('kpiAnomalySubText').textContent = `급증 ${surgeCount}개 · 급감 ${dropCount}개`;
 
 $('chipSurgeCount').textContent = `(${surgeCount})`;
 $('chipDropCount').textContent = `(${dropCount})`;
-const banner = $('anomalyBriefingBanner');
-if (anomalyTotal > 0 && anomalyBriefingDismissedForDate !== activeDate) {
-$('bannerSurgeCount').textContent = surgeCount;
-$('bannerDropCount').textContent = dropCount;
-$('anomalyBriefingText').innerHTML = `최근 3일 평균 출고속도가 직전 7일 대비 크게 변동됨: <strong class="text-rose-700">🔥 급증 ${surgeCount}개</strong> · <strong class="text-indigo-700">📉 급감 ${dropCount}개</strong>`;
-banner.classList.remove('hidden');
-} else {
-banner.classList.add('hidden');
-}
 }
 window.toggleExpandGroup = function(groupKey, ev) {
 if (ev) ev.stopPropagation();
@@ -1913,7 +1925,7 @@ safeLucideIcons();
 function renderDashboardRows(rows) {
 const tbody = $('dashboardTableBody');
 if (rows.length === 0) {
-tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?9:10}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?13:10}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
 return;
 }
 const htmlParts = [];
@@ -1922,13 +1934,13 @@ const isGroup = Boolean(r.isGroupParent);
 const isExpanded = isGroup && expandedGroupKeys.has(r.groupKey);
 let delivBadge = `<span class="uniform-badge bg-slate-100 text-slate-400 border-slate-200">미지정</span>`;
 if (r.deliveryType === 'ROCKET') {
-delivBadge = `<span class="uniform-badge bg-sky-50 text-sky-700 border-sky-200">🚀 로켓</span>`;
+delivBadge = `<span class="uniform-badge bg-sky-50 text-sky-700 border-sky-200">로켓</span>`;
 } else if (r.deliveryType === 'FRESH') {
-delivBadge = `<span class="uniform-badge bg-emerald-50 text-emerald-700 border-emerald-200">🌿 프레시</span>`;
+delivBadge = `<span class="uniform-badge bg-emerald-50 text-emerald-700 border-emerald-200">프레시</span>`;
 }
-const winnerBadge = r.isWinner
+const winnerBadge = r.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':r.isWinner
 ? `<span class="uniform-badge bg-blue-50 text-blue-700 border-blue-200">위너 선정</span>`
-: `<span class="uniform-badge bg-amber-100 text-amber-800 border-amber-300">⚠️ 미선정</span>`;
+: `<span class="uniform-badge bg-amber-100 text-amber-800 border-amber-300">미선정</span>`;
 let idOrGroupBadge = '';
 if (isGroup) {
 const packLabels = r.members.length > 3
@@ -1989,10 +2001,10 @@ stockMainHtml = `<span class="text-sm font-extrabold text-slate-900 tabular-nums
 }
 let stockSubHtml = '';
 if (!isGroup && r.sharedGroupSize > 1) {
-stockSubHtml = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">🔗 실물 ${r.sharedPhysicalStock.toLocaleString()}개 공유</span>`;
+stockSubHtml = `<span class="inline-block px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold tabular-nums">실물 ${r.sharedPhysicalStock.toLocaleString()}개 공유</span>`;
 } else if (r.lastInterval) {
 if (r.lastInterval.type === 'RESTOCK') {
-stockSubHtml = `<span class="text-[11px] font-bold text-emerald-600 tabular-nums">📦 +${r.lastInterval.qty.toLocaleString()} 입고 (${r.lastInterval.days}일)</span>`;
+stockSubHtml = `<span class="text-[11px] font-bold text-emerald-600 tabular-nums">+${r.lastInterval.qty.toLocaleString()} 입고 (${r.lastInterval.days}일)</span>`;
 } else if (r.lastInterval.type === 'SOLDOUT') {
 stockSubHtml = `<span class="text-[11px] font-semibold text-rose-400 tabular-nums">품절 유지 (${r.lastInterval.days}일)</span>`;
 } else if (r.lastInterval.qty > 0) {
@@ -2005,9 +2017,9 @@ stockSubHtml = `<span class="text-[10px] text-slate-400">첫 측정일</span>`;
 }
 let anomalyHtml = `<div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">3일 ${r.v3.toFixed(1)}</div>`;
 if (r.anomalyType === 'SURGE') {
-anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">🔥 +${r.anomalyPct}%</span></div>`;
+anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">+${r.anomalyPct}%</span></div>`;
 } else if (r.anomalyType === 'DROP') {
-anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">📉 ${r.anomalyPct}%</span></div>`;
+anomalyHtml = `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-extrabold tabular-nums" title="최근 3일 ${r.v3.toFixed(1)}개/일 vs 평소 ${r.baselineVelocity.toFixed(1)}개/일">${r.anomalyPct}%</span></div>`;
 }
 let ddayBadge = '';
 if (r.isSoldOut) {
@@ -2030,7 +2042,7 @@ if (isGroup) {
 const adMembers = r.members.filter(m => m.isAdvertised);
 if (adMembers.length > 0) {
 const hasWarn = adMembers.some(m => m.adStats && m.adStats.statusWarning);
-const label = adMembers.length > 1 ? `📢 광고 ${adMembers.length}종` : `📢 광고중`;
+const label = adMembers.length > 1 ? `광고 ${adMembers.length}종` : `광고중`;
 adColHtml = `
                             <button type="button" onclick="openAdReportModal('${escHtml(adMembers[0].id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
                                 <span>${label}</span>
@@ -2042,7 +2054,7 @@ adColHtml = `
 const hasWarn = Boolean(r.adStats && r.adStats.statusWarning);
 adColHtml = `
                         <button type="button" onclick="openAdReportModal('${escHtml(r.id)}')" class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap" title="클릭하여 광고 노출·클릭·전환 성과 리포트 보기">
-                            <span>📢 광고중</span>
+                            <span>광고중</span>
                             ${hasWarn ? `<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>` : ''}
                         </button>
                     `;
@@ -2062,7 +2074,7 @@ htmlParts.push(`
                                         <span class="font-extrabold text-slate-900 text-[13px] truncate min-w-0" title="${escHtml(r.originalName)}">${escHtml(r.name)}</span>
                                         ${r.memo ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold shrink-0 max-w-[90px] truncate" title="${escHtml(r.memo)}">📝 ${escHtml(r.memo)}</span>` : ''}
                                     </div>
-                                    <div class="flex items-center gap-1 mt-1.5 flex-wrap">
+                                    <div class="productChips">
                                         ${delivBadge}
                                         ${winnerBadge}
                                         ${idOrGroupBadge}
@@ -2091,7 +2103,7 @@ ${adScope==='AD'?`                        <td class="py-2.5 px-2 text-right whit
                         <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
                             <div>${ddayBadge}</div>
                             <div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">리드 ${r.leadTime}일</div>
-                        </td>
+                        </td>${adScope==='NON'?nonCells(r):`
                         <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
                             <div class="text-[11px] tabular-nums mb-0.5">${trailStr}</div>
                             <div class="flex justify-center">${sparklineSvg}</div>
@@ -2103,7 +2115,7 @@ ${adScope==='AD'?`                        <td class="py-2.5 px-2 text-right whit
                         <td class="py-2.5 px-2 text-right whitespace-nowrap">
                             <div class="text-xs font-extrabold text-slate-900 tabular-nums">${r.gmv > 0 ? r.gmv.toLocaleString() + '원' : '0원'}</div>
                             <div class="text-[10px] text-slate-400 tabular-nums">전환 ${r.cvr}%</div>
-                        </td>`}
+                        </td>`}`}
 
 ${adScope==='NON'?'':`                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap" onclick="event.stopPropagation()">
                             ${adColHtml}
@@ -2116,7 +2128,7 @@ if (isExpanded) {
 r.members.forEach((m, mIdx) => {
 const isLastChild = mIdx === r.members.length - 1;
 const optPackBadge = `${m.rawPackQty}개입`;
-const mWinBadge = m.isWinner
+const mWinBadge = m.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':m.isWinner
 ? `<span class="uniform-badge bg-blue-50 text-blue-700 border-blue-200">위너</span>`
 : `<span class="uniform-badge bg-amber-100 text-amber-800 border-amber-300">미선정</span>`;
 const mIdBtn = `<button type="button" onclick="event.stopPropagation(); copyTextToClipboard('${escHtml(m.id)}', '옵션 ID')" class="uniform-badge bg-white hover:bg-slate-200 text-slate-700 border-slate-300 tabular-nums cursor-pointer" title="클릭하여 숫자 ID 복사">${escHtml(m.id)}</button>`;
@@ -2126,9 +2138,9 @@ const mLinkBtn = m.productUrl
 const optStockLabel = m.isSoldOut
 ? '품절 (0개)'
 : (m.multiplier > 1 ? `환산 ${m.stock.toLocaleString()}세트` : `${m.stock.toLocaleString()}개`);
-const optVelSub = `<div class="text-[10px] text-sky-700 font-bold tabular-nums" title="공유 재고이므로 전체 옵션이 실물 ${r.activeVelocity.toFixed(1)}개/일 출고 속도를 공유하며, 매출 역산 기준 이 옵션의 기여 비중은 ${m.consumptionSharePct || 0}%입니다">🔗 실물 ${r.activeVelocity.toFixed(1)}개/일 공유 (비중 ${m.consumptionSharePct || 0}%)</div>`;
+const optVelSub = `<div class="text-[10px] text-sky-700 font-bold tabular-nums" title="공유 재고이므로 전체 옵션이 실물 ${r.activeVelocity.toFixed(1)}개/일 출고 속도를 공유하며, 매출 역산 기준 이 옵션의 기여 비중은 ${m.consumptionSharePct || 0}%입니다">실물 ${r.activeVelocity.toFixed(1)}개/일 공유 (비중 ${m.consumptionSharePct || 0}%)</div>`;
 const mAdColHtml = m.isAdvertised
-? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"><span>📢 광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
+? `<button type="button" onclick="openAdReportModal('${escHtml(m.id)}')" class="inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"><span>광고중</span>${m.adStats && m.adStats.statusWarning ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-black">!</span>' : ''}</button>`
 : `<span class="text-[11px] text-slate-300">-</span>`;
 htmlParts.push(`
                             <tr onclick="openProductDetail('${escHtml(m.id)}')" class="bg-slate-50/90 hover:bg-blue-50/50 transition-colors cursor-pointer ${isLastChild ? 'border-b-2 border-slate-200' : ''}">
@@ -2216,12 +2228,12 @@ sel.value = 'ALL';
 } else {
 if (!Array.from(sel.options).some(o => o.value === targetVal)) {
 const labels = {
-ORDER_URGENT: '🚨 발주 시급 (리드타임 내)',
-NOT_WINNER: '⚠️ 아이템 위너 미선정',
-RESTOCKED: '📦 최근 추가 입고 발생',
-ANOMALY_ALL: '⚡ 판매 급증·급감 전체',
-SURGE_ONLY: '🔥 판매 급증 상품만',
-DROP_ONLY: '📉 판매 급감 상품만'
+ORDER_URGENT: '발주 시급 (리드타임 내)',
+NOT_WINNER: '아이템 위너 미선정',
+RESTOCKED: '최근 추가 입고 발생',
+ANOMALY_ALL: '판매 급증·급감 전체',
+SURGE_ONLY: '판매 급증 상품만',
+DROP_ONLY: '판매 급감 상품만'
 };
 const opt = document.createElement('option');
 opt.value = targetVal;
@@ -2244,10 +2256,7 @@ el.className = (k === type)
 refreshAllUI();
 };
 
-window.dismissAnomalyBriefing = function() {
-anomalyBriefingDismissedForDate = activeDate;
-$('anomalyBriefingBanner').classList.add('hidden');
-};
+
 window.resetAllDashboardFilters = function() {
 $('searchInput').value = '';
 $('btnClearSearch').classList.add('hidden');
@@ -2289,6 +2298,8 @@ setCardRing('kpiCardWinner', val === 'NOT_WINNER', 'ring-amber-500');
 setCardRing('kpiCardRestock', val === 'RESTOCKED', 'ring-emerald-500');
 setCardRing('kpiCardAnomaly', ['ANOMALY_ALL', 'SURGE_ONLY', 'DROP_ONLY'].includes(val), 'ring-indigo-500');
 
+$('chipFilterSurge').setAttribute('aria-pressed',String(val==='SURGE_ONLY'));
+$('chipFilterDrop').setAttribute('aria-pressed',String(val==='DROP_ONLY'));
 const surgeChip = $('chipFilterSurge');
 if (surgeChip) {
 surgeChip.className = (val === 'SURGE_ONLY')
@@ -2369,7 +2380,7 @@ if (row.isSoldOut || row.isUrgent) {
 const dTxt = row.isSoldOut ? '현재 품절 상태' : `품절 임박 (D-${row.dday} / 리드타임 ${row.leadTime}일)`;
 alerts.push(`
                     <div class="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-800 flex items-center gap-2 font-bold">
-                        <span>🚨</span>
+                        <span></span>
                         <span>재고 주의 (${dTxt}): 품절 전 긴급 발주 또는 광고 예산 조절을 권장합니다.</span>
                     </div>
                 `);
@@ -2392,7 +2403,7 @@ signals: []
 };
 if (ad.statusWarning || (ad.signals && ad.signals.length > 0)) {
 const warnTag = ad.statusWarning
-? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 font-extrabold">⚠️ ${escHtml(ad.statusWarning)}</span>`
+? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 font-extrabold">${escHtml(ad.statusWarning)}</span>`
 : '';
 const sigTags = (ad.signals || []).map(s =>
 `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-bold">✨ ${escHtml(s)}</span>`
@@ -2491,17 +2502,17 @@ thumbBox.innerHTML = row.imageUrl
 ? `<img src="${escHtml(row.imageUrl)}" alt="" class="w-[52px] h-[52px] max-w-[52px] max-h-[52px] object-cover" onerror="this.style.display='none'">`
 : `<i data-lucide="${isGroup ? 'boxes' : 'package'}" class="w-6 h-6 text-slate-300"></i>`;
 const delivBadge = row.deliveryType === 'ROCKET'
-? `<span class="detail-badge bg-sky-50 text-sky-700 border-sky-200">🚀 로켓배송</span>`
+? `<span class="detail-badge bg-sky-50 text-sky-700 border-sky-200">로켓배송</span>`
 : (row.deliveryType === 'FRESH'
-? `<span class="detail-badge bg-emerald-50 text-emerald-700 border-emerald-200">🌿 로켓프레시</span>`
+? `<span class="detail-badge bg-emerald-50 text-emerald-700 border-emerald-200">로켓프레시</span>`
 : `<span class="detail-badge bg-slate-100 text-slate-500 border-slate-200">배송 미지정</span>`);
-const winnerBadge = row.isWinner
+const winnerBadge = row.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':row.isWinner
 ? `<span class="detail-badge bg-blue-50 text-blue-700 border-blue-200">위너 선정</span>`
-: `<span class="detail-badge bg-amber-100 text-amber-800 border-amber-300">⚠️ 위너 미선정</span>`;
+: `<span class="detail-badge bg-amber-100 text-amber-800 border-amber-300">위너 미선정</span>`;
 let idOrGroupBadge = '';
 let linkBadge = '';
 if (isGroup) {
-idOrGroupBadge = `<span class="detail-badge bg-sky-600 text-white border-sky-700">🔗 실물 공유 (${row.members.length}개 옵션)</span>`;
+idOrGroupBadge = `<span class="detail-badge bg-sky-600 text-white border-sky-700">실물 공유 (${row.members.length}개 옵션)</span>`;
 linkBadge = '';
 } else {
 idOrGroupBadge = `<button type="button" onclick="copyTextToClipboard('${escHtml(row.id)}', '상품 ID')" class="detail-badge bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 tabular-nums cursor-pointer" title="클릭하여 순수 숫자 ID 복사">${escHtml(row.id)}</button>`;
@@ -2510,7 +2521,7 @@ linkBadge = row.productUrl
 : `<span class="detail-badge bg-slate-50 text-slate-400 border-slate-200">링크 미등록</span>`;
 }
 const adBadge = (!isGroup && row.isAdvertised)
-? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(row.id)}')" class="detail-badge bg-purple-600 hover:bg-purple-700 text-white border-purple-700 cursor-pointer">📢 광고중 성과 ↗</button>`
+? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(row.id)}')" class="detail-badge bg-purple-600 hover:bg-purple-700 text-white border-purple-700 cursor-pointer">광고중 성과 ↗</button>`
 : '';
 $('detailBadgeRow').innerHTML = `${idOrGroupBadge}${delivBadge}${winnerBadge}${linkBadge}${adBadge}`;
 $('detailProductName').textContent = isGroup
@@ -2522,7 +2533,7 @@ const surgeDday = row.v3 > 0 ? Math.floor(row.stock / row.v3) : null;
 anomalyBox.className = 'rounded-xl p-3 border bg-rose-50 border-rose-200 text-rose-900 text-xs';
 anomalyBox.innerHTML = `
                     <div class="font-extrabold flex items-center gap-1.5">
-                        <span>🔥 판매 속도 급증 감지 (+${row.anomalyPct}%)</span>
+                        <span>판매 속도 급증 감지 (+${row.anomalyPct}%)</span>
                     </div>
                     <p class="mt-1 text-rose-800">
                         최근 3일 평균 출고속도가 <strong>${row.v3.toFixed(1)}개/일</strong>로 평소 기준선(${row.baselineVelocity.toFixed(1)}개/일)보다 급증했습니다.
@@ -2534,7 +2545,7 @@ anomalyBox.classList.remove('hidden');
 anomalyBox.className = 'rounded-xl p-3 border bg-indigo-50 border-indigo-200 text-indigo-900 text-xs';
 anomalyBox.innerHTML = `
                     <div class="font-extrabold flex items-center gap-1.5">
-                        <span>📉 판매 속도 급감 감지 (${row.anomalyPct}%)</span>
+                        <span>판매 속도 급감 감지 (${row.anomalyPct}%)</span>
                     </div>
                     <p class="mt-1 text-indigo-800">
                         최근 3일 평균 출고속도가 <strong>${row.v3.toFixed(1)}개/일</strong>로 평소 기준선(${row.baselineVelocity.toFixed(1)}개/일) 대비 하락했습니다.
@@ -2597,7 +2608,7 @@ return `
                                 <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
                                 <span class="font-extrabold text-slate-800 shrink-0">${m.rawPackQty}개입</span>
                                 <button type="button" onclick="copyTextToClipboard('${escHtml(m.id)}', '옵션 ID')" class="text-[10px] text-slate-400 hover:text-blue-600 tabular-nums cursor-pointer">(${escHtml(m.id)})</button>
-                                ${m.isAdvertised ? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(m.id)}')" class="px-1 py-0.5 rounded bg-purple-100 text-purple-700 text-[9px] font-extrabold cursor-pointer">📢광고</button>` : ''}
+                                ${m.isAdvertised ? `<button type="button" onclick="closeDetailModal(); openAdReportModal('${escHtml(m.id)}')" class="px-1 py-0.5 rounded bg-purple-100 text-purple-700 text-[9px] font-extrabold cursor-pointer">광고</button>` : ''}
                             </div>
                             <div class="text-right shrink-0 tabular-nums">
                                 <span class="font-bold text-slate-700">${convText}</span>
@@ -2643,10 +2654,10 @@ memoInput.value = meta.memo || '';
 memoInput.placeholder = '발주 주기, 최소발주수량(MOQ), 특이사항 입력...';
 memoInput.dataset.mixed = '0';
 }
-$('detailChartTitle').textContent = isGroup ? '📈 실물 보유 재고량 & 통합 출고량 추이' : '📈 재고량 & 추정 판매량 추이';
+$('detailChartTitle').textContent = isGroup ? '실물 보유 재고량 & 통합 출고량 추이' : '재고량 & 추정 판매량 추이';
 $('detailHistoryHint').innerHTML = isGroup
-? `💡 실물 재고 통합 추이입니다. 개별 날짜 재고 숫자 보정은 하위 옵션을 클릭해 수정할 수 있습니다.`
-: `💡 <strong>당시 재고량</strong> 숫자를 클릭하면 오타/누락 수량을 직접 수정할 수 있습니다.`;
+? `실물 재고 통합 추이입니다. 개별 날짜 재고 숫자 보정은 하위 옵션을 클릭해 수정할 수 있습니다.`
+: `<strong>당시 재고량</strong> 숫자를 클릭하면 오타/누락 수량을 직접 수정할 수 있습니다.`;
 recalcDetailOrderQty();
 renderDetailChart(row);
 renderDetailHistoryTable(row);
@@ -2794,7 +2805,7 @@ if (older) {
 const days = diffDays(older.date, p.date);
 const diff = p.stock - older.stock;
 if (diff > 0) {
-deltaHtml = `<span class="font-bold text-emerald-600 tabular-nums">📦 +${diff.toLocaleString()} 입고 (${days}일)</span>`;
+deltaHtml = `<span class="font-bold text-emerald-600 tabular-nums">+${diff.toLocaleString()} 입고 (${days}일)</span>`;
 velHtml = `<span class="text-slate-400">입고구간</span>`;
 } else if (older.stock === 0 && p.stock === 0) {
 deltaHtml = `<span class="text-rose-400 font-semibold">품절 유지 (${days}일)</span>`;
@@ -2804,7 +2815,7 @@ const sold = Math.abs(diff);
 const ivInfo = __ivMap[p.date] || null;
 const dAttr = String(p.date || "").replace(/"/g, "&quot;");
 if (ivInfo && (ivInfo.type === "TRANSFER" || ivInfo.type === "OUTLIER" || ivInfo.type === "MANUAL_EXCLUDE")) {
-const tagTxt = ivInfo.type === "TRANSFER" ? "🚚 이고추정" : (ivInfo.type === "OUTLIER" ? "⚡ 이상치" : "수동제외");
+const tagTxt = ivInfo.type === "TRANSFER" ? "이고추정" : (ivInfo.type === "OUTLIER" ? "이상치" : "수동제외");
 const tagCls = ivInfo.type === "MANUAL_EXCLUDE" ? "bg-slate-200 text-slate-600" : "bg-amber-100 text-amber-800 border border-amber-200";
 const actMode = ivInfo.type === "MANUAL_EXCLUDE" ? "RESET" : "INCLUDE";
 const actLabel = ivInfo.type === "MANUAL_EXCLUDE" ? "복원" : "포함";
@@ -2821,11 +2832,11 @@ deltaHtml = `<span class="text-slate-400">0개 (${days}일)</span>`;
 velHtml = `<span class="text-slate-500 tabular-nums">0.0개/일</span>`;
 }
 }
-const winTag = p.isWinner
+const winTag = p.isWinner===null?'<span class="uniform-badge">위너 미확인</span>':p.isWinner
 ? `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">위너</span>`
 : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">미선정</span>`;
 const adTag = p.isAdvertised
-? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 text-[10px] font-extrabold ml-1">📢 광고중</span>`
+? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 text-[10px] font-extrabold ml-1">광고중</span>`
 : '';
 const stockCellHtml = isGroup
 ? `<span class="font-extrabold text-slate-900 tabular-nums">실물 ${p.stock.toLocaleString()}개</span>`
@@ -2903,7 +2914,8 @@ window.switchMainTab = function(tabName){
  currentMainTab=tabName;
  $('viewDashboard').classList.toggle('hidden',tabName!=='dashboard');
  $('viewProducts').classList.toggle('hidden',tabName!=='products');
- $('adSettings').classList.toggle('hidden',tabName!=='settings');
+ $('summaryToggle').hidden=tabName!=='dashboard';
+$('railTools').hidden=tabName!=='dashboard';$('railShortcut').hidden=tabName!=='dashboard';
  if(tabName==='dashboard')refreshAllUI();
  if(tabName==='products')renderProductManagerTable();
 
@@ -2969,7 +2981,7 @@ const list = getAllMasterProducts();
 const q = ($('pmSearchInput')?.value || '').trim().toLowerCase();
 const f = $('pmFilterSelect')?.value || 'ALL';
 const filtered = list.filter(p => {
-if(pmStatus!=='ALL'&&pmState(p.id)!==pmStatus)return false;
+if(pmStatus!=='ALL'&&pmState(p.id)!==pmStatus&&!(pmState(p.id)==='BOTH'&&pmStatus!=='NA'))return false;
 if (q) {
 const hay = `${p.originalName} ${p.alias} ${p.stockGroup} ${p.autoDisplayBase} ${p.id} ${p.memo}`.toLowerCase();
 if (!hay.includes(q)) return false;
@@ -2989,7 +3001,7 @@ return;
 }
 tbody.innerHTML = filtered.map(p => {
 const sharedBadge = p.groupMemberCount > 1
-? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold">🔗 ${p.groupMemberCount}종 공유중</span>`
+? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-extrabold">${p.groupMemberCount}종 공유중</span>`
 : '';
 return `
                     <tr data-pm-id="${escHtml(p.id)}" class="${p.hidden ? 'bg-slate-50/70 opacity-70' : 'hover:bg-slate-50'}">
@@ -3000,7 +3012,7 @@ return `
                         </td>
                         <td class="py-2 px-3 min-w-[340px] max-w-[420px]">
                             <div class="font-bold text-slate-900 leading-snug break-keep">${escHtml(p.originalName)}</div>
-                            <div class="flex items-center gap-1.5 mt-1 flex-wrap"><span class="ad-state" data-kind="${pmState(p.id)}">${({AD:'광고 중',NON:'미광고',NA:'자료 없음'})[pmState(p.id)]}</span>
+                            <div class="flex items-center gap-1.5 mt-1 flex-wrap"><span class="ad-state" data-kind="${pmState(p.id)}">${({AD:'광고 중',NON:'미광고',NA:'자료 없음',BOTH:'광고 중 · 미광고'})[pmState(p.id)]}</span>
                                 <button type="button" onclick="copyTextToClipboard('${escHtml(p.id)}', '상품 ID')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold tabular-nums cursor-pointer" title="클릭하여 숫자 ID 복사">${escHtml(p.id)}</button>
                                 ${sharedBadge}
                                 ${p.productUrl ? `<a href="${escHtml(p.productUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 text-[10px] font-bold">쿠팡 ↗</a>` : ''}
@@ -3018,8 +3030,8 @@ return `
                         <td class="py-2 px-2.5">
                             <select data-field="deliveryType" class="w-full bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-bold text-slate-700">
                                 <option value="" ${p.deliveryType === '' ? 'selected' : ''}>미지정</option>
-                                <option value="ROCKET" ${p.deliveryType === 'ROCKET' ? 'selected' : ''}>🚀 로켓배송</option>
-                                <option value="FRESH" ${p.deliveryType === 'FRESH' ? 'selected' : ''}>🌿 로켓프레시</option>
+                                <option value="ROCKET" ${p.deliveryType === 'ROCKET' ? 'selected' : ''}>로켓배송</option>
+                                <option value="FRESH" ${p.deliveryType === 'FRESH' ? 'selected' : ''}>로켓프레시</option>
                             </select>
                         </td>
                         <td class="py-2 px-2.5">
@@ -3101,7 +3113,8 @@ const headers = [
 '판매가', '현재재고(실물)', '직전변동', '일평균출고속도', '품절예상D-Day',
 '리드타임', '30일권장발주량', '검색노출수', '전체매출', '발주메모'
 ];
-if(adScope==='AD')headers.splice(14,2,...Object.values(adFields));
+if(adScope==='NON')headers.splice(14,2,...Object.values(nonFields),'클릭률 추세','전환율 추세');
+if(adScope==='AD')headers.splice(14,2,...Object.values(adFields),'클릭률 추세','전환율 추세','상태 및 추천','매출 상승 신호');
 const csvRows = [headers.map(escCsv).join(',')];
 lastDisplayRows.forEach(r => {
 const need30 = Math.ceil(r.activeVelocity * (30 + r.leadTime));
@@ -3118,8 +3131,8 @@ r.isGroupParent ? `공유그룹(${r.members.length}종)` : '단독상품',
 r.name,
 r.isGroupParent ? r.members.map(m => m.id).join('/') : r.id,
 delivName,
-r.isWinner ? '선정' : '미선정',
-r.isAdvertised ? '광고중' : '미진행',
+r.isWinner===null?'확인 안 됨':r.isWinner ? '선정' : '미선정',
+adScope==='NON'?'미진행':r.isAdvertised ? '광고중' : '미진행',
 r.price,
 r.stock,
 deltaTxt,
@@ -3127,7 +3140,7 @@ r.activeVelocity.toFixed(1),
 r.isSoldOut ? '품절' : (r.dday !== null ? `D-${r.dday}` : '여유'),
 r.leadTime,
 orderQty,
-...(adScope==='AD'?Object.keys(adFields).map(k=>r.adStats?.[k]??''):[r.searchCount,r.gmv]),
+...(adScope==='AD'?[...Object.keys(adFields).map(k=>r.adStats?.[k]??''),r.adStats?.ctrTrend||'',r.adStats?.cvrTrend||'',r.adStats?.statusWarning||'',(r.adStats?.signals||[]).join(' · ')]:adScope==='NON'?[...Object.keys(nonFields).map(k=>r.nonStats?.[k]??''),r.nonStats?.CTRTrend||'',r.nonStats?.CVRTrend||'']:[r.searchCount,r.gmv]),
 
 r.memo
 ].map(escCsv).join(','));
@@ -3384,7 +3397,7 @@ const dateInp = $('targetDateInput');
 dateInp.value = today;
 const updateDateLabels = (val) => {
 $('customDateLabel').textContent = formatFullDate(val);
-$('uploadBtnDateText').textContent = `${formatShortDate(val)} 파일 업로드`;
+$('uploadBtnDateText').textContent = '파일 업로드';
 };
 updateDateLabels(today);
 dateInp.addEventListener('change', (e) => {
@@ -3468,6 +3481,7 @@ showToast('전체 데이터 JSON 백업이 완료되었습니다.', 'success');
 $('restoreJsonInput').addEventListener('change', async (e) => {
 const f = e.target.files && e.target.files[0];
 if (!f) return;
+$('adSettings').close();
 try {
 const obj = JSON.parse(await f.text());
 if (obj && obj.historyDb && obj.historyDb.byDate) {
@@ -3564,7 +3578,7 @@ function sync(animate=false){
  setTrack('pmScope',$('pmScope').querySelector(`[data-status="${pmStatus}"]`),animate)
 }
 function show(view,animate=true){
- const tab=['products','settings'].includes(view)?view:'dashboard';
+ const tab=view==='products'?view:'dashboard';
  const btn=nav.find(b=>b.dataset.view===view);
  nav.forEach(b=>b.setAttribute('aria-current',b===btn?'page':'false'));
  $('adTitle').textContent=btn.getAttribute('aria-label');
@@ -3572,17 +3586,26 @@ function show(view,animate=true){
  if(tab==='dashboard'){
  if(adScope!==view)currentSort=view==='AD'?{key:'adRevenue',dir:'desc'}:{key:'dday',dir:'asc'};
  adScope=shell.dataset.scope=view;
- const metrics=Object.entries(adFields).map(([key,label])=>{
+ const metrics=Object.entries(view==='NON'?nonFields:adFields).map(([key,label])=>{
  const th=document.createElement('th');th.className='ad-value';th.innerHTML=label+` <span id="sort_${key}"></span>`;th.onclick=()=>toggleSort(key);return th
  });
- $('adCols').replaceChildren(...(view==='AD'?[headers[0],headers[1],headers[3],headers[5],...metrics,headers[9]]:headers.slice(0,view==='NON'?9:10)));
+ $('adCols').replaceChildren(...(view==='AD'?[headers[0],headers[1],headers[3],headers[5],...metrics,headers[9]]:view==='NON'?[...headers.slice(0,6),...metrics]:headers));
  $('adHelp').textContent=view==='ALL'?'행을 눌러 상세 내역과 발주 계산기를 확인하세요.':'공유 재고는 옵션 간 중복될 수 있습니다. 발주 전 전체 현황에서 묶어 확인하세요.';
  }
  if(tab==='products')pmStatus=adScope;
  if(animate){switchMainTab(tab);window.scrollTo(0,0);rail.scrollTop=0}
  sync(animate)
 }
-nav.forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-current')!=='page')show(b.dataset.view)});
+const dialog=$('adSettings'),pop=$('railPopup'),tools=$('railTools');
+for(const panel of [dialog,pop])panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}};
+$('railShortcut').onclick=()=>{pop.append(tools);pop.showModal()};
+pop.onclose=()=>$('railShortcut').after(tools);
+tools.addEventListener('click',e=>{if(pop.open&&e.target.closest('#anomalyBriefingBanner button,#dateNavigatorContainer button'))pop.close()},true);
+const summary=$('summaryToggle');
+function summaryView(on){$('adCards').hidden=!on;summary.setAttribute('aria-expanded',String(on))}
+try{summaryView(localStorage.getItem('ad_summary')!=='off')}catch{}
+summary.onclick=()=>{summaryView($('adCards').hidden);try{localStorage.setItem('ad_summary',$('adCards').hidden?'off':'on')}catch{}};
+nav.forEach(b=>b.onclick=()=>{if(b.dataset.view==='settings'){dialog.showModal();return}if(b.getAttribute('aria-current')!=='page')show(b.dataset.view)});
 $('pmScope').onclick=e=>{const b=e.target.closest('button');if(b){pmStatus=b.dataset.status;renderProductManagerTable();sync(true)}};
 $('adDelivery').addEventListener('click',()=>sync(true));$('btnResetFilters').addEventListener('click',()=>sync(true));
 new MutationObserver(()=>sync(true)).observe(root,{attributes:true,attributeFilter:['data-zalnet-pref']});
@@ -3600,7 +3623,7 @@ fold.onclick=()=>{
  shell.classList.add('moving');shell.classList.toggle('folded');clearTimeout(timer);
  timer=setTimeout(()=>shell.classList.remove('moving'),260);layout()
 };
-new ResizeObserver(()=>sync()).observe(rail);
+const watchRail=new ResizeObserver(()=>sync());watchRail.observe(rail);watchRail.observe($('railTools'));watchRail.observe($('adTheme'));
 window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
 new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
@@ -3923,7 +3946,7 @@ wrap.className = "inline-flex items-center gap-1.5 bg-slate-50 border border-sla
 wrap.title = "쿠팡 센터 재고이동(V자 재입고) 및 비정상 이상치 출고일을 평균 판매량 계산에서 자동 제외합니다.";
 wrap.innerHTML =
 '<input type="checkbox" id="addeskAutoTransferChk" class="w-3.5 h-3.5 accent-blue-600 cursor-pointer" ' + (isAutoExcludeEnabled() ? "checked" : "") + ' />' +
-'<span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">🚚 이고·이상치 자동제외</span>';
+'<span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">이고·이상치 자동제외</span>';
 sel.parentElement.insertAdjacentElement("afterend", wrap);
 document.getElementById("addeskAutoTransferChk").addEventListener("change", e => {
 setAutoExcludeEnabled(e.target.checked);
