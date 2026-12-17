@@ -61,7 +61,7 @@ setTimeout(reveal, 700);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdDesk · 광고 관리 v2.13</title>
+<title>AdDesk · 광고 관리 v2.14</title>
 <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
@@ -92,7 +92,8 @@ body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;b
 .ad-nav[aria-current=page]{font-weight:740}
 .ad-nav:not([aria-current=page]):hover,#adFold:hover,.ad-track button:hover{background:var(--hover)!important}
 #adRail svg{width:18px;height:18px;stroke-width:1.8}
-.ad-foot{flex:1;min-height:15px;border-bottom:1px solid var(--line);margin:8px 0}
+#adRail .ad-space{flex:1 0 0}
+.ad-foot{flex:none;height:1px;border-bottom:1px solid var(--line);margin:8px 0}
 #adLens,.ad-marker{position:absolute;pointer-events:none;z-index:-1;border:1px solid var(--rim);background:var(--lens);border-radius:40px;box-shadow:0 4px 13px #29355822,inset 0 1px 1px var(--rim)}
 .ad-track{position:relative;isolation:isolate;display:inline-flex;align-self:center;border-radius:40px;padding:4px;box-shadow:var(--shade);background:var(--panel);max-width:100%;flex-wrap:wrap}
 .ad-track button{display:grid;place-items:center;background:transparent!important;box-shadow:none!important;border-radius:40px!important;height:32px;padding:0 12px!important;font-size:12px;font-weight:650;color:var(--ink)!important}
@@ -236,7 +237,12 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 #railTools #dateNavigatorContainer select{min-width:0}
 #adShell .ad-nav:focus-visible{outline:2px solid var(--accent)}
 </style><style id="ad-report-layout">
-#railTools{gap:17px;margin:18px 0 0}
+#railTools{gap:17px;margin:10px 0 4px}
+@media(max-height:800px){
+ #adRail #railTools{gap:10px;margin:4px 0 0}
+ #adRail #dropZoneBar>div:last-child{margin-top:2px}
+ #adRail .ad-foot{margin:5px 0}
+}
 #railTools #dropZoneBar,#railTools #anomalyBriefingBanner{gap:7px;background:transparent!important}
 #railTools #dropZoneBar h3,#railTools #anomalyBriefingBanner h3,#railTools #dropZoneBar>div:last-child>span:first-child{padding-left:10px;font-size:12px;line-height:19px;font-weight:630;color:var(--muted)!important}
 #railTools #dropZoneBar>div:last-child{margin-top:8px;border:0!important}
@@ -309,6 +315,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 <button class="ad-nav" data-view="ALL" aria-label="전체 현황"><i data-lucide="layout-dashboard"></i><span>전체 현황</span></button>
 <button class="ad-nav" data-view="AD" aria-label="광고 중"><i data-lucide="megaphone"></i><span>광고 중</span><b id="adOnCount">0</b></button>
 <button class="ad-nav" data-view="NON" aria-label="미광고"><i data-lucide="package"></i><span>미광고</span><b id="adOffCount">0</b></button>
+<div class="ad-space" aria-hidden="true"></div>
 <button id="railShortcut" aria-label="업로드 및 판매 이상 감지" title="업로드 및 판매 이상 감지"><i data-lucide="cloud-upload"></i></button>
 <div id="railTools"><div id="dropZoneBar">
 <h3>자료 업로드</h3><div class="flex items-center gap-2 flex-wrap">
