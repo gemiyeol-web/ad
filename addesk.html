@@ -61,7 +61,7 @@ setTimeout(reveal, 700);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdDesk · 광고 관리 v2.15</title>
+<title>AdDesk · 광고 관리 v2.16</title>
 <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
@@ -548,7 +548,7 @@ body{--rise:#c12343;--fall:#145ac2}
 <i data-lucide="package-check" class="w-4 h-4 text-blue-600"></i>
 <span>제품 마스터 리스트 관리</span>
 </h2>
-<p class="text-xs mt-1">입수는 옵션 1세트당 기준 상품 수입니다. 예를 들어 2개입은 2로 입력합니다. 빈칸은 상품명에서 자동으로 읽습니다. 그룹명을 다르게 입력하면 모아보기에서 분리됩니다.</p>
+<p class="text-xs mt-1">재고 배수는 한 세트가 출고될 때 차감되는 재고 수입니다. 3개 묶음이 재고 1개라면 1을 입력하세요. 빈칸에는 자동 적용값이 표시됩니다. 그룹명을 다르게 입력하면 모아보기에서 분리됩니다.</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button type="button" onclick="downloadProductMasterCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
@@ -590,7 +590,7 @@ body{--rise:#c12343;--fall:#145ac2}
 <th class="py-2.5 px-2 text-center w-10">★</th>
 <th class="py-2.5 px-3 min-w-[340px] max-w-[420px]">원본 상품명 / ID / 쿠팡 링크</th>
 <th class="py-2.5 px-2.5 w-44">실물 재고 그룹명 (자동/수동)</th>
-<th class="py-2.5 px-2 text-center w-20 whitespace-nowrap">배수(입수)</th>
+<th class="py-2.5 px-2 text-center w-20 whitespace-nowrap">재고 배수</th>
 <th class="py-2.5 px-2.5 w-28">관리용 별칭</th>
 <th class="py-2.5 px-2.5 w-36 min-w-[138px] whitespace-nowrap">배송 구분</th>
 <th class="py-2.5 px-2.5 w-40">이미지 URL</th>
@@ -1449,6 +1449,9 @@ const autoDisplayBase = templateName
 const autoGroupKey = `AUTO::${deliveryType || 'NONE'}::${templateName}`;
 return { autoGroupKey, autoDisplayBase, autoPackQty };
 }
+// 판매 구성 수와 창고에서 차감하는 재고 단위가 다른 옵션
+const stockUnitDefaults = new Map([['93308597914',1]]);
+function defaultStockUnits(id,pack){return stockUnitDefaults.get(String(id))??pack}
 function resolveProductGroupInfo(id, rawName) {
 const meta = productMetaDb[id] || {};
 const deliv = meta.deliveryType || '';
@@ -1465,7 +1468,7 @@ groupDisplayName,
 autoDisplayBase,
 rawPackQty: autoPackQty,
 manualMult,
-multiplier: manualMult !== null ? manualMult : 1,
+multiplier: manualMult ?? defaultStockUnits(id,autoPackQty),
 isManualGroup: Boolean(manualGroup)
 };
 }
@@ -1691,7 +1694,7 @@ function reportStats(rows,ad){
 function preparePools(rows){
  const families=new Map();
  for(const row of rows){
-   row.multiplier=row.manualMult??row.rawPackQty;
+
    if(!families.has(row.groupKey))families.set(row.groupKey,[]);
    families.get(row.groupKey).push(row);
  }
@@ -1709,9 +1712,9 @@ function preparePools(rows){
 function rateCell(row){
  const combined=row.isGroupParent;
  const other=appSettings.groupByStock!==false&&row.familyCount>(combined?row.members.length:1);
- const hint=other?'전체 '+row.familyRate.toFixed(1)+'개/일':row.anomalyType!=='NONE'?'<span class="'+(row.anomalyPct>0?'rise':'fall')+'">'+(row.anomalyPct>0?'+':'')+row.anomalyPct+'%</span>':combined?row.poolCount+'개 재고 추정':row.multiplier>1?'× '+row.multiplier+'입':'3일 '+row.v3.toFixed(1);
- const unit=combined||row.multiplier===1?'개':'세트';
- const tip=(other?'전체 = 광고 중과 미광고를 합친 일평균 출고 (같은 재고 한 번만 반영)\n':'')+(combined?'독립 재고별 대표 옵션을 입수로 환산해 합산':'해당 옵션의 재고 감소 추정치')+'\n'+row.familyInfo;
+ const hint=other?'전체 '+row.familyRate.toFixed(1)+'개/일':row.anomalyType!=='NONE'?'<span class="'+(row.anomalyPct>0?'rise':'fall')+'">'+(row.anomalyPct>0?'+':'')+row.anomalyPct+'%</span>':combined?row.poolCount+'개 재고 추정':row.rawPackQty>1&&row.multiplier===1?row.rawPackQty+'개입 = 재고 1':row.multiplier>1?'재고 × '+row.multiplier:'3일 '+row.v3.toFixed(1);
+ const unit=combined||row.rawPackQty===1?'개':'세트';
+ const tip=(!combined?row.rawPackQty+'개입 1세트 = 재고 '+row.multiplier+'개\n':'')+(other?'전체 = 광고 중과 미광고를 합친 일평균 출고 (같은 재고 한 번만 반영)\n':'')+(combined?'독립 재고별 대표 옵션을 입수로 환산해 합산':'해당 옵션의 재고 감소 추정치')+'\n'+row.familyInfo;
  return '<td class="ad-value" title="'+escHtml(tip)+'"><strong>'+row.activeVelocity.toFixed(1)+unit+'/일</strong><small>'+hint+'</small></td>';
 }
 
@@ -2054,7 +2057,7 @@ el.textContent = currentSort.key === k ? (currentSort.dir === 'asc' ? '▲' : '�
 $('visibleCountLabel').textContent = `${filtered.length}${isGroupMode ? '품목' : '개'}`;
 const firstDate = datesUpToActive[0];
 $('activeDateRangeHint').textContent = datesUpToActive.length > 1
-? `${formatShortDate(firstDate)} ~ ${formatShortDate(activeDate)} (${datesUpToActive.length}일 누적 · ${isGroupMode ? '실물 재고 통합 기준' : '개별 옵션 기준'})`
+? `${formatShortDate(firstDate)} ~ ${formatShortDate(activeDate)} (${datesUpToActive.length}일 누적 · ${isGroupMode ? '재고 단위 합산 기준' : '개별 옵션 기준'})`
 : `${formatFullDate(activeDate)} 단일 스냅샷`;
 const periods=new Set(scoped.map(m=>(adScope==='AD'?m.adStats:m.nonStats)?.period||'기간 미확인'));
 $('adHelp').textContent='재고 기준 '+activeDate+' · 출고는 재고 감소 추정치 · '+(adScope==='AD'?'광고':'매출')+' 집계 '+([...periods].join(' / ')||'자료 없음');
@@ -3143,7 +3146,7 @@ Object.values(byGrp).forEach(members => {
 const baseUnit = members.length > 1 ? gcdArray(members.map(x => x.rawPackQty)) : members[0].rawPackQty;
 members.forEach(x => {
 x.groupMemberCount = members.length;
-x.autoMult=x.rawPackQty;
+x.autoMult=defaultStockUnits(x.id,x.rawPackQty);
 });
 });
 return list;
@@ -3194,7 +3197,7 @@ return `
                             <input type="text" data-field="stockGroup" value="${escHtml(p.stockGroup)}" placeholder="${escHtml(p.autoDisplayBase)}" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium text-slate-800" title="비워두면 자동 인식 그룹(${escHtml(p.autoDisplayBase)})으로 묶입니다">
                         </td>
                         <td class="py-2 px-2 text-center">
-                            <input type="number" min="1" title="옵션 1세트당 기준 상품 수 · 빈칸이면 자동" data-field="packMultiplier" value="${escHtml(p.packMultiplier)}" placeholder="${p.autoMult}" class="w-16 text-center bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-extrabold text-slate-800 tabular-nums" title="세트 1개 판매 시 차감되는 실물 낱개 수량">
+                            <input type="number" min="1" title="1세트 출고 시 차감 재고 · 빈칸이면 자동" data-field="packMultiplier" value="${escHtml(p.packMultiplier)}" placeholder="${p.autoMult}" class="w-16 text-center bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-extrabold text-slate-800 tabular-nums" title="세트 1개 판매 시 차감되는 실물 낱개 수량">
                         </td>
                         <td class="py-2 px-2.5">
                             <input type="text" data-field="alias" value="${escHtml(p.alias)}" placeholder="별칭 입력" class="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium text-slate-800">
