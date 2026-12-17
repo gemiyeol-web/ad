@@ -61,7 +61,7 @@ setTimeout(reveal, 700);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdDesk · 광고 관리 v2.12</title>
+<title>AdDesk · 광고 관리 v2.13</title>
 <link id="zalnet-font-pretendard" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link id="zalnet-font-jbmono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
@@ -113,7 +113,7 @@ body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;b
 #dropZoneBar.border-blue-500{outline:2px dashed var(--accent)}
 #viewDashboard>.flex>div.flex-1{flex-basis:640px!important}
 #viewDashboard>.flex>div,#viewProducts>.flex>div{gap:8px!important}
-#viewDashboard table{min-width:1180px!important}
+
 #viewProducts table{min-width:1540px}
 #viewDashboard table th:nth-child(2){width:auto}
 body table tr,body .fixed .bg-slate-50{background:transparent!important}
@@ -130,7 +130,7 @@ body input::placeholder{color:var(--muted)!important}
 body :is(main,.fixed) :is(button.inline-flex,label[for],#adSettings button,#btnToggleGroupMode,#anomalyBriefingBanner button:not(:last-child),[onclick*="openAdReportModal"]){background:var(--face)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important;min-height:34px;border-radius:40px!important;padding-inline:12px!important;cursor:pointer;justify-content:center}
 body :is(main,.fixed) :is(button,label[for]):hover{filter:brightness(1.06)}
 #btnResetAllData{color:#d83256!important}
-body :is(main,.fixed) :is(label[for=fileUploadInput],#btnToggleGroupMode.bg-slate-800,button.bg-blue-600,button.bg-indigo-600,button.bg-rose-600){background:linear-gradient(120deg,#8157ef,#6133c2)!important;color:white!important}
+body :is(main,.fixed) :is(#btnToggleGroupMode.bg-slate-800,button.bg-blue-600,button.bg-indigo-600,button.bg-rose-600){background:linear-gradient(120deg,#8157ef,#6133c2)!important;color:white!important}
 body :is(main,.fixed) :is(.bg-slate-50,.bg-slate-100):not(button){background:var(--panel)!important;border-color:var(--line)!important;border-radius:12px}
 .dark body :is(main,.fixed) :is([class*=text-slate-],[class*=text-gray-],.text-blue-700,.text-purple-700,.text-blue-600,.text-rose-600,.text-emerald-600,.text-amber-700){color:var(--ink)!important}
 .dark body :is(main,.fixed) :is(.bg-white,[class*="bg-"][class*="-50"],[class*="bg-"][class*="-100"]):not(button){background:#202c47!important;color:var(--ink)!important;border-color:var(--line)!important}
@@ -146,7 +146,7 @@ body :is(main,.fixed) :is(.bg-slate-50,.bg-slate-100):not(button){background:var
 #adShell .ad-track button{display:flex;align-items:center;justify-content:center}
 #viewDashboard .ad-track,#pmScope{font-size:12px}
 #viewDashboard .ad-track button{font-size:12px}
-#adShell :is(#chipFilterSurge.bg-rose-600,#chipFilterDrop.bg-indigo-600,#btnToggleGroupMode.bg-blue-600,label[for=fileUploadInput]){background:linear-gradient(135deg,#8854ed,#5f32c9)!important;color:white!important}
+#adShell #btnToggleGroupMode.bg-blue-600{background:var(--lens)!important;color:var(--accent)!important}
 #viewDashboard .grid>div{padding:12px}
 #viewDashboard .grid>div.ring-2{outline:1px solid var(--accent)}
 #adSettings.hidden{display:none}
@@ -210,10 +210,6 @@ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height
 #viewDashboard #adGrid .ad-value small{display:block;font-size:10px;color:var(--muted);font-weight:500;white-space:normal}
 #viewDashboard #adGrid td [class*=bg-]:not(img){background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;border-radius:12px}
 #viewDashboard #adGrid td [class*=text-blue],#viewDashboard #adGrid td [class*=text-emerald]{color:var(--ink)!important}
-#adShell[data-scope=NON] #adGrid{min-width:1580px!important}
-#adShell[data-scope=NON] #adGrid th.ad-value{width:98px}
-#adShell[data-scope=NON] #adGrid th:nth-last-child(2){width:135px}
-#adShell:not([data-scope=NON]) #adGrid{min-width:1270px!important}
 body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(28px);border:1px solid var(--rim)}
 body dialog#railPopup{width:min(310px,92vw)}
 .dark body dialog:is(#adSettings,#railPopup){background:#17253dec!important}
@@ -239,6 +235,69 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 #railTools #anomalyBriefingBanner button{font-size:12px}
 #railTools #dateNavigatorContainer select{min-width:0}
 #adShell .ad-nav:focus-visible{outline:2px solid var(--accent)}
+</style><style id="ad-report-layout">
+#railTools{gap:17px;margin:18px 0 0}
+#railTools #dropZoneBar,#railTools #anomalyBriefingBanner{gap:7px;background:transparent!important}
+#railTools #dropZoneBar h3,#railTools #anomalyBriefingBanner h3,#railTools #dropZoneBar>div:last-child>span:first-child{padding-left:10px;font-size:12px;line-height:19px;font-weight:630;color:var(--muted)!important}
+#railTools #dropZoneBar>div:last-child{margin-top:8px;border:0!important}
+#railTools #dropZoneBar .relative,#railTools #dropZoneBar label[for],#railTools #anomalyBriefingBanner button{box-sizing:border-box;height:34px;gap:6px;font-size:12px;color:var(--ink)!important;background:var(--face)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important}
+#railTools #dropZoneBar .relative{background:var(--panel)!important;box-shadow:none!important;border-radius:12px}
+#railTools #dropZoneBar .relative :is(span,svg),#railTools #dropZoneBar label[for] :is(span,svg){color:var(--ink)!important;font-weight:640}
+#railTools #dropZoneBar label[for]:hover,#railTools #anomalyBriefingBanner button:is(:hover,[aria-pressed=true]){background:var(--lens)!important;color:var(--accent)!important}
+#railTools #anomalyBriefingBanner button[aria-pressed=true]{outline:1px solid var(--accent)}
+#railTools #dropZoneBar svg,#railTools #anomalyBriefingBanner svg{width:15px;height:15px;margin:0;flex:none}
+#railTools #anomalyBriefingBanner button span[id],#railTools #dbCountBadge{font-size:11px;border-radius:20px;min-width:17px;text-align:center;background:var(--panel);padding:1px 4px;color:var(--ink)!important}
+#railTools #dateNavigatorContainer{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;gap:4px;align-items:center}
+#railTools #dateNavigatorContainer select{grid-area:1/2/2/3;height:32px;padding:0 2px!important;text-align:center;color:var(--ink)!important;font-size:12px;font-weight:630}
+#railTools #dateNavigatorContainer button:first-of-type{grid-area:1/1/2/2}
+#railTools #dateNavigatorContainer button:nth-of-type(2){grid-area:1/3/2/4}
+#railTools #dateNavigatorContainer button:last-child{grid-area:2/3/3/4;width:28px;height:25px;background:transparent!important;color:var(--muted)!important;border:none;box-shadow:none}
+#railTools #dateNavigatorContainer button:last-child:hover{color:#d64d54!important;background:var(--hover)!important}
+#railTools #dateNavigatorContainer .ad-day-count{grid-area:2/1/3/3;padding:0 10px;text-align:left;font-size:11px;font-weight:580}
+.ad-day-count:before{content:"저장된 옵션  "}
+#railTools #dateNavigatorContainer button{height:28px;color:var(--ink)!important}
+#railTools #dropZoneBar label:focus-visible{outline:2px solid var(--accent)}
+#viewDashboard .overflow-x-auto:has(>#adGrid){container-type:inline-size}
+#adShell #viewDashboard #adGrid{--product-width:clamp(318px,25cqw,390px);width:100%;min-width:1150px!important;table-layout:fixed}
+#adShell[data-scope=AD] #viewDashboard #adGrid{--product-width:clamp(318px,24cqw,374px);min-width:1080px!important}
+#adShell[data-scope=NON] #viewDashboard #adGrid{min-width:1230px!important}
+#adShell #adGrid :is(th,td){width:auto!important;min-width:0!important;padding-inline:6px!important}
+#adShell #adGrid th{height:40px;padding-block:6px!important;line-height:14px;white-space:normal;word-break:keep-all}
+#adShell #adGrid td:not([colspan]){height:66px;padding-block:7px!important;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adShell #adGrid .productChips{display:flex;flex-wrap:nowrap;gap:4px;margin-top:4px}
+#adShell #viewDashboard #adGrid .productChips>*{min-width:0!important;flex:0 0 auto;height:22px!important;min-height:22px!important;font-size:11px!important;padding-inline:6px!important;letter-spacing:-.025em}
+#adShell #adGrid td:nth-child(2)>div.flex{gap:8px}
+#adShell #adGrid td:nth-child(2) .w-11{width:38px;height:38px}
+#adShell #adGrid td:nth-child(2) .truncate{line-height:19px}
+#adShell #adGrid td:nth-child(2) .max-w-\[90px\]{max-width:64px}
+#adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal)>:is(strong,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:18px;min-height:18px}
+#adShell #viewDashboard #adGrid td.ad-value strong{font-size:12.5px;font-weight:690;font-variant-numeric:tabular-nums}
+#adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal) small{font-weight:530;font-size:11px;letter-spacing:-.015em;color:var(--muted)!important}
+#adShell[data-scope=AD] #adGrid th:last-child{text-align:left;padding-left:15px!important}
+#adShell #viewDashboard #adGrid button.ad-signal{display:block;width:100%;text-align:left;min-width:0;border-radius:12px!important;padding:4px 8px!important;line-height:18px;font-size:12px;box-shadow:none!important;background:var(--panel)!important;border:1px solid var(--rim)!important;color:var(--ink)!important}
+#adShell #viewDashboard #adGrid button.ad-signal:hover{background:var(--lens)!important;color:var(--accent)!important}
+#adShell #adGrid td:not(:nth-child(2))>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container(max-width:1400px){
+ #adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal) small{font-size:10px}
+ #adShell #adGrid :is(td,th){padding-inline:4px!important}
+}
+
+#railTools #dateNavigatorContainer .ad-day-count{color:var(--muted)}
+#railTools #dateNavigatorContainer button:disabled{opacity:.48}
+#adShell #adGrid td:nth-child(2) .productChips button span:first-child{overflow:hidden;text-overflow:ellipsis}
+#adShell #adGrid td:nth-child(2) .productChips button:has(span){flex-shrink:1;overflow:hidden}
+#adShell #adGrid .ad-signal:focus-visible{outline:2px solid var(--accent)}
+#adShell #adGrid th span[id^=sort_]{font-size:9px;color:var(--accent)!important}
+#adShell #adGrid td:nth-child(2) .productChips a{color:var(--accent)!important}
+@container(max-width:1280px){
+ #adShell #viewDashboard #adGrid :is(th,td){padding-inline:4px!important}
+ #adShell #viewDashboard #adGrid td.ad-value strong{font-size:12px}
+ #adShell #adGrid td:nth-child(2) .productChips>*{padding-inline:5px!important}
+ #adShell #viewDashboard #adGrid button.ad-signal{padding-inline:5px!important;font-size:11px}
+}
+
+#adShell #viewDashboard #adGrid :is(th,td):first-child:not([colspan]){padding-inline:1px!important}
+#adShell #viewDashboard #adGrid td:first-child button{width:28px;height:30px;padding:0!important}
 </style></head>
 <body class="min-h-screen flex flex-col">
 <div hidden><span id="masterCountPill"></span></div>
@@ -251,21 +310,21 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 <button class="ad-nav" data-view="AD" aria-label="광고 중"><i data-lucide="megaphone"></i><span>광고 중</span><b id="adOnCount">0</b></button>
 <button class="ad-nav" data-view="NON" aria-label="미광고"><i data-lucide="package"></i><span>미광고</span><b id="adOffCount">0</b></button>
 <button id="railShortcut" aria-label="업로드 및 판매 이상 감지" title="업로드 및 판매 이상 감지"><i data-lucide="cloud-upload"></i></button>
-<div id="railTools"><div id="dropZoneBar" class="bg-white rounded-xl border border-slate-200 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2.5 transition-all">
-<h3>업로드 기준일</h3><div class="flex items-center gap-2 flex-wrap">
+<div id="railTools"><div id="dropZoneBar">
+<h3>자료 업로드</h3><div class="flex items-center gap-2 flex-wrap">
 <div class="relative inline-flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 hover:border-blue-500 transition-colors">
 <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600 mr-1.5 shrink-0"></i>
 <span id="customDateLabel" class="text-xs font-extrabold text-slate-800 tabular-nums whitespace-nowrap">2026.11.26(목)</span>
 <input type="date" id="targetDateInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" title="업로드 기준 날짜 선택">
 </div>
-<label for="fileUploadInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
+<label for="fileUploadInput" role="button" tabindex="0" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
 <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
 <span id="uploadBtnDateText">11/26(목) 파일 업로드</span>
 
 </label>
 <input type="file" id="fileUploadInput" accept=".html,.htm,.pdf" multiple class="hidden">
 </div>
-<div class="flex items-center gap-1.5 border-l border-slate-200 pl-2.5">
+<div class="flex items-center gap-1.5">
 <span class="text-[11px] font-bold text-slate-500 shrink-0">저장된 자료</span>
 <span id="dbCountBadge" class="px-1.5 py-0.5 text-[10px] font-extrabold bg-slate-100 text-slate-700 rounded shrink-0 tabular-nums">0일</span>
 <div id="dateNavigatorContainer" class="flex items-center gap-1 min-w-0">
@@ -274,12 +333,12 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 </div>
 
 </div>
-<div id="anomalyBriefingBanner"><h3>판매 이상 감지</h3><p>최근 3일 평균 출고량 · 직전 7일 대비</p><div><button id="chipFilterSurge" type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급증한 상품">
-<span>급증</span>
+<div id="anomalyBriefingBanner"><h3 title="최근 3일 평균 출고량을 직전 7일과 비교합니다">판매 이상 감지</h3><div><button id="chipFilterSurge" type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급증한 상품">
+<i data-lucide="trending-up"></i><span>급증</span>
 <span id="chipSurgeCount" class="tabular-nums">(0)</span>
 </button>
 <button id="chipFilterDrop" type="button" onclick="toggleKpiCardFilter('DROP_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급감한 상품">
-<span>급감</span>
+<i data-lucide="trending-down"></i><span>급감</span>
 <span id="chipDropCount" class="tabular-nums">(0)</span>
 </button>
 </div></div></div><div class="ad-foot"></div>
@@ -405,7 +464,7 @@ dialog .ad-dialog-title button{padding:0;width:34px}
 </div>
 </div>
 <div class="w-full overflow-x-auto">
-<table id="adGrid" class="w-full min-w-[1060px] table-fixed text-left border-collapse">
+<table id="adGrid" class="w-full min-w-[1060px] table-fixed text-left border-collapse"><colgroup id="adWidths"></colgroup>
 <thead>
 <tr id="adCols" class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-tight select-none">
 <th class="py-2.5 px-1.5 text-center w-8">★</th>
@@ -775,12 +834,26 @@ let currentDeliveryFilter = 'ALL';
 
 let adScope='ALL',pmStatus='ALL';
 const nonFields={SearchCount:'검색량',Clicks:'클릭수',CTR:'클릭률',SDPCVR:'상세 전환율',CVR:'전환율',TotalGMV:'전체 매출',CartCount:'장바구니'};
+function metricCell(value,stats,key){
+ const delta=stats[key+'Delta']||'',trend=stats[key+'Trend']||'';
+ const short=trend.replace(/평균\s*대비\s*/,'');
+ const detail=[delta,trend].filter(Boolean).join(' · ');
+ const line=[delta,short].filter(Boolean).join(' · ')||'—';
+ return '<td class="ad-value" title="'+escHtml([value,detail].filter(Boolean).join(' · '))+'"><strong>'+value+'</strong><small>'+escHtml(line)+'</small></td>';
+}
+function signalRank(r){return (r.adStats?.statusWarning?100:0)+(r.adStats?.signals?.length||0)}
+function signalCell(r){
+ const {statusWarning='',signals=[]}=r.adStats||{};
+ const status=statusWarning.replace(/추천 일예산 보기.*$/,'').trim()||'상태 정보 없음';
+ const info=signals.map(x=>x.replace('다음주 인기 시즌 카테고리','시즌 인기').replace('광고로 상위 노출 달성','상위 노출')).join(' · ')||'신호 없음';
+ const tip=escHtml([statusWarning,...signals,'광고 보고서 열기'].filter(Boolean).join(' · '));
+ return `<button type="button" class="ad-signal" title="${tip}" aria-label="${tip}" onclick="openAdReportModal('${escJsAttr(r.id)}')"><strong>${escHtml(status)}</strong><small>${escHtml(info)}</small></button>`;
+}
 function nonCells(row){
  const stats=row.nonStats||{};
  return Object.keys(nonFields).map(key=>{
  const value=stats[key],suffix=['CTR','SDPCVR','CVR'].includes(key)?'%':key==='TotalGMV'?'원':'';
- const hint=[stats[key+'Delta'],stats[key+'Trend']].filter(Boolean).join(' · ');
- return '<td class="ad-value">'+(value==null?'—':Number(value).toLocaleString('ko-KR')+suffix)+(hint?'<small>'+escHtml(hint)+'</small>':'')+'</td>'
+ return metricCell(value==null?'—':Number(value).toLocaleString('ko-KR')+suffix,stats,key);
  }).join('')
 }
 const adFields={impressions:'광고 노출',clicks:'광고 클릭',ctr:'클릭률',cvr:'전환율',adRevenue:'광고 전환 매출'};
@@ -973,13 +1046,14 @@ const hasPrev = curIdx > 0;
 const hasNext = curIdx >= 0 && curIdx < allDates.length - 1;
 const optionsHtml = [...allDates].reverse().map(d => {
 const cnt = Object.keys(historyDb.byDate[d]?.items || {}).length;
-return `<option value="${d}" ${d === activeDate ? 'selected' : ''}>${formatFullDate(d)} (${cnt}개)</option>`;
+return `<option value="${d}" ${d === activeDate ? 'selected' : ''} title="${formatFullDate(d)} · ${cnt}개">${d.replaceAll('-','.')}</option>`;
 }).join('');
 container.innerHTML = `
+                <span class="ad-day-count">${Object.keys(historyDb.byDate[activeDate]?.items||{}).length}개</span>
                 <button type="button" onclick="stepActiveDate(-1)" ${hasPrev ? '' : 'disabled'} class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none text-slate-700 transition-colors cursor-pointer" title="이전 누적일">
                     <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                 </button>
-                <select onchange="selectActiveDate(this.value)" class="bg-blue-50/70 border border-blue-200 rounded-lg px-2.5 py-1 text-xs font-extrabold text-blue-800 focus:outline-none focus:border-blue-600 tabular-nums cursor-pointer">
+                <select aria-label="저장된 자료 날짜" onchange="selectActiveDate(this.value)" class="bg-blue-50/70 border border-blue-200 rounded-lg px-2.5 py-1 text-xs font-extrabold text-blue-800 focus:outline-none focus:border-blue-600 tabular-nums cursor-pointer">
                     ${optionsHtml}
                 </select>
                 <button type="button" onclick="stepActiveDate(1)" ${hasNext ? '' : 'disabled'} class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none text-slate-700 transition-colors cursor-pointer" title="다음 누적일">
@@ -1851,6 +1925,7 @@ case 'search':
 return (a.searchCount - b.searchCount) * dir;
 case 'gmv':
 return (a.gmv - b.gmv) * dir;
+case 'signal':return (signalRank(a)-signalRank(b))*dir;
 case 'ad': {
 const adA = a.isAdvertised ? 1 : 0;
 const adB = b.isAdvertised ? 1 : 0;
@@ -1867,7 +1942,7 @@ return b.activeVelocity - a.activeVelocity;
 }
 });
 lastDisplayRows = filtered;
-[...Object.keys(nonFields),...Object.keys(adFields),'name', 'price', 'stock', 'velocity', 'dday', 'search', 'gmv', 'ad'].forEach(k => {
+[...Object.keys(nonFields),...Object.keys(adFields),'name', 'price', 'stock', 'velocity', 'dday', 'search', 'gmv', 'ad','signal'].forEach(k => {
 const el = $(`sort_${k}`);
 if (!el) return;
 el.textContent = currentSort.key === k ? (currentSort.dir === 'asc' ? '▲' : '▼') : '';
@@ -1909,8 +1984,8 @@ $('kpiRestockCount').textContent = restock;
 $('kpiAnomalyTotal').textContent = anomalyTotal;
 $('kpiAnomalySubText').textContent = `급증 ${surgeCount}개 · 급감 ${dropCount}개`;
 
-$('chipSurgeCount').textContent = `(${surgeCount})`;
-$('chipDropCount').textContent = `(${dropCount})`;
+$('chipSurgeCount').textContent = String(surgeCount);
+$('chipDropCount').textContent = String(dropCount);
 }
 window.toggleExpandGroup = function(groupKey, ev) {
 if (ev) ev.stopPropagation();
@@ -1947,8 +2022,8 @@ const packLabels = r.members.length > 3
 ? `${r.members[0].rawPackQty}~${r.members[r.members.length - 1].rawPackQty}개`
 : r.members.map(m => `${m.rawPackQty}개`).join('·');
 idOrGroupBadge = `
-                        <button type="button" onclick="toggleExpandGroup('${escJsAttr(r.groupKey)}', event)" class="inline-flex items-center gap-1 h-[22px] px-2 rounded-[5px] text-[11px] font-extrabold border transition-colors cursor-pointer whitespace-nowrap ${isExpanded ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-300'}" title="클릭하여 공유 재고 하위 옵션 펼치기/접기">
-                            <span>옵션 ${r.members.length}종 (${packLabels})</span>
+                        <button type="button" onclick="toggleExpandGroup('${escJsAttr(r.groupKey)}', event)" class="inline-flex items-center gap-1 h-[22px] px-2 rounded-[5px] text-[11px] font-extrabold border transition-colors cursor-pointer whitespace-nowrap ${isExpanded ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-300'}" title="공유 재고 옵션 펼치기/접기 · ${escHtml(packLabels)}">
+                            <span>옵션 ${r.members.length}종</span>
                             <span>${isExpanded ? '▴' : '▾'}</span>
                         </button>
                     `;
@@ -2089,7 +2164,7 @@ ${adScope==='AD'?`                        <td class="py-2.5 px-2 text-right whit
                         </td>                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap">
                             <div>${ddayBadge}</div>
                             <div class="text-[10px] text-slate-400 mt-0.5 tabular-nums">리드 ${r.leadTime}일</div>
-                        </td>${Object.keys(adFields).map(k=>'<td class="ad-value">'+adValue(r,k)+'</td>').join('')}`:`                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
+                        </td>${Object.keys(adFields).map(k=>metricCell(adValue(r,k),r.adStats||{},k)).join('')}`:`                        <td class="py-2.5 px-2 text-right whitespace-nowrap">
                             ${priceCellHtml}
                         </td>
                         <td class="py-2.5 px-2 text-right whitespace-nowrap">
@@ -2118,7 +2193,7 @@ ${adScope==='AD'?`                        <td class="py-2.5 px-2 text-right whit
                         </td>`}`}
 
 ${adScope==='NON'?'':`                        <td class="py-2.5 px-1.5 text-center whitespace-nowrap" onclick="event.stopPropagation()">
-                            ${adColHtml}
+                            ${adScope==='AD'?signalCell(r):adColHtml}
                         </td>`}
 
 
@@ -2150,7 +2225,7 @@ htmlParts.push(`
                                         <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-extrabold shrink-0">${optPackBadge}</span>
                                         <span class="font-bold text-slate-700 text-xs truncate min-w-0" title="${escHtml(m.originalName)}">${escHtml(m.originalName)}</span>
                                     </div>
-                                    <div class="flex items-center gap-1 mt-1 flex-wrap">
+                                    <div class="productChips">
                                         ${mWinBadge}
                                         ${mIdBtn}
                                         ${mLinkBtn}
@@ -2300,18 +2375,6 @@ setCardRing('kpiCardAnomaly', ['ANOMALY_ALL', 'SURGE_ONLY', 'DROP_ONLY'].include
 
 $('chipFilterSurge').setAttribute('aria-pressed',String(val==='SURGE_ONLY'));
 $('chipFilterDrop').setAttribute('aria-pressed',String(val==='DROP_ONLY'));
-const surgeChip = $('chipFilterSurge');
-if (surgeChip) {
-surgeChip.className = (val === 'SURGE_ONLY')
-? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-600 bg-rose-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
-: 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer';
-}
-const dropChip = $('chipFilterDrop');
-if (dropChip) {
-dropChip.className = (val === 'DROP_ONLY')
-? 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap cursor-pointer'
-: 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer';
-}
 syncResetFilterButtonUI();
 }
 window.clearSearchInput = function() {
@@ -3410,6 +3473,7 @@ e.target.value = '';
 }
 });
 const dropBar = $('dropZoneBar');
+dropBar.querySelector('label').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fileUploadInput').click()}};
 ['dragenter', 'dragover'].forEach(evtName => {
 dropBar.addEventListener(evtName, (e) => {
 e.preventDefault();
@@ -3551,7 +3615,7 @@ refreshAllUI();
 const rail=$('adRail'),shell=$('adShell'),lens=$('adLens'),fold=$('adFold'),root=document.documentElement;
 const nav=[...rail.querySelectorAll('.ad-nav')],reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const headers=[...$('adCols').children];
-const hints={ALL:'재고와 판매 추이 · 실물 묶음 또는 옵션별 조회',AD:'옵션별 광고 성과 · 광고 버튼을 누르면 상세 보고서가 열립니다.',NON:'옵션별 판매 흐름과 재고 · 검색 노출과 매출을 비교하세요.',settings:'분석 기준 및 백업 관리'};
+const hints={ALL:'재고와 판매 추이 · 실물 묶음 또는 옵션별 조회',AD:'상태 / 신호를 누르면 광고 보고서가 열립니다.',NON:'옵션별 판매 흐름과 재고 · 검색 노출과 매출을 비교하세요.',settings:'분석 기준 및 백업 관리'};
 function move(mark,btn,ms,animate){
  if(!btn||!btn.offsetWidth)return;
  if(mark.offsetLeft===btn.offsetLeft&&mark.offsetTop===btn.offsetTop&&mark.offsetWidth===btn.offsetWidth&&mark.offsetHeight===btn.offsetHeight)return;
@@ -3589,7 +3653,16 @@ function show(view,animate=true){
  const metrics=Object.entries(view==='NON'?nonFields:adFields).map(([key,label])=>{
  const th=document.createElement('th');th.className='ad-value';th.innerHTML=label+` <span id="sort_${key}"></span>`;th.onclick=()=>toggleSort(key);return th
  });
- $('adCols').replaceChildren(...(view==='AD'?[headers[0],headers[1],headers[3],headers[5],...metrics,headers[9]]:view==='NON'?[...headers.slice(0,6),...metrics]:headers));
+ const status=document.createElement('th');
+ status.innerHTML='<button type="button" onclick="toggleSort(\'signal\')">상태 / 신호 <span id="sort_signal"></span></button>';
+ const widths={AD:[32,'product',.99,.78,.86,.79,.81,.81,1.15,1.48],NON:[32,'product',.9,1.16,.9,.76,.76,.73,.87,.9,.87,1.08,.75],ALL:[32,'product',.94,1.19,1.04,.83,1.54,1,1.08,.84]}[view];
+ const total=widths.slice(2).reduce((a,b)=>a+b,0);
+ $('adWidths').replaceChildren(...widths.map((n,i)=>{
+ const col=document.createElement('col');
+ col.style.width=i===0?'32px':i===1?'var(--product-width)':'calc((100% - 32px - var(--product-width)) * '+n/total+')';
+ return col;
+ }));
+ $('adCols').replaceChildren(...(view==='AD'?[headers[0],headers[1],headers[3],headers[5],...metrics,status]:view==='NON'?[...headers.slice(0,6),...metrics]:headers));
  $('adHelp').textContent=view==='ALL'?'행을 눌러 상세 내역과 발주 계산기를 확인하세요.':'공유 재고는 옵션 간 중복될 수 있습니다. 발주 전 전체 현황에서 묶어 확인하세요.';
  }
  if(tab==='products')pmStatus=adScope;
