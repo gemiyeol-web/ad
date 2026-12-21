@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
+
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
 (function() {
@@ -73,7 +73,7 @@ setTimeout(reveal, 700);
 body{--ink:#172238;--muted:#50617b;--accent:#6631cc;--line:#5675a126;--rim:#ffffffbd;--hover:#ffffff42;--face:linear-gradient(135deg,#ffffffac,#ffffff55);--lens:linear-gradient(145deg,#fffffff5,#ffffff63);--shade:0 4px 12px #29497717,inset 0 1px 0 var(--rim);--panel:#ffffff42;--wall:linear-gradient(135deg,#cfe6ff,#90c4fc 45%,#898dea);--space:14px;--top:0px;--bottom:0px;
 font:14px/1.5 Pretendard,system-ui,sans-serif!important;background:var(--zalnet-desktop-wallpaper,var(--wall)) center/cover fixed!important;color:var(--ink)!important;padding:var(--space)!important;min-height:calc(100dvh - var(--top) - var(--bottom))!important;margin:0!important}
 .dark body{color-scheme:dark;--ink:#f1f4ff;--muted:#bfcee7;--accent:#d0b7ff;--line:#cbd5ff26;--rim:#ffffff30;--hover:#ffffff0b;--face:linear-gradient(140deg,#243556cf,#1c2949a8);--lens:linear-gradient(145deg,#ffffff36,#ffffff13);--panel:#0d1a39ad;--wall:linear-gradient(125deg,#12182e,#333568,#19375c)}
-#toastContainer{bottom:calc(var(--bottom) + 20px)!important}
+
 body .fixed.inset-0{top:var(--top)!important;bottom:var(--bottom)!important;backdrop-filter:blur(9px);background:#111b3544!important}
 body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;background:color-mix(in srgb,var(--panel),white 81%)!important;border:1px solid var(--rim)!important;box-shadow:0 18px 70px #121b3744!important}
 .dark body .fixed.inset-0>div{background:#101a32f7!important}
@@ -836,7 +836,7 @@ body{--rise:#c12343;--fall:#145ac2}
 </div>
 </div>
 </div>
-<div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
 <script>
 if (window.pdfjsLib) {
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -3858,7 +3858,12 @@ fold.onclick=()=>{
 const watchRail=new ResizeObserver(()=>sync());watchRail.observe(rail);watchRail.observe($('railTools'));watchRail.observe($('adTheme'));
 window.addEventListener('resize',layout);
 window.addEventListener('load',layout);
-new MutationObserver(layout).observe(document.head,{childList:true,subtree:true});
+// Only the host inset stylesheet can change the launcher offsets.
+let insetFrame=0;
+new MutationObserver(records=>{
+ if(insetFrame||!records.some(r=>r.target.id==='z-v70-child-pad'||r.target.parentElement?.id==='z-v70-child-pad'||[...r.addedNodes,...r.removedNodes].some(el=>el.id==='z-v70-child-pad')))return;
+ insetFrame=requestAnimationFrame(()=>{insetFrame=0;layout()})
+}).observe(document.head,{childList:true,subtree:true,characterData:true});
 show('AD',false);layout()
 })();
 </script>
@@ -3871,7 +3876,7 @@ const DEFAULT_ACCENT_RGB = '139, 92, 246';
 const DEFAULT_ICON_BG = 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)';
 const DEFAULT_LIGHT_TEXT = '#6d28d9';
 const DEFAULT_DARK_TEXT = '#c4b5fd';
-const APP_SVG_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="rgba(255,255,255,0.18)"/><line x1="8" y1="17" x2="8" y2="11"/><line x1="12" y1="17" x2="12" y2="7"/><line x1="16" y1="17" x2="16" y2="13"/></svg>';
+
 const PALETTE_BY_HEX = {
 '#f97316': { iconBg: 'linear-gradient(135deg, #fb923c 0%, #ea580c 100%)', lightText: '#c2410c', darkText: '#fb923c' },
 '#0ea5e9': { iconBg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)', lightText: '#0369a1', darkText: '#38bdf8' },
@@ -3884,8 +3889,8 @@ const PALETTE_BY_HEX = {
 '#64748b': { iconBg: 'linear-gradient(135deg, #64748b 0%, #334155 100%)', lightText: '#334155', darkText: '#94a3b8' }
 };
 let launcherTheme = null;
-let sideLogoAnchor = null;
-let sideLogoInlineHost = null;
+
+
 function getSystemTheme() {
 return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 }
@@ -3917,31 +3922,31 @@ btn.classList.toggle('is-active', active);
 btn.setAttribute('aria-pressed', active ? 'true' : 'false');
 });
 }
-function syncChartJsTheme(isDark) {
-if (typeof window.Chart === 'undefined') return;
-const textColor = isDark ? '#cbd5e1' : '#334155';
-const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.22)';
-try {
-window.Chart.defaults.color = textColor;
-window.Chart.defaults.borderColor = gridColor;
-const instances = window.Chart.instances ? Object.values(window.Chart.instances) : [];
-instances.forEach((ch) => {
-if (!ch || !ch.options) return;
-if (ch.options.scales) {
-Object.values(ch.options.scales).forEach((sc) => {
-if (!sc) return;
-if (sc.ticks) sc.ticks.color = textColor;
-if (sc.grid) sc.grid.color = gridColor;
-if (sc.title) sc.title.color = textColor;
-});
-}
-if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
-ch.options.plugins.legend.labels.color = textColor;
-}
-try { ch.update('none'); } catch (_) {}
-});
-} catch (_) {}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function applyUnifiedTheme(prefOverride) {
 const pref = prefOverride || getSavedPref();
 const resolved = pref === 'sync' ? (launcherTheme || getSystemTheme()) : pref;
@@ -3956,7 +3961,7 @@ const lt = root.style.getPropertyValue('--z-accent-text-light') || DEFAULT_LIGHT
 const dt = root.style.getPropertyValue('--z-accent-text-dark') || DEFAULT_DARK_TEXT;
 root.style.setProperty('--z-accent-text', isDark ? dt : lt);
 syncToggleUI(pref);
-syncChartJsTheme(isDark);
+
 }
 window.setZalnetAppThemePref = function(pref) {
 if (pref !== 'sync' && pref !== 'light' && pref !== 'dark') return;
