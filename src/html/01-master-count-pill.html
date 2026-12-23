@@ -1,0 +1,112 @@
+</style></head>
+<body class="min-h-screen flex flex-col">
+<div hidden><span id="masterCountPill"></span></div>
+<div id="adShell" data-scope="AD">
+<aside id="adRail">
+<div class="ad-brand"><strong>Ad<span>Desk</span></strong><button id="adFold" aria-label="사이드바 접기" aria-expanded="true"><i data-lucide="menu"></i></button></div>
+<small>워크스페이스</small>
+<div id="adLens"></div>
+
+<button class="ad-nav" data-view="AD" aria-label="광고 중"><i data-lucide="megaphone"></i><span>광고 중</span><b id="adOnCount">0</b></button>
+<button class="ad-nav" data-view="NON" aria-label="미광고"><i data-lucide="package"></i><span>미광고</span><b id="adOffCount">0</b></button>
+<div class="ad-space" aria-hidden="true"></div>
+<button id="railShortcut" aria-label="업로드 및 판매 이상 감지" title="업로드 및 판매 이상 감지"><i data-lucide="cloud-upload"></i></button>
+<div id="railTools"><div id="dropZoneBar">
+<h3>자료 업로드</h3><div class="flex items-center gap-2 flex-wrap">
+<div class="relative inline-flex items-center bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 hover:border-blue-500 transition-colors">
+<i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600 mr-1.5 shrink-0"></i>
+<span id="customDateLabel" class="text-xs font-extrabold text-slate-800 tabular-nums whitespace-nowrap">2026.11.26(목)</span>
+<input type="date" id="targetDateInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" title="업로드 기준 날짜 선택">
+</div>
+<label for="fileUploadInput" role="button" tabindex="0" title="쿠팡 광고센터 HTML(광고중/비광고 모두 호환) 또는 PDF 파일을 클릭하거나 드래그하여 업로드">
+<i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+<span id="uploadBtnDateText">11/26(목) 파일 업로드</span>
+
+</label>
+<input type="file" id="fileUploadInput" accept=".html,.htm,.pdf" multiple class="hidden">
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[11px] font-bold text-slate-500 shrink-0">저장된 자료</span>
+<span id="dbCountBadge" class="px-1.5 py-0.5 text-[10px] font-extrabold bg-slate-100 text-slate-700 rounded shrink-0 tabular-nums">0일</span>
+<div id="dateNavigatorContainer" class="flex items-center gap-1 min-w-0">
+<span class="text-xs text-slate-400">저장된 날짜 없음</span>
+</div>
+</div>
+
+</div>
+<div id="anomalyBriefingBanner"><h3 title="최근 3일 평균 출고량을 직전 7일과 비교합니다">판매 이상 감지</h3><div><button id="chipFilterSurge" type="button" onclick="toggleKpiCardFilter('SURGE_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급증한 상품">
+<i data-lucide="trending-up"></i><span>급증</span>
+<span id="chipSurgeCount" class="tabular-nums">(0)</span>
+</button>
+<button id="chipFilterDrop" type="button" onclick="toggleKpiCardFilter('DROP_ONLY')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 transition-all whitespace-nowrap cursor-pointer" title="최근 3일 평균 판매량이 직전 7일 대비 급감한 상품">
+<i data-lucide="trending-down"></i><span>급감</span>
+<span id="chipDropCount" class="tabular-nums">(0)</span>
+</button>
+</div></div></div><div class="ad-foot"></div>
+<button class="ad-nav" data-view="products" aria-label="제품 관리"><i data-lucide="boxes"></i><span>제품 관리</span></button>
+<button class="ad-nav" data-view="settings" aria-label="설정"><i data-lucide="settings"></i><span>설정</span></button>
+<div id="adTheme" class="ad-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div>
+</aside>
+<main><div class="ad-heading"><h1 id="adTitle">광고 중</h1><span id="adHint"></span><button id="summaryToggle" aria-controls="adCards" aria-expanded="true"><i data-lucide="chart-no-axes-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
+<section id="viewDashboard" class="space-y-3">
+<div id="adCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+<div id="kpiCardTotal" onclick="toggleKpiCardFilter('ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-slate-400 transition-all cursor-pointer select-none">
+<div class="flex items-center justify-between">
+<span id="kpiTotalTitle" class="text-xs font-bold text-slate-500">실물 관리 품목</span>
+<span class="p-1 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="layers" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mt-1.5 flex items-baseline justify-between gap-2">
+<div class="text-xl font-extrabold text-slate-900 tabular-nums"><span id="kpiTotalItems">0</span><span class="text-xs font-bold text-slate-500 ml-0.5">종</span></div>
+<button type="button" onclick="event.stopPropagation(); toggleKpiCardFilter('SOLD_OUT')" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition-colors tabular-nums">
+품절 <span id="kpiSoldOutCount">0</span>
+</button>
+</div>
+<p id="kpiTotalSubText" class="mt-1 text-[11px] text-slate-400 truncate">전체 옵션 0개 통합</p>
+</div>
+<div id="kpiCardUrgent" onclick="toggleKpiCardFilter('ORDER_URGENT')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-rose-400 transition-all cursor-pointer select-none">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-rose-600">발주 시급 (리드타임 내)</span>
+<span class="p-1 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<div class="text-xl font-extrabold text-rose-600 tabular-nums"><span id="kpiUrgentCount">0</span><span class="text-xs font-bold ml-0.5">개</span></div>
+<span class="text-[11px] font-semibold text-slate-400">실물 소진 기준</span>
+</div>
+<p class="mt-1 text-[11px] text-slate-500 truncate">클릭하여 긴급 발주 품목만 보기</p>
+</div>
+<div id="kpiCardWinner" onclick="toggleKpiCardFilter('NOT_WINNER')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-amber-400 transition-all cursor-pointer select-none">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-amber-700">위너 미선정</span>
+<span class="p-1 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<div class="text-xl font-extrabold text-amber-600 tabular-nums"><span id="kpiNonWinnerCount">0</span><span class="text-xs font-bold ml-0.5">개</span></div>
+</div>
+<p id="kpiWinnerShareText" class="mt-1 text-[11px] font-semibold text-slate-500 truncate">위너 선정: 0개 (점유율 0%)</p>
+</div>
+<div id="kpiCardRestock" onclick="toggleKpiCardFilter('RESTOCKED')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-emerald-400 transition-all cursor-pointer select-none">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-emerald-700">추가 입고 감지</span>
+<span class="p-1 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="package-plus" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<div class="text-xl font-extrabold text-emerald-600 tabular-nums"><span id="kpiRestockCount">0</span><span class="text-xs font-bold ml-0.5">개</span></div>
+</div>
+<p class="mt-1 text-[11px] text-slate-500 truncate">직전 측정일 대비 실물 재고 증가</p>
+</div>
+<div id="kpiCardAnomaly" onclick="toggleKpiCardFilter('ANOMALY_ALL')" class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm hover:border-indigo-400 transition-all cursor-pointer select-none col-span-2 sm:col-span-1">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-indigo-700">판매 급증·급감</span>
+<span class="p-1 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="activity" class="w-3.5 h-3.5"></i></span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<div class="text-xl font-extrabold text-indigo-700 tabular-nums"><span id="kpiAnomalyTotal">0</span><span class="text-xs font-bold ml-0.5">개</span></div>
+</div>
+<p id="kpiAnomalySubText" class="mt-1 text-[11px] font-semibold text-slate-500 truncate">급증 0개 · 급감 0개</p>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+<div class="relative w-full sm:w-44">
+<i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+<input type="text" id="searchInput" placeholder="상품명, 별칭, ID 검색..." class="w-full pl-8 pr-7 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600">

@@ -1,0 +1,152 @@
+<select id="detailTargetDaysSelect" onchange="recalcDetailOrderQty()" class="bg-white border border-blue-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-blue-800 focus:outline-none whitespace-nowrap cursor-pointer">
+<option value="15">15일치 확보</option>
+<option value="30" selected>30일치 확보</option>
+<option value="45">45일치 확보</option>
+<option value="60">60일치 확보</option>
+</select>
+</div>
+<div id="detailCardOrderQty" class="text-lg font-extrabold text-blue-700 tabular-nums whitespace-nowrap mt-1">0개 발주 권장</div>
+<div id="detailCardOrderSub" class="text-[11px] text-blue-600/80 whitespace-nowrap mt-0.5 truncate">목표재고 0개 - 현재고 0개</div>
+</div>
+</div>
+<div id="detailOptionShareBox" class="hidden bg-sky-50/60 rounded-xl border border-sky-200 p-3 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-xs font-extrabold text-sky-900 flex items-center gap-1.5">
+<i data-lucide="git-fork" class="w-3.5 h-3.5 text-sky-600"></i>
+<span>옵션별 실물 재고 출고 비중 & 구성 현황</span>
+</span>
+<span id="detailOptionShareSummary" class="text-[11px] font-bold text-sky-700 tabular-nums"></span>
+</div>
+<div id="detailOptionShareBar" class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex"></div>
+<div id="detailOptionShareList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5"></div>
+</div>
+<div class="bg-slate-50 rounded-xl border border-slate-200 p-2.5 flex flex-wrap items-center gap-2">
+<div class="inline-flex items-center gap-1.5">
+<span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">개별 리드타임</span>
+<input type="number" id="detailQuickLeadTime" min="1" max="90" placeholder="기본" class="w-16 text-center bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold text-slate-800 tabular-nums">
+<span class="text-[11px] font-bold text-slate-500">일</span>
+</div>
+<div class="flex-1 min-w-[200px] flex items-center gap-1.5">
+<span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">발주 메모</span>
+<input type="text" id="detailQuickMemo" placeholder="발주 주기, 최소발주수량(MOQ), 특이사항 입력..." class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800">
+</div>
+<button type="button" onclick="saveDetailQuickMeta()" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white transition-colors whitespace-nowrap cursor-pointer">
+<i data-lucide="check" class="w-3.5 h-3.5"></i>
+<span>즉시 저장</span>
+</button>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 p-3">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2">
+<span id="detailChartTitle" class="text-xs font-extrabold text-slate-800">재고량 & 추정 판매량 추이</span>
+<span class="text-[11px] text-slate-400 hidden sm:inline">(파란선: 보유 재고 / 주황막대: 일평균 판매량)</span>
+</div>
+<div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px]">
+<button id="detailRange_7" type="button" onclick="setDetailRange(7)" class="px-2 py-0.5 rounded font-bold text-slate-600 cursor-pointer">최근 7일</button>
+<button id="detailRange_30" type="button" onclick="setDetailRange(30)" class="px-2 py-0.5 rounded font-extrabold bg-white text-blue-700 shadow-sm cursor-pointer">최근 30일</button>
+<button id="detailRange_0" type="button" onclick="setDetailRange(0)" class="px-2 py-0.5 rounded font-bold text-slate-600 cursor-pointer">전체 기간</button>
+</div>
+</div>
+<div id="detailChartContainer" class="w-full h-48 bg-slate-50/50 rounded-lg border border-slate-100 flex items-center justify-center overflow-hidden">
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<span class="text-xs font-extrabold text-slate-800">🗓️ 일자별 상세 기록</span>
+<span id="detailHistoryHint" class="text-[11px] text-slate-500"><strong>당시 재고량</strong> 숫자를 클릭하면 오타/누락 수량을 직접 수정할 수 있습니다.</span>
+</div>
+<div class="overflow-x-auto max-h-60">
+<table class="w-full text-left border-collapse text-xs">
+<thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+<tr>
+<th class="py-2 px-3">기준 날짜</th>
+<th class="py-2 px-3 text-right">판매가</th>
+<th class="py-2 px-3 text-right">당시 재고량 ✎</th>
+<th class="py-2 px-3 text-right">구간 변동</th>
+<th class="py-2 px-3 text-right">일평균 출고</th>
+<th class="py-2 px-3 text-center">위너 / 광고</th>
+<th class="py-2 px-3 text-right">검색·노출</th>
+<th class="py-2 px-3 text-right">매출액</th>
+</tr>
+</thead>
+<tbody id="detailHistoryTableBody" class="divide-y divide-slate-100">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="adReportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
+<div class="bg-white rounded-2xl border border-purple-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+<div class="px-4 py-3 bg-gradient-to-r from-purple-50 to-indigo-50 border-b border-purple-100 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div id="adModalThumbBox" class="w-12 h-12 rounded-xl bg-white border border-purple-200 shrink-0 overflow-hidden flex items-center justify-center">
+<i data-lucide="megaphone" class="w-5 h-5 text-purple-600"></i>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-[10px] font-extrabold">광고 성과 리포트</span>
+<span id="adModalDateBadge" class="px-2 py-0.5 rounded-md bg-white border border-purple-200 text-purple-700 text-[10px] font-extrabold tabular-nums">기준일</span>
+<div id="adModalOptionTabs" class="flex items-center gap-1"></div>
+</div>
+<h3 id="adModalProductName" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">상품명</h3>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnSwitchToStockDetail" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors cursor-pointer">
+<i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-blue-600"></i>
+<span>재고/발주 상세</span>
+</button>
+<button type="button" onclick="closeAdReportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80 transition-colors cursor-pointer">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+<div class="p-4 overflow-y-auto space-y-3.5">
+<div id="adModalAlertsArea" class="space-y-2"></div>
+<div id="adModalKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<span class="text-xs font-extrabold text-slate-800">일자별 광고 성과 누적 기록</span>
+<span class="text-[11px] text-slate-500">쿠팡 광고센터 ‘광고 중인 상품’ 탭 업로드 기준</span>
+</div>
+<div class="overflow-x-auto max-h-60">
+<table class="w-full text-left border-collapse text-xs">
+<thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+<tr>
+<th class="py-2 px-3">날짜</th>
+<th class="py-2 px-3 text-right">광고 노출수</th>
+<th class="py-2 px-3 text-right">광고 클릭수</th>
+<th class="py-2 px-3 text-right">광고 클릭률(CTR)</th>
+<th class="py-2 px-3 text-right">광고 전환율(CVR)</th>
+<th class="py-2 px-3 text-right">광고 전환 매출</th>
+<th class="py-2 px-3">상태 / 신호</th>
+</tr>
+</thead>
+<tbody id="adModalHistoryBody" class="divide-y divide-slate-100"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="customConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded-xl bg-rose-50 text-rose-600 shrink-0">
+<i data-lucide="alert-triangle" class="w-5 h-5"></i>
+</div>
+<div>
+<h3 id="confirmModalTitle" class="text-sm font-extrabold text-slate-900">확인</h3>
+<p id="confirmModalMessage" class="text-xs text-slate-600 mt-1 leading-relaxed">진행하시겠습니까?</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button id="btnConfirmCancel" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">취소</button>
+<button id="btnConfirmOk" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">확인</button>
+</div>
+</div>
+</div>
+
+<script>

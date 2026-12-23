@@ -1,0 +1,134 @@
+<button id="btnClearSearch" type="button" onclick="clearSearchInput()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+<i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+</button>
+</div>
+<button id="btnToggleGroupMode" type="button" role="switch" aria-label="모아보기" onclick="toggleGroupByStockMode()" title="같은 메뉴의 상품별로 묶고, 공유로 추정되는 재고는 한 번만 계산합니다">
+모아보기
+<span aria-hidden="true" id="groupModeBadge"></span>
+</button>
+<div id="adDelivery" class="ad-track">
+<button id="shipTab_ALL" type="button" onclick="setDeliveryTypeFilter('ALL')" class="px-2 py-1 rounded-md font-extrabold bg-white text-slate-800 shadow-sm transition-all cursor-pointer">전체</button>
+<button id="shipTab_ROCKET" type="button" onclick="setDeliveryTypeFilter('ROCKET')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">로켓</button>
+<button id="shipTab_FRESH" type="button" onclick="setDeliveryTypeFilter('FRESH')" class="px-2 py-1 rounded-md font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">프레시</button>
+</div>
+
+<select id="filterSelect" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
+<option value="ALL">전체 상태</option>
+<option value="STARRED">즐겨찾기 관심 상품</option>
+<option value="LOW_STOCK">품절 임박 (재고 1~10개)</option>
+<option value="SOLD_OUT">현재 품절 (0개)</option>
+<option value="HIGH_VELOCITY">일평균 5개 이상 판매</option>
+
+</select>
+<button id="btnResetFilters" type="button" onclick="resetAllDashboardFilters()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all whitespace-nowrap cursor-pointer" title="검색어, 배송구분, 광고중, 급증/급감, 상태 필터를 모두 초기화합니다">
+<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+<span>초기화</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<select id="velocityBasisSelect" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer" title="일평균 판매속도 및 품절 예상 D-Day 계산 기준 기간">
+<option value="VELOCITY_3D">속도: 최근 3일</option>
+<option value="VELOCITY_7D" selected>속도: 최근 7일</option>
+<option value="VELOCITY_ALL">속도: 전체 누적</option>
+</select>
+<button id="btnCopyOrderList" type="button" onclick="copyUrgentOrderList()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors whitespace-nowrap cursor-pointer" title="발주 시급 상품의 30일 실물 권장 발주 수량을 클립보드에 복사">
+<i data-lucide="clipboard-copy" class="w-3.5 h-3.5"></i>
+<span>발주목록 복사</span>
+</button>
+<button id="btnExportCsv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors whitespace-nowrap cursor-pointer">
+<i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+<span>엑셀(CSV)</span>
+</button>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="px-3.5 py-2 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between flex-wrap gap-1 text-xs">
+<div class="flex items-center gap-2 font-bold text-slate-600">
+<span>표시 <strong id="visibleCountLabel" class="text-blue-700 font-extrabold tabular-nums">0</strong></span>
+<span class="text-slate-300">|</span>
+<span id="activeDateRangeHint" class="text-[11px] text-slate-500">데이터를 업로드해 주세요</span>
+</div>
+<div class="text-[11px] text-slate-400 ">
+<span id="adHelp">행을 눌러 상세 내역과 발주 계산기를 확인하세요.</span>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<table id="adGrid" class="w-full min-w-[1060px] table-fixed text-left border-collapse"><colgroup id="adWidths"></colgroup>
+<thead>
+<tr id="adCols" class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-tight select-none">
+<th class="py-2.5 px-1.5 text-center w-8">★</th>
+<th class="py-2.5 px-2.5 cursor-pointer hover:text-slate-800" onclick="toggleSort('name')">
+상품 정보 <span id="sort_name" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-2 text-right w-[88px] xl:w-[104px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('price')">
+판매가 <span id="sort_price" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-2 text-right w-[138px] xl:w-[160px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('stock')">
+현재 재고 / 변동 <span id="sort_stock" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-2 text-right w-[106px] xl:w-[122px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('velocity')">
+일평균 출고 <span id="sort_velocity" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-1.5 text-center w-[84px] xl:w-[96px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('dday')">
+품절 예상 <span id="sort_dday" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-2.5 text-center w-[165px] xl:w-[215px] whitespace-nowrap">
+재고 추이
+</th>
+<th class="py-2.5 px-2 text-right w-[90px] xl:w-[106px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('search')">
+검색·노출 <span id="sort_search" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-2 text-right w-[100px] xl:w-[118px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('gmv')">
+전체 매출 <span id="sort_gmv" class="text-blue-600"></span>
+</th>
+<th class="py-2.5 px-1.5 text-center w-[86px] xl:w-[98px] cursor-pointer hover:text-slate-800 whitespace-nowrap" onclick="toggleSort('ad')">
+광고 <span id="sort_ad" class="text-blue-600"></span>
+</th>
+</tr>
+</thead>
+<tbody id="dashboardTableBody" class="divide-y divide-slate-100 text-xs">
+</tbody>
+</table>
+</div>
+<div id="emptyStateBox" class="hidden py-14 px-4 text-center">
+<div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
+<i data-lucide="file-up" class="w-6 h-6"></i>
+</div>
+<h3 class="text-sm font-extrabold text-slate-800">아직 업로드된 쿠팡 데이터가 없습니다</h3>
+<p class="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
+쿠팡 광고센터 <strong>[상품 기회 탐색]</strong> 페이지(‘광고하지 않는 상품’ 및 ‘광고 중인 상품’ 탭 모두 지원)를 웹페이지 HTML로 저장한 뒤 사이드바의 <strong>[파일 업로드]</strong> 버튼으로 올려주세요.
+</p>
+<button type="button" onclick="loadSampleDemoData()" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-colors cursor-pointer">
+<i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+샘플 데이터 불러오기
+</button>
+</div>
+</div>
+</section>
+<section id="viewProducts" class="hidden space-y-3">
+<div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+<div>
+<h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+<i data-lucide="package-check" class="w-4 h-4 text-blue-600"></i>
+<span>제품 마스터 리스트 관리</span>
+</h2>
+<p class="text-xs mt-1">재고 배수는 한 세트가 출고될 때 차감되는 재고 수입니다. 3개 묶음이 재고 1개라면 1을 입력하세요. 빈칸에는 자동 적용값이 표시됩니다. 그룹명을 다르게 입력하면 모아보기에서 분리됩니다.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button type="button" onclick="downloadProductMasterCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
+<i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+<span>제품리스트 엑셀(CSV) 다운로드</span>
+</button>
+<label for="uploadProductMasterCsvInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-colors cursor-pointer">
+<i data-lucide="file-up" class="w-3.5 h-3.5"></i>
+<span>제품리스트 엑셀(CSV) 업로드</span>
+</label>
+<input type="file" id="uploadProductMasterCsvInput" accept=".csv" class="hidden">
+<button type="button" onclick="saveAllProductMasterRows()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors cursor-pointer">
+<i data-lucide="save" class="w-3.5 h-3.5"></i>
+<span>전체 수정사항 저장</span>
+</button>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2 flex-wrap">

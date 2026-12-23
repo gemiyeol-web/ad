@@ -1,0 +1,86 @@
+
+#railTools{gap:17px;margin:10px 0 4px}
+@media(max-height:800px){
+ #adRail #railTools{gap:10px;margin:4px 0 0}
+ #adRail #dropZoneBar>div:last-child{margin-top:2px}
+ #adRail .ad-foot{margin:5px 0}
+}
+#railTools #dropZoneBar,#railTools #anomalyBriefingBanner{gap:7px;background:transparent!important}
+#railTools #dropZoneBar h3,#railTools #anomalyBriefingBanner h3,#railTools #dropZoneBar>div:last-child>span:first-child{padding-left:10px;font-size:12px;line-height:19px;font-weight:630;color:var(--muted)!important}
+#railTools #dropZoneBar>div:last-child{margin-top:8px;border:0!important}
+#railTools #dropZoneBar .relative,#railTools #dropZoneBar label[for],#railTools #anomalyBriefingBanner button{box-sizing:border-box;height:34px;gap:6px;font-size:12px;color:var(--ink)!important;background:var(--face)!important;border:1px solid var(--rim)!important;box-shadow:var(--shade)!important}
+#railTools #dropZoneBar .relative{background:var(--panel)!important;box-shadow:none!important;border-radius:12px}
+#railTools #dropZoneBar .relative :is(span,svg),#railTools #dropZoneBar label[for] :is(span,svg){color:var(--ink)!important;font-weight:640}
+#railTools #dropZoneBar label[for]:hover,#railTools #anomalyBriefingBanner button:is(:hover,[aria-pressed=true]){background:var(--lens)!important;color:var(--accent)!important}
+#railTools #anomalyBriefingBanner button[aria-pressed=true]{outline:1px solid var(--accent)}
+#railTools #dropZoneBar svg,#railTools #anomalyBriefingBanner svg{width:15px;height:15px;margin:0;flex:none}
+#railTools #anomalyBriefingBanner button span[id],#railTools #dbCountBadge{font-size:11px;border-radius:20px;min-width:17px;text-align:center;background:var(--panel);padding:1px 4px;color:var(--ink)!important}
+#railTools #dateNavigatorContainer{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;gap:4px;align-items:center}
+#railTools #dateNavigatorContainer select{grid-area:1/2/2/3;height:32px;padding:0 2px!important;text-align:center;color:var(--ink)!important;font-size:12px;font-weight:630}
+#railTools #dateNavigatorContainer button:first-of-type{grid-area:1/1/2/2}
+#railTools #dateNavigatorContainer button:nth-of-type(2){grid-area:1/3/2/4}
+#railTools #dateNavigatorContainer button:last-child{grid-area:2/3/3/4;width:28px;height:25px;background:transparent!important;color:var(--muted)!important;border:none;box-shadow:none}
+#railTools #dateNavigatorContainer button:last-child:hover{color:#d64d54!important;background:var(--hover)!important}
+#railTools #dateNavigatorContainer .ad-day-count{grid-area:2/1/3/3;padding:0 10px;text-align:left;font-size:11px;font-weight:580}
+.ad-day-count:before{content:"저장된 옵션  "}
+#railTools #dateNavigatorContainer button{height:28px;color:var(--ink)!important}
+#railTools #dropZoneBar label:focus-visible{outline:2px solid var(--accent)}
+#viewDashboard .overflow-x-auto:has(>#adGrid){container-type:inline-size}
+#adShell #viewDashboard #adGrid{--product-width:clamp(318px,25cqw,390px);width:100%;min-width:1150px!important;table-layout:fixed}
+#adShell[data-scope=AD] #viewDashboard #adGrid{--product-width:clamp(318px,24cqw,374px);min-width:1080px!important}
+#adShell[data-scope=NON] #viewDashboard #adGrid{min-width:1230px!important}
+#adShell #adGrid :is(th,td){width:auto!important;min-width:0!important;padding-inline:6px!important}
+#adShell #adGrid th{height:40px;padding-block:6px!important;line-height:14px;white-space:normal;word-break:keep-all}
+#adShell #adGrid td:not([colspan]){height:66px;padding-block:7px!important;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adShell #adGrid .productChips{display:flex;flex-wrap:nowrap;gap:4px;margin-top:4px}
+#adShell #viewDashboard #adGrid .productChips>*{min-width:0!important;flex:0 0 auto;height:22px!important;min-height:22px!important;font-size:11px!important;padding-inline:6px!important;letter-spacing:-.025em}
+#adShell #adGrid td:nth-child(2)>div.flex{gap:8px}
+#adShell #adGrid td:nth-child(2) .w-11{width:38px;height:38px}
+#adShell #adGrid td:nth-child(2) .truncate{line-height:19px}
+#adShell #adGrid td:nth-child(2) .max-w-\[90px\]{max-width:64px}
+#adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal)>:is(strong,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:18px;min-height:18px}
+#adShell #viewDashboard #adGrid td.ad-value strong{font-size:12.5px;font-weight:690;font-variant-numeric:tabular-nums}
+#adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal) small{font-weight:530;font-size:11px;letter-spacing:-.015em;color:var(--muted)!important}
+#adShell[data-scope=AD] #adGrid th:last-child{text-align:left;padding-left:15px!important}
+#adShell #viewDashboard #adGrid button.ad-signal{display:block;width:100%;text-align:left;min-width:0;border-radius:12px!important;padding:4px 8px!important;line-height:18px;font-size:12px;box-shadow:none!important;background:var(--panel)!important;border:1px solid var(--rim)!important;color:var(--ink)!important}
+#adShell #viewDashboard #adGrid button.ad-signal:hover{background:var(--lens)!important;color:var(--accent)!important}
+#adShell #adGrid td:not(:nth-child(2))>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container(max-width:1400px){
+ #adShell #viewDashboard #adGrid :is(td.ad-value,.ad-signal) small{font-size:10px}
+ #adShell #adGrid :is(td,th){padding-inline:4px!important}
+}
+
+#railTools #dateNavigatorContainer .ad-day-count{color:var(--muted)}
+#railTools #dateNavigatorContainer button:disabled{opacity:.48}
+#adShell #adGrid td:nth-child(2) .productChips button span:first-child{overflow:hidden;text-overflow:ellipsis}
+#adShell #adGrid td:nth-child(2) .productChips button:has(span){flex-shrink:1;overflow:hidden}
+#adShell #adGrid .ad-signal:focus-visible{outline:2px solid var(--accent)}
+#adShell #adGrid th span[id^=sort_]{font-size:9px;color:var(--accent)!important}
+#adShell #adGrid td:nth-child(2) .productChips a{color:var(--accent)!important}
+@container(max-width:1280px){
+ #adShell #viewDashboard #adGrid :is(th,td){padding-inline:4px!important}
+ #adShell #viewDashboard #adGrid td.ad-value strong{font-size:12px}
+ #adShell #adGrid td:nth-child(2) .productChips>*{padding-inline:5px!important}
+ #adShell #viewDashboard #adGrid button.ad-signal{padding-inline:5px!important;font-size:11px}
+}
+
+#adShell #viewDashboard #adGrid :is(th,td):first-child:not([colspan]){padding-inline:1px!important}
+#adShell #viewDashboard #adGrid td:first-child button{width:28px;height:30px;padding:0!important}
+#adShell #viewDashboard #btnToggleGroupMode{display:inline-flex!important;gap:9px;align-items:center;padding:6px 10px!important;color:var(--ink)!important;background:var(--panel)!important;white-space:nowrap}
+#groupModeBadge{width:36px;height:20px;display:inline-block;border-radius:20px;background:#75839d80;box-shadow:inset 0 2px 4px #16234144;border:1px solid var(--rim);transition:background .24s}
+#groupModeBadge:after{content:"";display:block;width:20px;height:20px;margin:-1px;border:1px solid white;border-radius:50%;background:linear-gradient(150deg,white,#ffffffa8);box-shadow:0 2px 5px #13234f45,inset 0 -2px 4px #3c547c25;transition:transform .34s cubic-bezier(.22,.84,.26,1.25)}
+#btnToggleGroupMode[aria-checked=true] #groupModeBadge{background:linear-gradient(130deg,#aa89ff,#6943dd)}
+#btnToggleGroupMode[aria-checked=true] #groupModeBadge:after{transform:translateX(16px)}
+@media(prefers-reduced-motion:reduce){#groupModeBadge:after{transition:none}}
+#adShell[data-scope=NON] #viewDashboard #adGrid{min-width:1360px!important}
+#adShell[data-scope=AD] #viewDashboard #adGrid{min-width:1280px!important}
+#adShell[data-scope=NON] #adGrid :is(th,td):last-child{padding-right:18px!important}
+#adGrid .stockTrend svg{width:100%;height:auto;min-height:16px}
+#adShell #viewDashboard #adGrid td .rocket,body .detail-badge.rocket{background:#d4ebff!important;color:#0755aa!important;border-color:#88bcf3!important}
+#adShell #viewDashboard #adGrid td .fresh,body .detail-badge.fresh{background:#d2fae9!important;color:#046749!important;border-color:#75d6b8!important}
+body{--rise:#c12343;--fall:#145ac2}
+.dark body{--rise:#ff97ac;--fall:#87c4ff}
+#adShell #viewDashboard #adGrid td :is(.rise,small.rise){color:var(--rise)!important}
+#adShell #viewDashboard #adGrid td :is(.fall,small.fall){color:var(--fall)!important}
+#adHelp{white-space:normal;line-height:1.5}
+

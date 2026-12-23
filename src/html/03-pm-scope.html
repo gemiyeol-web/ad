@@ -1,0 +1,119 @@
+<div class="ad-track" id="pmScope"><button data-status="ALL">전체</button><button data-status="AD">광고 중</button><button data-status="NON">미광고</button><button data-status="NA">자료 없음</button></div>
+<div class="relative w-64">
+<i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+<input type="text" id="pmSearchInput" oninput="renderProductManagerTable()" placeholder="상품명, 그룹명, 별칭, 상품 ID 검색..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium focus:outline-none focus:bg-white focus:border-blue-600">
+</div>
+<select id="pmFilterSelect" onchange="renderProductManagerTable()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600">
+<option value="ALL">전체 등록 상품</option>
+<option value="GROUPED">같은 상품의 복수 옵션</option>
+<option value="STARRED">즐겨찾기 상품만</option>
+<option value="ROCKET">로켓배송 상품만</option>
+<option value="FRESH">로켓프레시 상품만</option>
+<option value="HIDDEN">숨김 처리된 상품만</option>
+</select>
+</div>
+<span class="text-xs font-bold text-slate-500">총 <strong id="pmVisibleCount" class="text-slate-900">0</strong>개 품목</span>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase">
+<th class="py-2.5 px-2 text-center w-10">★</th>
+<th class="py-2.5 px-3 min-w-[340px] max-w-[420px]">원본 상품명 / ID / 쿠팡 링크</th>
+<th class="py-2.5 px-2.5 w-44">실물 재고 그룹명 (자동/수동)</th>
+<th class="py-2.5 px-2 text-center w-20 whitespace-nowrap">재고 배수</th>
+<th class="py-2.5 px-2.5 w-28">관리용 별칭</th>
+<th class="py-2.5 px-2.5 w-36 min-w-[138px] whitespace-nowrap">배송 구분</th>
+<th class="py-2.5 px-2.5 w-40">이미지 URL</th>
+<th class="py-2.5 px-2.5 w-44">쿠팡 판매 페이지 URL</th>
+<th class="py-2.5 px-2 text-center w-20 whitespace-nowrap">리드타임</th>
+<th class="py-2.5 px-2.5 w-36">발주 메모</th>
+<th class="py-2.5 px-2 text-center w-12">숨김</th>
+<th class="py-2.5 px-2.5 text-center w-16">저장</th>
+</tr>
+</thead>
+<tbody id="productManagerTableBody" class="divide-y divide-slate-100 text-xs">
+</tbody>
+</table>
+</div>
+</section>
+</main></div><dialog id="adSettings" aria-labelledby="adPrefsTitle"><div class="ad-dialog-title"><strong id="adPrefsTitle">설정</strong><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div><h2>재고 및 판매 분석</h2><div class="flex items-center gap-2 ml-auto flex-wrap">
+<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">기본 리드타임</span>
+<input type="number" id="leadTimeInput" value="7" min="1" max="90" class="w-11 text-center bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-extrabold text-slate-800 tabular-nums focus:outline-none focus:border-blue-600">
+<span class="text-[11px] font-bold text-slate-600">일</span>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1" title="최근 3일 평균 vs 직전 7일 평균 비교 민감도 설정">
+<span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">급증·급감 기준</span>
+<select id="anomalySensitivitySelect" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer">
+<option value="SENSITIVE">민감 (±30%)</option>
+<option value="STANDARD" selected>표준 (+50% / -40%)</option>
+<option value="CONSERVATIVE">보수 (+70% / -55%)</option>
+</select>
+</div>
+</div><h2>데이터 관리</h2><div class="flex items-center gap-1.5 shrink-0">
+<button id="btnBackupJson" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="전체 누적 데이터 및 설정을 JSON 파일로 백업">
+<i data-lucide="download" class="w-3.5 h-3.5 text-slate-600"></i>
+<span class="inline">JSON 백업</span>
+</button>
+<label for="restoreJsonInput" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="백업된 JSON 파일 불러오기">
+<i data-lucide="upload" class="w-3.5 h-3.5 text-slate-600"></i>
+<span class="inline">JSON 복원</span>
+</label>
+<input type="file" id="restoreJsonInput" accept=".json" class="hidden">
+<button id="btnResetAllData" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer" title="모든 누적 데이터 초기화">
+<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+<span class="inline">초기화</span>
+</button>
+</div></dialog>
+
+<dialog id="railPopup" aria-label="자료와 판매 이상 감지"><div class="ad-dialog-title"><strong>자료 및 판매 현황</strong><button onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div></dialog>
+<div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+<div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div id="detailThumbBox" class="w-[52px] h-[52px] max-w-[52px] max-h-[52px] rounded-xl bg-white border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center">
+<i data-lucide="package" class="w-6 h-6 text-slate-300"></i>
+</div>
+<div class="min-w-0">
+<div id="detailBadgeRow" class="flex flex-wrap items-center gap-1.5 mb-1">
+</div>
+<h3 id="detailProductName" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">상품명</h3>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnPrevProduct" type="button" onclick="navigateDetailProduct(-1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors cursor-pointer" title="이전 상품 (키보드 ←)">
+<i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+<span class="hidden sm:inline">이전</span>
+</button>
+<button id="btnNextProduct" type="button" onclick="navigateDetailProduct(1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors cursor-pointer" title="다음 상품 (키보드 →)">
+<span class="hidden sm:inline">다음</span>
+<i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+</button>
+<button type="button" onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors ml-1 cursor-pointer" title="닫기 (ESC)">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+<div class="p-4 overflow-y-auto space-y-3.5">
+<div id="detailAnomalyAlertBox" class="hidden rounded-xl p-3 border text-xs">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col justify-between">
+<div id="detailCardStockLabel" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">현재 보유 재고량</div>
+<div id="detailCardStock" class="text-lg font-extrabold text-slate-900 tabular-nums whitespace-nowrap mt-1">0개</div>
+<div id="detailCardStockSub" class="text-[11px] text-slate-500 whitespace-nowrap mt-0.5 truncate">직전 대비 변동 없음</div>
+</div>
+<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col justify-between">
+<div id="detailCardVelLabel" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">일평균 판매 속도</div>
+<div id="detailCardVelocity" class="text-lg font-extrabold text-blue-700 tabular-nums whitespace-nowrap mt-1">0.0개/일</div>
+<div id="detailCardVelocitySub" class="text-[11px] text-slate-500 whitespace-nowrap mt-0.5 truncate">최근 3일 0.0 · 7일 0.0</div>
+</div>
+<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col justify-between">
+<div class="text-[11px] font-bold text-slate-500 whitespace-nowrap">품절 예상 D-Day</div>
+<div id="detailCardDday" class="text-lg font-extrabold text-slate-900 tabular-nums whitespace-nowrap mt-1">-</div>
+<div id="detailCardDdaySub" class="text-[11px] text-slate-500 whitespace-nowrap mt-0.5 truncate">적용 리드타임: 7일</div>
+</div>
+<div class="bg-blue-50/70 rounded-xl border border-blue-200 p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-1">
+<span class="text-[11px] font-extrabold text-blue-800 whitespace-nowrap">실물 권장 발주량</span>
