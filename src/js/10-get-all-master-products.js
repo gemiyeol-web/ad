@@ -54,6 +54,7 @@ x.autoMult=defaultStockUnits(x.id,x.rawPackQty);
 return list;
 }
 window.renderProductManagerTable = function() {
+if (currentMainTab!=='products')return;
 const list = getAllMasterProducts();
 const q = ($('pmSearchInput')?.value || '').trim().toLowerCase();
 const f = $('pmFilterSelect')?.value || 'ALL';
@@ -166,6 +167,7 @@ renderProductManagerTable();
 showToast(`총 ${rows.length}개 상품의 설정이 일괄 저장되었습니다.`, 'success');
 };
 window.copyUrgentOrderList = function() {
+if(adSearchTimer)refreshAllUI();
 const urgentItems = lastDisplayRows.filter(r => r.isUrgent || r.isSoldOut);
 if (urgentItems.length === 0) {
 showToast('현재 발주 시급 또는 품절 상태인 상품이 없습니다.', 'info');
@@ -181,6 +183,7 @@ const header = `[쿠팡 발주 필요 목록 - ${formatFullDate(activeDate)} 기
 copyTextToClipboard(`${header}\n${lines.join('\n')}`, '발주 목록');
 };
 function exportDashboardCsv() {
+if(adSearchTimer)refreshAllUI();
 if (lastDisplayRows.length === 0) {
 showToast('내보낼 데이터가 없습니다.', 'warning');
 return;

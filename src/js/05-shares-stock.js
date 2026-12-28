@@ -275,7 +275,10 @@ intervals: groupIntervals
 });
 return resultRows;
 }
+let adSearchTimer;
 function refreshAllUI() {
+clearTimeout(adSearchTimer);
+adSearchTimer=null;
 const allDates = Object.keys(historyDb.byDate).sort();
 if (allDates.length > 0 && (!activeDate || !historyDb.byDate[activeDate])) {
 activeDate = allDates[allDates.length - 1];
@@ -294,6 +297,7 @@ grpBtn.setAttribute('aria-checked',String(isGroupMode));
 
 }
 if (!activeDate || allDates.length === 0) {
+deskRows.clear($('dashboardTableBody'));
 $('dashboardTableBody').innerHTML = '';
 lastDisplayRows=[];lastOptionRows=[];lastGroupedRows=[];$('adOnCount').textContent=$('adOffCount').textContent='0';
 $('emptyStateBox').classList.remove('hidden');
@@ -402,7 +406,7 @@ $('activeDateRangeHint').textContent = datesUpToActive.length > 1
 : `${formatFullDate(activeDate)} 단일 스냅샷`;
 const periods=new Set(scoped.map(m=>(adScope==='AD'?m.adStats:m.nonStats)?.period||'기간 미확인'));
 $('adHelp').textContent='재고 기준 '+activeDate+' · 출고는 재고 감소 추정치 · '+(adScope==='AD'?'광고':'매출')+' 집계 '+([...periods].join(' / ')||'자료 없음');
-renderDashboardRows(filtered);
+if(currentMainTab==='dashboard')renderDashboardRows(filtered);
 updateKpiAndChipHighlights();
 safeLucideIcons();
 }

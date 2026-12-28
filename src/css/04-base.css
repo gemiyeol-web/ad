@@ -40,7 +40,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height
 #viewDashboard #adGrid .ad-value small{display:block;font-size:10px;color:var(--muted);font-weight:500;white-space:normal}
 #viewDashboard #adGrid td [class*=bg-]:not(img){background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;border-radius:12px}
 #viewDashboard #adGrid td [class*=text-blue],#viewDashboard #adGrid td [class*=text-emerald]{color:var(--ink)!important}
-body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(28px);border:1px solid var(--rim)}
+body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(16px);border:1px solid var(--rim)}
 body dialog#railPopup{width:min(310px,92vw)}
 .dark body dialog:is(#adSettings,#railPopup){background:#17253dec!important}
 dialog::backdrop{background:#12203640;backdrop-filter:blur(6px)}

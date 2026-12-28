@@ -37,16 +37,16 @@ expandedGroupKeys.delete(groupKey);
 expandedGroupKeys.add(groupKey);
 }
 renderDashboardRows(lastDisplayRows);
-safeLucideIcons();
 };
 function renderDashboardRows(rows) {
 const tbody = $('dashboardTableBody');
 if (rows.length === 0) {
+deskRows.clear(tbody);
 tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?14:12}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
 return;
 }
+deskRows.render(tbody,rows,r => {
 const htmlParts = [];
-rows.forEach(r => {
 const isGroup = Boolean(r.isGroupParent);
 const isExpanded = isGroup && expandedGroupKeys.has(r.groupKey);
 let delivBadge = `<span class="uniform-badge bg-slate-100 text-slate-400 border-slate-200">미지정</span>`;
@@ -305,6 +305,6 @@ ${trendCell(m)}${adScope==="NON"?nonCells(m):Object.keys(adFields).map(k=>metric
                         `);
 });
 }
-});
-tbody.innerHTML = htmlParts.join('');
+return htmlParts.join('');
+},68,()=>{if(tbody.querySelector('i[data-lucide]'))safeLucideIcons()});
 }

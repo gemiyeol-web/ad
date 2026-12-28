@@ -273,7 +273,8 @@ refreshAllUI();
 $('searchInput').addEventListener('input', (e) => {
 if (e.target.value.trim()) $('btnClearSearch').classList.remove('hidden');
 else $('btnClearSearch').classList.add('hidden');
-refreshAllUI();
+clearTimeout(adSearchTimer);
+adSearchTimer=setTimeout(refreshAllUI,150);
 });
 $('filterSelect').addEventListener('change', () => refreshAllUI());
 $('btnExportCsv').addEventListener('click', exportDashboardCsv);

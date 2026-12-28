@@ -87,7 +87,7 @@ return /^https?:\/\//i.test(s) ? s : '';
 }
 function safeLucideIcons() {
 if (window.lucide && typeof window.lucide.createIcons === 'function') {
-window.lucide.createIcons();
+if (document.querySelector('i[data-lucide]')) window.lucide.createIcons();
 }
 }
 function escCsv(val) {
