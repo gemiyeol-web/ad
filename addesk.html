@@ -58,6 +58,145 @@ scheduleReveal();
 }
 setTimeout(reveal, 700);
 })();
+
+// Render only viewport rows. The caller owns the full filtered model and all edits.
+(() => {
+ const sessions = new WeakMap();
+ function clear(body) {
+  sessions.get(body)?.stop();
+  sessions.delete(body);
+ }
+ function render(body, rows, draw, estimate=56, after=null) {
+  const previous=sessions.get(body);
+  clear(body);
+  const count = rows.length;
+  const staging = document.createElement('tbody');
+  function make(i) {
+   const result = draw(rows[i],i);
+   if (typeof result !== 'string') return [result];
+   staging.innerHTML = result;
+   return Array.from(staging.rows);
+  }
+  if (count <= 100) {
+   const batch=rows.map(draw);
+   if (typeof batch[0]==='string') body.innerHTML=batch.join('');
+   else body.replaceChildren(...batch);
+   after?.();
+   return;
+  }
+  const sizes = previous?.sizes.length===count ? previous.sizes : new Float64Array(count).fill(estimate);
+  const offsets = new Float64Array(count+1);
+  const mounted = new Map();
+  const spacers = [];
+  const table = body.closest('table');
+  const controller = new AbortController();
+  const opts = {passive:true,signal:controller.signal};
+  const parents = [];
+  for(let p=table.parentElement;p && p!==document.body;p=p.parentElement) {
+   if (/auto|scroll/.test(getComputedStyle(p).overflowY)) parents.push(p);
+  }
+  let dirty=0, frame=0, printing=false, forced=-1;
+  let lo=-1,hi=-1;
+  function indexAt(px) {
+   let left=0,right=count;
+   while (left<right) {
+    const mid=(left+right)>>>1;
+    if (offsets[mid+1]<=px) left=mid+1;
+    else right=mid;
+   }
+   return Math.min(left,count-1);
+  }
+  function gap(slot,height) {
+   if (!spacers[slot]) {
+    const tr=document.createElement('tr');
+    tr.setAttribute('aria-hidden','true');
+    tr.style.cssText='pointer-events:none;overflow-anchor:none;background:transparent!important;transition:none!important';
+    const cell=tr.insertCell();
+    cell.style.cssText='display:table-cell!important;position:static!important;height:0!important;padding:0!important;border:0!important;min-height:0!important;line-height:0!important;background:transparent!important';
+    spacers[slot]=tr;
+   }
+   const tr=spacers[slot];
+   const h=height+'px';
+   if (tr.style.height!==h) tr.style.setProperty('height',h,'important');
+   return tr;
+  }
+  function schedule(){
+   if (!frame && !document.hidden && !document.documentElement.hasAttribute('data-desk-paused')) frame=requestAnimationFrame(update);
+  }
+  const observer=new ResizeObserver(schedule);
+  function update(){
+   frame=0;
+   if (!body.isConnected) return clear(body);
+   if (!printing && forced<0 && lo!==-1 && (document.hidden || document.documentElement.hasAttribute("data-desk-paused")))return;
+   const box=body.getBoundingClientRect();
+   if (!printing && !box.width && mounted.size) return;
+   let top=0,bottom=innerHeight;
+   for (const p of parents) {
+    const rect=p.getBoundingClientRect();
+    top=Math.max(top,rect.top);
+    bottom=Math.min(bottom,rect.bottom);
+   }
+   // Expanded groups and wrapped product names can have different heights.
+   for (const [i,nodes] of mounted) {
+    let h=0;
+    for (const n of nodes) h+=n.getBoundingClientRect().height;
+    if(h>0 && Math.abs(h-sizes[i])>.25) { sizes[i]=h;dirty=Math.min(dirty,i); }
+   }
+   const changed=dirty<count;
+   for(;dirty<count;dirty++) offsets[dirty+1]=offsets[dirty]+sizes[dirty];
+   const first=indexAt(top-box.top),last=indexAt(Math.max(top,bottom)-box.top);
+   const start=printing?0:Math.max(0,Math.min(first-8,count-30));
+   const end=printing?count:Math.min(count,last+9);
+   if(!changed && lo===start && hi===end && forced<0 && mounted.size===end-start)return;
+   if(lo===-1)body.replaceChildren();
+   lo=start;hi=end;
+   const wanted=new Set();
+   for(let i=start;i<end;i++)wanted.add(i);
+   if (forced>=0)wanted.add(forced);
+   for(const [i,nodes] of mounted) {
+    if(wanted.has(i))continue;
+    if(nodes.some(n=>n.contains(document.activeElement)||n.matches('.editing-row'))){wanted.add(i);continue;}
+    for(const node of nodes){observer.unobserve(node);node.remove();}
+    mounted.delete(i);
+   }
+   for(const spacer of spacers) spacer.remove();
+   let cursor=body.firstElementChild,prior=0,gaps=0,added=false;
+   for (const i of [...wanted].sort((a,b)=>a-b)) {
+    if(i>prior)body.insertBefore(gap(gaps++,offsets[i]-offsets[prior]),cursor);
+    if (!mounted.has(i)) {
+     const nodes=make(i);
+     mounted.set(i,nodes);
+     for (const n of nodes) {body.insertBefore(n,cursor);observer.observe(n);}
+     added=true;
+    } else cursor=mounted.get(i).at(-1).nextElementSibling;
+    prior=i+1;
+   }
+   if(prior<count)body.append(gap(gaps++,offsets[count]-offsets[prior]));
+   if (added) after?.();
+  }
+  const session={
+   sizes,
+   stop(){controller.abort();observer.disconnect();cancelAnimationFrame(frame);},
+   at(i){
+    if(i<0||i>=count)return;
+    if(!mounted.has(i)){cancelAnimationFrame(frame);forced=i;update();forced=-1;}
+    return mounted.get(i)?.[0];
+   }
+  };
+  sessions.set(body,session);
+  for (const p of [window,...parents]) p.addEventListener('scroll',schedule,opts);
+  for (const p of parents) observer.observe(p);
+  observer.observe(table);
+  window.addEventListener('resize',schedule,opts);
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;schedule()},opts);
+  window.addEventListener('desk-resume',schedule,opts);
+  window.addEventListener('beforeprint',()=>{printing=true;update()},opts);
+  window.addEventListener('afterprint',()=>{printing=false;schedule()},opts);
+  update();
+ }
+ window.deskRows={render,clear,at:(body,i)=>sessions.get(body)?.at(i) || body.rows[i]};
+})();
+
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -77,7 +216,7 @@ font:14px/1.5 Pretendard,system-ui,sans-serif!important;background:var(--zalnet-
 body .fixed.inset-0{top:var(--top)!important;bottom:var(--bottom)!important;backdrop-filter:blur(9px);background:#111b3544!important}
 body .fixed.inset-0>div{border-radius:24px!important;max-height:100%!important;background:color-mix(in srgb,var(--panel),white 81%)!important;border:1px solid var(--rim)!important;box-shadow:0 18px 70px #121b3744!important}
 .dark body .fixed.inset-0>div{background:#101a32f7!important}
-#adShell{display:flex;flex:1;align-items:stretch;min-width:0;position:relative;border-radius:28px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--rim),0 16px 40px #203c7c13;backdrop-filter:blur(25px) saturate(145%)}
+#adShell{display:flex;flex:1;align-items:stretch;min-width:0;position:relative;border-radius:28px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--rim),0 16px 40px #203c7c13;backdrop-filter:blur(16px) saturate(145%)}
 #adShell main{padding:15px 26px 26px;flex:1;min-width:0}
 #adRail{position:sticky;isolation:isolate;top:calc(var(--top) + var(--space));width:clamp(206px,15.5vw,242px);height:calc(100dvh - var(--top) - var(--bottom) - var(--space)*2);flex:none;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:4px;padding:16px 14px;border-right:1px solid var(--line);border-radius:28px 0 0 28px;background:var(--hover)}
 .moving #adRail{transition:width .24s cubic-bezier(.22,1,.36,1)}
@@ -211,7 +350,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height
 #viewDashboard #adGrid .ad-value small{display:block;font-size:10px;color:var(--muted);font-weight:500;white-space:normal}
 #viewDashboard #adGrid td [class*=bg-]:not(img){background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;border-radius:12px}
 #viewDashboard #adGrid td [class*=text-blue],#viewDashboard #adGrid td [class*=text-emerald]{color:var(--ink)!important}
-body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(28px);border:1px solid var(--rim)}
+body dialog:is(#adSettings,#railPopup){margin:auto;padding:22px;width:min(540px,90vw);max-height:calc(95dvh - var(--top) - var(--bottom));overflow:auto;border-radius:24px;background:linear-gradient(140deg,#f6fbffef,#e0ecffe6)!important;color:var(--ink);box-shadow:0 20px 80px #16233935,inset 0 1px 0 var(--rim)!important;backdrop-filter:blur(16px);border:1px solid var(--rim)}
 body dialog#railPopup{width:min(310px,92vw)}
 .dark body dialog:is(#adSettings,#railPopup){background:#17253dec!important}
 dialog::backdrop{background:#12203640;backdrop-filter:blur(6px)}
@@ -926,7 +1065,7 @@ return /^https?:\/\//i.test(s) ? s : '';
 }
 function safeLucideIcons() {
 if (window.lucide && typeof window.lucide.createIcons === 'function') {
-window.lucide.createIcons();
+if (document.querySelector('i[data-lucide]')) window.lucide.createIcons();
 }
 }
 function escCsv(val) {
@@ -1980,7 +2119,10 @@ intervals: groupIntervals
 });
 return resultRows;
 }
+let adSearchTimer;
 function refreshAllUI() {
+clearTimeout(adSearchTimer);
+adSearchTimer=null;
 const allDates = Object.keys(historyDb.byDate).sort();
 if (allDates.length > 0 && (!activeDate || !historyDb.byDate[activeDate])) {
 activeDate = allDates[allDates.length - 1];
@@ -1999,6 +2141,7 @@ grpBtn.setAttribute('aria-checked',String(isGroupMode));
 
 }
 if (!activeDate || allDates.length === 0) {
+deskRows.clear($('dashboardTableBody'));
 $('dashboardTableBody').innerHTML = '';
 lastDisplayRows=[];lastOptionRows=[];lastGroupedRows=[];$('adOnCount').textContent=$('adOffCount').textContent='0';
 $('emptyStateBox').classList.remove('hidden');
@@ -2107,7 +2250,7 @@ $('activeDateRangeHint').textContent = datesUpToActive.length > 1
 : `${formatFullDate(activeDate)} 단일 스냅샷`;
 const periods=new Set(scoped.map(m=>(adScope==='AD'?m.adStats:m.nonStats)?.period||'기간 미확인'));
 $('adHelp').textContent='재고 기준 '+activeDate+' · 출고는 재고 감소 추정치 · '+(adScope==='AD'?'광고':'매출')+' 집계 '+([...periods].join(' / ')||'자료 없음');
-renderDashboardRows(filtered);
+if(currentMainTab==='dashboard')renderDashboardRows(filtered);
 updateKpiAndChipHighlights();
 safeLucideIcons();
 }
@@ -2150,16 +2293,16 @@ expandedGroupKeys.delete(groupKey);
 expandedGroupKeys.add(groupKey);
 }
 renderDashboardRows(lastDisplayRows);
-safeLucideIcons();
 };
 function renderDashboardRows(rows) {
 const tbody = $('dashboardTableBody');
 if (rows.length === 0) {
+deskRows.clear(tbody);
 tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?14:12}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
 return;
 }
+deskRows.render(tbody,rows,r => {
 const htmlParts = [];
-rows.forEach(r => {
 const isGroup = Boolean(r.isGroupParent);
 const isExpanded = isGroup && expandedGroupKeys.has(r.groupKey);
 let delivBadge = `<span class="uniform-badge bg-slate-100 text-slate-400 border-slate-200">미지정</span>`;
@@ -2418,8 +2561,8 @@ ${trendCell(m)}${adScope==="NON"?nonCells(m):Object.keys(adFields).map(k=>metric
                         `);
 });
 }
-});
-tbody.innerHTML = htmlParts.join('');
+return htmlParts.join('');
+},68,()=>{if(tbody.querySelector('i[data-lucide]'))safeLucideIcons()});
 }
 function trendCell(m){return '<td class="stockTrend" title="최근 14회 · 빨강 품절 / 파랑 감소 / 초록 증가 / 회색 유지">'+buildMiniSparkline(m.series.slice(-14))+'</td>'}
 function buildMiniSparkline(points) {
@@ -3198,6 +3341,7 @@ x.autoMult=defaultStockUnits(x.id,x.rawPackQty);
 return list;
 }
 window.renderProductManagerTable = function() {
+if (currentMainTab!=='products')return;
 const list = getAllMasterProducts();
 const q = ($('pmSearchInput')?.value || '').trim().toLowerCase();
 const f = $('pmFilterSelect')?.value || 'ALL';
@@ -3310,6 +3454,7 @@ renderProductManagerTable();
 showToast(`총 ${rows.length}개 상품의 설정이 일괄 저장되었습니다.`, 'success');
 };
 window.copyUrgentOrderList = function() {
+if(adSearchTimer)refreshAllUI();
 const urgentItems = lastDisplayRows.filter(r => r.isUrgent || r.isSoldOut);
 if (urgentItems.length === 0) {
 showToast('현재 발주 시급 또는 품절 상태인 상품이 없습니다.', 'info');
@@ -3325,6 +3470,7 @@ const header = `[쿠팡 발주 필요 목록 - ${formatFullDate(activeDate)} 기
 copyTextToClipboard(`${header}\n${lines.join('\n')}`, '발주 목록');
 };
 function exportDashboardCsv() {
+if(adSearchTimer)refreshAllUI();
 if (lastDisplayRows.length === 0) {
 showToast('내보낼 데이터가 없습니다.', 'warning');
 return;
@@ -3672,7 +3818,8 @@ refreshAllUI();
 $('searchInput').addEventListener('input', (e) => {
 if (e.target.value.trim()) $('btnClearSearch').classList.remove('hidden');
 else $('btnClearSearch').classList.add('hidden');
-refreshAllUI();
+clearTimeout(adSearchTimer);
+adSearchTimer=setTimeout(refreshAllUI,150);
 });
 $('filterSelect').addEventListener('change', () => refreshAllUI());
 $('btnExportCsv').addEventListener('click', exportDashboardCsv);
