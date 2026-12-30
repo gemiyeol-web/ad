@@ -61,10 +61,7 @@
 <span class="inline">JSON 복원</span>
 </label>
 <input type="file" id="restoreJsonInput" accept=".json" class="hidden">
-<button id="btnResetAllData" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer" title="모든 누적 데이터 초기화">
-<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-<span class="inline">초기화</span>
-</button>
+<button data-desk-reset="data" id="btnResetAllData" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-colors cursor-pointer" title="모든 누적 데이터 초기화">데이터 초기화</button>
 </div></dialog>
 
 <dialog id="railPopup" aria-label="자료와 판매 이상 감지"><div class="ad-dialog-title"><strong>자료 및 판매 현황</strong><button onclick="this.closest('dialog').close()" aria-label="닫기"><i data-lucide="x"></i></button></div></dialog>

@@ -42,7 +42,7 @@ function renderDashboardRows(rows) {
 const tbody = $('dashboardTableBody');
 if (rows.length === 0) {
 deskRows.clear(tbody);
-tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?14:12}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="${adScope==='NON'?14:12}" class="py-10 text-center text-xs font-bold text-slate-400">현재 필터 조건에 일치하는 상품이 없습니다. 상단 [필터 초기화] 버튼을 눌러 전체 상품을 확인해 보세요.</td></tr>`;
 return;
 }
 deskRows.render(tbody,rows,r => {

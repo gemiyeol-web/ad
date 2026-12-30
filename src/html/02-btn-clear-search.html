@@ -20,10 +20,7 @@
 <option value="HIGH_VELOCITY">일평균 5개 이상 판매</option>
 
 </select>
-<button id="btnResetFilters" type="button" onclick="resetAllDashboardFilters()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all whitespace-nowrap cursor-pointer" title="검색어, 배송구분, 광고중, 급증/급감, 상태 필터를 모두 초기화합니다">
-<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-<span>초기화</span>
-</button>
+<button data-desk-reset="filter" id="btnResetFilters" type="button" onclick="resetAllDashboardFilters()" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all whitespace-nowrap cursor-pointer" title="검색어, 배송구분, 광고중, 급증/급감, 상태 필터를 모두 초기화합니다">필터 초기화</button>
 </div>
 <div class="flex items-center gap-1.5 shrink-0">
 <select id="velocityBasisSelect" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:border-blue-600 cursor-pointer" title="일평균 판매속도 및 품절 예상 D-Day 계산 기준 기간">
